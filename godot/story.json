@@ -1,0 +1,597 @@
+{
+  "title": "Who Took the Key?",
+  "start": "lina_intro",
+  "characters": {
+    "lina": {
+      "name": "Lina",
+      "gender": "f",
+      "role": "ผู้จัดการออฟฟิศ เจ้าของตู้เอกสาร",
+      "place": "lina",
+      "look": "a slim, beautiful woman in her early 30s, long dark brown wavy hair, light makeup, small gold earrings, a cream blouse under a navy blazer, office manager",
+      "acting": "polite and elegant, worried about the missing key, but nervous whenever the cash is mentioned"
+    },
+    "steve": {
+      "name": "Steve",
+      "gender": "m",
+      "role": "นักบัญชีอาวุโส อายุ 40 กว่า",
+      "place": "steve",
+      "look": "a heavy-set, overweight man in his mid 40s, short receding brown hair, a full brown beard and moustache, a light blue shirt with rolled-up sleeves and a grey sweater vest, senior accountant",
+      "acting": "older and grumpy, a bit hurt and defensive; he resents the young salesman Jack, who mocked his work in front of everyone"
+    },
+    "cherry": {
+      "name": "Cherry",
+      "gender": "f",
+      "role": "ผู้ช่วยฝ่ายต้อนรับ อายุ 20 กว่า",
+      "place": "cherry",
+      "look": "a slim, pretty young woman in her mid 20s, shoulder-length light brown hair with bangs, a soft pink cardigan over a white top, receptionist",
+      "acting": "friendly and cheerful, but embarrassed and defensive when money is mentioned"
+    },
+    "jack": {
+      "name": "Jack",
+      "gender": "m",
+      "role": "พนักงานขาย หนุ่มไฟแรง",
+      "place": "jack",
+      "look": "a slim young man in his late 20s, neat dark hair with a modern quiff, clean-shaven, a fitted black shirt, slightly arrogant smile, ambitious salesman",
+      "acting": "young, confident and a little arrogant; he looks down on the older accountant Steve and talks smoothly when he lies"
+    }
+  },
+  "places": {
+    "lina": "Lina's desk in a modern open-plan office, a grey metal filing cabinet with a small keyhole next to the desk, a window with a city view",
+    "steve": "an accountant's desk in an office, piles of paper reports, a calculator and a big coffee mug, warm desk lamp",
+    "cherry": "a bright office reception desk with a plant, a phone and a visitor book",
+    "jack": "a small office coffee corner with a coffee machine, a fridge and a notice board"
+  },
+  "moves": {
+    "lina": {
+      "en": "I'll go back to Lina.",
+      "th": "กลับไปคุยกับ Lina"
+    },
+    "steve": {
+      "en": "I'll go and talk to Steve.",
+      "th": "เดี๋ยวจะไปคุยกับ Steve"
+    },
+    "cherry": {
+      "en": "I'll go and talk to Cherry.",
+      "th": "เดี๋ยวจะไปคุยกับ Cherry"
+    },
+    "jack": {
+      "en": "I'll go and talk to Jack.",
+      "th": "เดี๋ยวจะไปคุยกับ Jack"
+    }
+  },
+  "visits": {
+    "lina": [
+      {
+        "node": "lina_2112",
+        "need": [
+          "steve_211"
+        ]
+      },
+      {
+        "node": "lina_again",
+        "repeat": true
+      }
+    ],
+    "steve": [
+      {
+        "node": "steve_211",
+        "need": [
+          "c_last_seen"
+        ]
+      },
+      {
+        "node": "steve_1",
+        "need": [
+          "!steve_211"
+        ]
+      },
+      {
+        "node": "steve_again",
+        "repeat": true
+      }
+    ],
+    "cherry": [
+      {
+        "node": "cherry_2"
+      },
+      {
+        "node": "cherry_again",
+        "repeat": true
+      }
+    ],
+    "jack": [
+      {
+        "node": "jack_212b",
+        "need": [
+          "steve_211"
+        ]
+      },
+      {
+        "node": "jack_212a",
+        "need": [
+          "c_last_seen",
+          "!jack_met"
+        ]
+      },
+      {
+        "node": "jack_3",
+        "need": [
+          "!jack_met"
+        ]
+      },
+      {
+        "node": "jack_again",
+        "repeat": true
+      }
+    ]
+  },
+  "questions": {
+    "lina": [
+      {
+        "en": "Is there really cash in the filing cabinet?",
+        "th": "ในตู้เอกสารมีเงินสดอยู่จริงไหม",
+        "next": "lina_l1",
+        "need": [
+          "c_cash"
+        ]
+      },
+      {
+        "en": "Cherry saw you put an envelope in the cabinet. What was in it?",
+        "th": "Cherry เห็นคุณเอาซองใส่ในตู้ ในซองมีอะไร",
+        "next": "lina_l2",
+        "need": [
+          "cherry_c2"
+        ]
+      }
+    ],
+    "steve": [
+      {
+        "en": "Why do you always play tricks on Jack?",
+        "th": "ทำไมคุณชอบแกล้ง Jack",
+        "next": "steve_s1",
+        "need": [
+          "c_tricks"
+        ]
+      },
+      {
+        "en": "Jack says you hid his files last week. Is that true?",
+        "th": "Jack บอกว่าคุณซ่อนไฟล์ของเขาเมื่ออาทิตย์ก่อน จริงไหม",
+        "next": "steve_s2",
+        "need": [
+          "c_files",
+          "steve_s1"
+        ]
+      }
+    ],
+    "cherry": [
+      {
+        "en": "When did you last see the key?",
+        "th": "คุณเห็นกุญแจครั้งล่าสุดเมื่อไหร่",
+        "next": "cherry_21",
+        "need": [
+          "cherry_2"
+        ]
+      },
+      {
+        "en": "Do you really need money?",
+        "th": "คุณร้อนเงินจริงไหม",
+        "next": "cherry_c1",
+        "need": [
+          "c_cherry_money"
+        ]
+      },
+      {
+        "en": "Do you know anything about cash in the cabinet?",
+        "th": "คุณรู้อะไรเรื่องเงินสดในตู้บ้างไหม",
+        "next": "cherry_c2",
+        "need": [
+          "jack_j2cash"
+        ]
+      },
+      {
+        "en": "Steve says you asked him to borrow money. Is that true?",
+        "th": "Steve บอกว่าคุณไปขอยืมเงินเขา จริงไหม",
+        "next": "cherry_c3",
+        "need": [
+          "steve_s2",
+          "cherry_c1"
+        ]
+      }
+    ],
+    "jack": [
+      {
+        "en": "How do you know they're lying?",
+        "th": "คุณรู้ได้ยังไงว่าสองคนนั้นโกหก",
+        "next": "jack_33",
+        "need": [
+          "jack_met"
+        ]
+      },
+      {
+        "en": "Lina says there's no cash. How do you know about it?",
+        "th": "Lina บอกว่าไม่มีเงินสด แล้วคุณรู้เรื่องนี้ได้ยังไง",
+        "next": "jack_j2cash",
+        "need": [
+          "lina_l1"
+        ]
+      },
+      {
+        "en": "Steve says he doesn't play tricks on you.",
+        "th": "Steve บอกว่าเขาไม่ได้แกล้งคุณ",
+        "next": "jack_j2steve",
+        "need": [
+          "steve_s1"
+        ]
+      }
+    ]
+  },
+  "solve": {
+    "need": [
+      "lina_l2",
+      "steve_s2",
+      "cherry_c3"
+    ],
+    "option": {
+      "en": "I need to talk to Jack again.",
+      "th": "ฉันต้องกลับไปคุยกับ Jack อีกครั้ง",
+      "next": "jack_final"
+    },
+    "title": "ข้อสรุป: คนที่เอากุญแจไปคือ Jack",
+    "reasons": [
+      "เงินสดในตู้ มีแค่ Lina กับ Jack ที่รู้",
+      "Jack โกหกว่า \"ทุกคนในออฟฟิศรู้\" แต่ Steve กับ Cherry ไม่รู้เลย",
+      "Cherry เคยได้ยิน Jack บอกว่าจะใช้กุญแจต่อ",
+      "Steve กับ Cherry ยอมรับความจริงหมดแล้ว เหลือแค่ Jack ที่ยังโกหก"
+    ]
+  },
+  "clues": [
+    {
+      "id": "c_steve_saw",
+      "th": "Steve: เมื่อวานไม่ได้ผ่านโต๊ะ Lina แต่เห็น Cherry กับ Jack ผ่าน"
+    },
+    {
+      "id": "c_cherry_passed",
+      "th": "Cherry: เมื่อวานผ่านโต๊ะ Lina แต่ไม่เห็นกุญแจ"
+    },
+    {
+      "id": "c_last_seen",
+      "th": "Cherry: เห็นกุญแจล่าสุด 2 วันก่อน Steve เอาไป และ Jack บอกว่าจะใช้ต่อ"
+    },
+    {
+      "id": "c_steve_returned",
+      "th": "Steve: ยืมกุญแจไป 2 วันก่อน แต่คืนวันเดียวกัน และไม่ไว้ใจ Jack"
+    },
+    {
+      "id": "c_jack_suspects",
+      "th": "Jack: ไม่เห็นกุญแจ และสงสัยว่า Cherry หรือ Steve โกหก"
+    },
+    {
+      "id": "c_jack_deny",
+      "th": "Jack: ปฏิเสธว่าไม่เคยพูดว่าจะใช้กุญแจต่อ"
+    },
+    {
+      "id": "c_tricks",
+      "th": "Steve ชอบแกล้ง Jack"
+    },
+    {
+      "id": "c_cash",
+      "th": "Jack: ในตู้เอกสารมีเงินสด"
+    },
+    {
+      "id": "c_cherry_money",
+      "th": "Jack: Cherry ร้อนเงิน"
+    },
+    {
+      "id": "c_lina_nocash",
+      "th": "Lina: บอกว่าในตู้ไม่มีเงินสด มีแต่เอกสาร"
+    },
+    {
+      "id": "c_everyone",
+      "th": "Jack: บอกว่าทุกคนในออฟฟิศรู้เรื่องเงินสด"
+    },
+    {
+      "id": "c_steve_deny",
+      "th": "Steve: ปฏิเสธว่าไม่ได้แกล้ง Jack"
+    },
+    {
+      "id": "c_files",
+      "th": "Jack: Steve ซ่อนไฟล์ของ Jack เมื่ออาทิตย์ก่อน"
+    },
+    {
+      "id": "c_cherry_deny",
+      "th": "Cherry: ปฏิเสธว่าไม่ได้ร้อนเงิน"
+    },
+    {
+      "id": "c_envelope",
+      "th": "Cherry: ไม่รู้เรื่องเงินสด แต่เห็น Lina เอาซองใส่ตู้ ท่าทางร้อนรน"
+    },
+    {
+      "id": "c_steve_confess",
+      "th": "Steve ยอมรับ: แกล้ง Jack เพราะ Jack เคยดูถูกงานของเขา และไม่รู้เรื่องเงินสด",
+      "key": true
+    },
+    {
+      "id": "c_steve_cherry_borrow",
+      "th": "Steve: Cherry เคยมาขอยืมเงิน"
+    },
+    {
+      "id": "c_lina_confess",
+      "th": "Lina ยอมรับ: มีเงินสดจริง เคยหยิบไปแล้วเอามาคืน รู้กันแค่ Lina กับ Jack",
+      "key": true
+    },
+    {
+      "id": "c_cherry_confess",
+      "th": "Cherry ยอมรับ: ร้อนเงินจริง แต่ไม่รู้ว่ามีเงินสดในตู้",
+      "key": true
+    }
+  ],
+  "nodes": {
+    "lina_intro": {
+      "speaker": "lina",
+      "mood": "worried",
+      "en": "Hi, I'm Lina. Thank you for coming. I lost the key to my filing cabinet, and I think someone took it. Can you help me? I think it was Steve, Cherry, or Jack.",
+      "th": "สวัสดี ฉันชื่อลีน่า ขอบคุณที่มานะ ฉันทำกุญแจตู้เอกสารหาย และคิดว่ามีคนเอาไป ช่วยฉันหน่อยได้ไหม ฉันคิดว่าเป็น Steve, Cherry หรือ Jack"
+    },
+    "lina_again": {
+      "speaker": "lina",
+      "mood": "worried",
+      "en": "Did you find anything? Who do you want to talk to next?",
+      "th": "เจออะไรบ้างไหม จะไปคุยกับใครต่อดี"
+    },
+    "lina_2112": {
+      "speaker": "lina",
+      "mood": "worried",
+      "en": "Hmm. Maybe they are all lying to us. But Steve is right. You should talk to Jack again.",
+      "th": "อืม บางทีพวกเขาอาจโกหกเราทุกคนเลยก็ได้ แต่ Steve พูดถูก คุณควรกลับไปคุยกับ Jack",
+      "lock": true,
+      "options": [
+        {
+          "en": "I'll go and talk to Jack.",
+          "th": "เดี๋ยวจะไปคุยกับ Jack",
+          "next": "visit:jack"
+        }
+      ]
+    },
+    "lina_l1": {
+      "speaker": "lina",
+      "mood": "lie",
+      "en": "Cash? No, no. There's no cash in there. Only papers.",
+      "th": "เงินสดเหรอ ไม่มีหรอก ในนั้นไม่มีเงินสด มีแต่เอกสาร",
+      "clues": [
+        "c_lina_nocash"
+      ]
+    },
+    "lina_l2": {
+      "speaker": "lina",
+      "mood": "sad",
+      "en": "OK. You're right. There is cash in the cabinet. I took some once, but I put it back. I'm not proud of it. Only Jack and I know about the cash.",
+      "th": "ก็ได้ คุณพูดถูก ในตู้มีเงินสดจริง ฉันเคยหยิบไปครั้งหนึ่ง แต่เอามาคืนแล้ว ฉันไม่ได้ภูมิใจกับเรื่องนี้เลย มีแค่ฉันกับ Jack ที่รู้เรื่องเงินสดนี้",
+      "clues": [
+        "c_lina_confess"
+      ]
+    },
+    "steve_1": {
+      "speaker": "steve",
+      "mood": "normal",
+      "en": "A missing key? Well, I didn't walk past Lina's desk yesterday. But I saw Cherry and Jack walk past it.",
+      "th": "กุญแจหายเหรอ เมื่อวานผมไม่ได้เดินผ่านโต๊ะ Lina เลยนะ แต่ผมเห็น Cherry กับ Jack เดินผ่าน",
+      "clues": [
+        "c_steve_saw"
+      ]
+    },
+    "steve_211": {
+      "speaker": "steve",
+      "mood": "angry",
+      "en": "Yes, I borrowed the key two days ago, but I put it back the same day. Listen, I don't trust Jack. Go and talk to him right now. I think he's lying.",
+      "th": "ใช่ ผมยืมกุญแจไปเมื่อสองวันก่อน แต่คืนในวันเดียวกัน ฟังนะ ผมไม่ไว้ใจ Jack ไปคุยกับเขาเดี๋ยวนี้เลย ผมว่าเขาโกหก",
+      "clues": [
+        "c_steve_returned"
+      ],
+      "lock": true,
+      "options": [
+        {
+          "en": "I'll go and talk to Jack.",
+          "th": "เดี๋ยวจะไปคุยกับ Jack",
+          "next": "visit:jack"
+        },
+        {
+          "en": "I'll go back to Lina.",
+          "th": "กลับไปคุยกับ Lina",
+          "next": "visit:lina"
+        }
+      ]
+    },
+    "steve_again": {
+      "speaker": "steve",
+      "mood": "normal",
+      "en": "You again? I'm busy with these reports. What do you need?",
+      "th": "คุณอีกแล้วเหรอ ผมยุ่งกับรายงานพวกนี้อยู่ ต้องการอะไรอีก"
+    },
+    "steve_s1": {
+      "speaker": "steve",
+      "mood": "lie",
+      "en": "What? I don't play tricks on Jack! Jack is lying. He always tells stories.",
+      "th": "อะไรนะ ผมไม่ได้แกล้ง Jack สักหน่อย Jack โกหก เขาชอบแต่งเรื่องตลอด",
+      "clues": [
+        "c_steve_deny"
+      ]
+    },
+    "steve_s2": {
+      "speaker": "steve",
+      "mood": "sad",
+      "en": "OK, OK. Yes, I play tricks on him. But he laughed at my work in front of everyone! And cash in the cabinet? I didn't know about that. But Cherry asked to borrow money from me last week.",
+      "th": "ก็ได้ๆ ใช่ ผมแกล้งเขา แต่เขาหัวเราะเยาะงานของผมต่อหน้าทุกคน! ส่วนเงินสดในตู้เหรอ ผมไม่รู้เรื่องเลย แต่อาทิตย์ก่อน Cherry มาขอยืมเงินผม",
+      "clues": [
+        "c_steve_confess",
+        "c_steve_cherry_borrow"
+      ]
+    },
+    "cherry_2": {
+      "speaker": "cherry",
+      "mood": "normal",
+      "en": "Hi! Yes, I walked past Lina's desk yesterday, but I didn't see the key.",
+      "th": "สวัสดี ใช่ เมื่อวานฉันเดินผ่านโต๊ะ Lina แต่ไม่เห็นกุญแจนะ",
+      "clues": [
+        "c_cherry_passed"
+      ]
+    },
+    "cherry_again": {
+      "speaker": "cherry",
+      "mood": "normal",
+      "en": "Oh, hi again. Do you have more questions?",
+      "th": "อ้าว สวัสดีอีกครั้ง มีคำถามอีกเหรอ"
+    },
+    "cherry_21": {
+      "speaker": "cherry",
+      "mood": "normal",
+      "en": "Let me think. I last saw it two days ago. Steve took it. But Jack said he wanted to use it next.",
+      "th": "ขอคิดก่อนนะ ฉันเห็นมันครั้งล่าสุดเมื่อสองวันก่อน Steve เอาไป แต่ Jack บอกว่าจะใช้ต่อ",
+      "clues": [
+        "c_last_seen"
+      ]
+    },
+    "cherry_c1": {
+      "speaker": "cherry",
+      "mood": "lie",
+      "en": "What? No! I'm fine. Who told you that?",
+      "th": "อะไรนะ ไม่นะ! ฉันสบายดี ใครบอกคุณ",
+      "clues": [
+        "c_cherry_deny"
+      ]
+    },
+    "cherry_c2": {
+      "speaker": "cherry",
+      "mood": "normal",
+      "en": "Cash? I don't know anything about cash. But last week I saw Lina put an envelope in the cabinet. She looked nervous.",
+      "th": "เงินสดเหรอ ฉันไม่รู้อะไรเรื่องเงินสดเลย แต่อาทิตย์ก่อนฉันเห็น Lina เอาซองใส่ในตู้ ท่าทางเธอร้อนรนมาก",
+      "clues": [
+        "c_envelope"
+      ]
+    },
+    "cherry_c3": {
+      "speaker": "cherry",
+      "mood": "sad",
+      "en": "Yes, it's true. I need money for my rent. I'm sorry I lied. But I really didn't know there was cash in the cabinet!",
+      "th": "ใช่ จริง ฉันต้องใช้เงินจ่ายค่าเช่าห้อง ขอโทษที่โกหกนะ แต่ฉันไม่รู้จริงๆ ว่าในตู้มีเงินสด!",
+      "clues": [
+        "c_cherry_confess"
+      ]
+    },
+    "jack_3": {
+      "speaker": "jack",
+      "mood": "smug",
+      "en": "The key? I didn't see it. But I think Cherry or Steve is lying.",
+      "th": "กุญแจเหรอ ผมไม่เห็นนะ แต่ผมว่า Cherry หรือไม่ก็ Steve โกหก",
+      "flags": [
+        "jack_met"
+      ],
+      "clues": [
+        "c_jack_suspects"
+      ]
+    },
+    "jack_212a": {
+      "speaker": "jack",
+      "mood": "lie",
+      "en": "What? I never said that. Cherry is lying. Or maybe Steve. I think one of them is lying.",
+      "th": "อะไรนะ ผมไม่เคยพูดแบบนั้น Cherry โกหก หรือไม่ก็ Steve ผมว่าต้องมีคนใดคนหนึ่งโกหก",
+      "flags": [
+        "jack_met"
+      ],
+      "clues": [
+        "c_jack_deny",
+        "c_jack_suspects"
+      ]
+    },
+    "jack_212b": {
+      "speaker": "jack",
+      "mood": "angry",
+      "en": "Steve told you that? Of course he blames me. He's an old guy who can't do his job, and he always plays tricks on me!",
+      "th": "Steve บอกคุณแบบนั้นเหรอ ก็แน่ล่ะ เขาต้องโทษผมอยู่แล้ว ตาลุงนั่นทำงานไม่ได้เรื่อง แล้วยังชอบแกล้งผมตลอดเลย!",
+      "flags": [
+        "jack_met"
+      ],
+      "clues": [
+        "c_tricks"
+      ]
+    },
+    "jack_again": {
+      "speaker": "jack",
+      "mood": "smug",
+      "en": "Hey. Did you find the key yet?",
+      "th": "ว่าไง เจอกุญแจหรือยัง"
+    },
+    "jack_33": {
+      "speaker": "jack",
+      "mood": "smug",
+      "en": "Well, Cherry needs money, and there's cash in that filing cabinet. And Steve plays tricks on me all the time.",
+      "th": "ก็ Cherry ร้อนเงิน แล้วในตู้เอกสารนั้นก็มีเงินสด ส่วน Steve ก็แกล้งผมตลอดเวลา",
+      "clues": [
+        "c_cash",
+        "c_cherry_money",
+        "c_tricks"
+      ]
+    },
+    "jack_j2cash": {
+      "speaker": "jack",
+      "mood": "lie",
+      "en": "Everybody in the office knows about it. It's not a secret.",
+      "th": "ทุกคนในออฟฟิศก็รู้กันทั้งนั้น ไม่ใช่ความลับหรอก",
+      "clues": [
+        "c_everyone"
+      ]
+    },
+    "jack_j2steve": {
+      "speaker": "jack",
+      "mood": "angry",
+      "en": "He's lying! Last week he hid my files. He's just angry because his work is so slow. Ask him again.",
+      "th": "เขาโกหก! อาทิตย์ก่อนเขาซ่อนไฟล์ของผม เขาแค่โกรธเพราะทำงานช้าเอง ลองไปถามเขาอีกทีสิ",
+      "clues": [
+        "c_files"
+      ]
+    },
+    "jack_final": {
+      "speaker": "jack",
+      "mood": "lie",
+      "en": "Oh, it's you again. What now? I'm really busy.",
+      "th": "อ้าว คุณอีกแล้ว มีอะไรอีก ผมยุ่งมากนะ",
+      "lock": true,
+      "final": true,
+      "options": [
+        {
+          "en": "Only you and Lina knew about the cash.",
+          "th": "มีแค่คุณกับ Lina ที่รู้เรื่องเงินสด",
+          "next": "jack_confess"
+        },
+        {
+          "en": "You said everyone knew about the cash. That was a lie.",
+          "th": "คุณบอกว่าทุกคนรู้เรื่องเงินสด นั่นคือเรื่องโกหก",
+          "next": "jack_confess"
+        }
+      ]
+    },
+    "jack_confess": {
+      "speaker": "jack",
+      "mood": "sad",
+      "en": "OK. You got me. I took the key. I needed the money, so I wanted the cash. Here's the key, and here's the cash. I'm really sorry.",
+      "th": "ก็ได้ คุณจับผมได้แล้ว ผมเอากุญแจไปเอง ผมต้องการเงิน เลยอยากได้เงินสดในตู้ นี่กุญแจ และนี่เงินสด ผมขอโทษจริงๆ",
+      "lock": true,
+      "final": true,
+      "item": "key",
+      "options": [
+        {
+          "en": "Let's give them back to Lina.",
+          "th": "เอาไปคืน Lina กันเถอะ",
+          "next": "lina_end"
+        }
+      ]
+    },
+    "lina_end": {
+      "speaker": "lina",
+      "mood": "happy",
+      "en": "My key! And the cash! Thank you so much. Jack, we need to have a talk. And you, you are a great detective!",
+      "th": "กุญแจของฉัน! แล้วก็เงินสดด้วย! ขอบคุณมากๆ เลย Jack เราต้องคุยกันหน่อยนะ ส่วนคุณ คุณเป็นนักสืบที่เก่งมาก!",
+      "final": true,
+      "ending": true
+    }
+  }
+}

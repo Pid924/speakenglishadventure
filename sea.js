@@ -1,0 +1,299 @@
+// SEA: สะพานระหว่างเกม Godot กับเบราว์เซอร์
+// เสียงพูด (Text-to-Speech), ฟังเสียง (Speech Recognition, en-US), ตรวจคำตอบ และเล่นคลิปวิดีโอ clips/<nodeId>.mp4
+(function () {
+  "use strict";
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var CLIP_BASE = "clips/";
+
+  // ======================= ตรวจคำพูด =======================
+  var NUM = { 0: "zero", 1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten" };
+  var CONTR = {
+    "i'm": "i am", "i'll": "i will", "i've": "i have", "i'd": "i would", "you're": "you are", "you'll": "you will",
+    "he's": "he is", "she's": "she is", "it's": "it is", "that's": "that is", "there's": "there is", "here's": "here is",
+    "what's": "what is", "who's": "who is", "let's": "let us", "they're": "they are", "we're": "we are", "we'll": "we will",
+    "don't": "do not", "doesn't": "does not", "didn't": "did not", "isn't": "is not", "aren't": "are not", "wasn't": "was not",
+    "can't": "can not", "cannot": "can not", "won't": "will not", "lina's": "lina s", "ok": "okay"
+  };
+  function words(s) {
+    s = String(s || "").toLowerCase().replace(/[‘’`]/g, "'");
+    var out = [];
+    s.replace(/[^a-z0-9'\s-]/g, " ").replace(/-/g, " ").split(/\s+/).forEach(function (w) {
+      w = w.replace(/^'+|'+$/g, "");
+      if (!w) return;
+      var e = CONTR[w];
+      if (e) { e.split(" ").forEach(function (x) { out.push(x); }); return; }
+      w = w.replace(/'s$/, "").replace(/'/g, "");
+      if (NUM[w]) w = NUM[w];
+      if (w) out.push(w);
+    });
+    return out;
+  }
+  function lev(a, b) {
+    var m = a.length, n = b.length;
+    if (!m) return n; if (!n) return m;
+    var prev = [], i, j;
+    for (j = 0; j <= n; j++) prev[j] = j;
+    for (i = 1; i <= m; i++) {
+      var cur = [i];
+      for (j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      prev = cur;
+    }
+    return prev[n];
+  }
+  function close(t, h) {
+    if (t === h) return true;
+    var d = lev(t, h);
+    return t.length >= 8 ? d <= 2 : t.length >= 4 ? d <= 1 : false;
+  }
+  // marks: ผลต่อคำบนจอ (true = พูดแล้ว)
+  function scoreSpeech(target, heard) {
+    var tokens = String(target).split(/\s+/).map(words);
+    var flat = [], owner = [];
+    tokens.forEach(function (p, ti) { p.forEach(function (w) { flat.push(w); owner.push(ti); }); });
+    var hw = words(heard);
+    var used = hw.map(function () { return false; });
+    var got = flat.map(function () { return false; });
+    function free(k, n) { if (k + n > hw.length) return false; for (var q = k; q < k + n; q++) if (used[q]) return false; return true; }
+    for (var j = 0; j < flat.length; j++) {
+      if (got[j]) continue;
+      var t = flat[j], i = -1, k, n, q, done = false;
+      for (k = 0; k < hw.length; k++) if (!used[k] && close(t, hw[k])) { i = k; break; }
+      if (i >= 0) { used[i] = got[j] = true; continue; }
+      for (n = 2; n <= 3 && !done && j + n <= flat.length; n++) {
+        var joined = flat.slice(j, j + n).join("");
+        for (k = 0; k < hw.length; k++) if (!used[k] && close(joined, hw[k])) {
+          used[k] = true; for (q = j; q < j + n; q++) got[q] = true; done = true; break;
+        }
+      }
+      if (done) continue;
+      for (n = 2; n <= 3 && !done; n++) {
+        for (k = 0; k + n <= hw.length; k++) {
+          if (!free(k, n) || !close(t, hw.slice(k, k + n).join(""))) continue;
+          for (q = k; q < k + n; q++) used[q] = true;
+          got[j] = done = true; break;
+        }
+      }
+    }
+    var total = flat.length, hit = got.filter(Boolean).length;
+    var marks = tokens.map(function (_, ti) {
+      for (var j2 = 0; j2 < flat.length; j2++) if (owner[j2] === ti && !got[j2]) return false;
+      return true;
+    });
+    var recall = hit / Math.max(total, 1);
+    var precision = hw.length ? used.filter(Boolean).length / hw.length : 0;
+    var wordScore = recall * (0.75 + 0.25 * precision);
+    var tj = flat.join(""), hj = hw.join("");
+    var charScore = Math.max(0, 1 - lev(tj, hj) / Math.max(tj.length, hj.length, 1));
+    return { score: Math.max(wordScore, charScore), marks: marks, missing: total - hit, total: total };
+  }
+  var MARGIN = 0.12;
+  function allowedMiss(total) { return Math.floor(total / 10); }
+  function matchOptions(texts, heard) {
+    var res = texts.map(function (t) { return scoreSpeech(t, heard); });
+    var order = res.map(function (_, i) { return i; }).sort(function (a, b) { return res[b].score - res[a].score; });
+    var best = order[0], second = order.length > 1 ? res[order[1]].score : 0;
+    var top = res[best];
+    var ok = !!heard && top.missing <= allowedMiss(top.total) && top.score - second >= (texts.length > 1 ? MARGIN : 0);
+    return { ok: ok, best: best, marks: res.map(function (r) { return r.marks; }), missing: top.missing };
+  }
+
+  // ======================= เสียงพูด =======================
+  var canSpeak = !!window.speechSynthesis;
+  var voices = { m: null, f: null, any: null };
+  var MALE = /(david|mark|guy|george|daniel|alex|fred|ryan|thomas|christopher|eric|roger|steffan|male|tom|aaron|arthur|google uk english male)/i;
+  var FEMALE = /(zira|samantha|aria|jenny|susan|hazel|libby|sonia|victoria|karen|moira|tessa|female|google us english|google uk english female|serena|ava|allison)/i;
+  function pickVoices() {
+    if (!canSpeak) return;
+    var en = speechSynthesis.getVoices().filter(function (v) { return v.lang && v.lang.toLowerCase().replace("_", "-").indexOf("en") === 0; });
+    var us = en.filter(function (v) { return /en-(us|gb)/i.test(v.lang.replace("_", "-")); });
+    var pool = us.length ? us : en;
+    function best(list) {
+      for (var i = 0; i < list.length; i++) if (/natural|online|premium|enhanced|neural/i.test(list[i].name)) return list[i];
+      return list[0] || null;
+    }
+    voices.m = best(pool.filter(function (v) { return MALE.test(v.name); }));
+    voices.f = best(pool.filter(function (v) { return FEMALE.test(v.name) && !/male/i.test(v.name.replace(/female/i, "")); }));
+    voices.any = best(pool);
+  }
+  if (canSpeak) { pickVoices(); speechSynthesis.onvoiceschanged = pickVoices; }
+  var speaking = false, speakToken = 0;
+  function speak(text, gender, rate) {
+    stopSpeak();
+    if (!canSpeak) { speaking = false; return false; }
+    var token = ++speakToken;
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US";
+    var v = gender === "m" ? voices.m : voices.f;
+    u.voice = v || voices.any;
+    u.rate = rate || 0.95;
+    u.pitch = !v && gender === "m" ? 0.75 : gender === "f" && !v ? 1.15 : 1;
+    speaking = true;
+    var fin = function () { if (token === speakToken) speaking = false; };
+    u.onend = fin; u.onerror = fin;
+    // กันค้างในเบราว์เซอร์ที่ไม่ส่ง onend
+    setTimeout(fin, 1500 + text.length * 110 / (u.rate || 1));
+    speechSynthesis.speak(u);
+    return true;
+  }
+  function stopSpeak() { speakToken++; speaking = false; if (canSpeak) try { speechSynthesis.cancel(); } catch (e) {} }
+
+  // ======================= ไมโครโฟน =======================
+  var rec = null, mic = null;
+  var st = { mode: "idle", heard: "", marks: null, best: -1, left: 0, limit: 0, msg: "" };
+  function joinSegments(results) {
+    var segs = [];
+    for (var i = 0; i < results.length; i++) {
+      var t = results[i][0].transcript.trim();
+      if (!t) continue;
+      var prev = segs[segs.length - 1];
+      if (prev && t.toLowerCase().indexOf(prev.toLowerCase()) === 0) segs[segs.length - 1] = t; else segs.push(t);
+    }
+    return segs.join(" ");
+  }
+  function micText() { return mic ? mic.done.concat(mic.session ? [mic.session] : []).join(" ").trim() : ""; }
+  function openRec() {
+    rec = new SR();
+    rec.lang = "en-US"; rec.interimResults = true; rec.continuous = true; rec.maxAlternatives = 1;
+    rec.onresult = function (e) { if (mic) { mic.session = joinSegments(e.results); live(); } };
+    rec.onerror = function (e) {
+      if (!mic) return;
+      if (e.error === "not-allowed" || e.error === "service-not-allowed") mic.fatal = "denied";
+      else if (e.error === "network") mic.fatal = "network";
+      else if (e.error === "audio-capture") mic.fatal = "nomic";
+    };
+    rec.onstart = function () { if (mic) mic.active = true; };
+    rec.onend = function () {
+      if (!mic) return;
+      mic.active = false;
+      if (mic.session) { mic.done.push(mic.session); mic.session = ""; }
+      if (mic.fatal) { var m = mic.fatal; end("error"); st.msg = m; return; }
+      if (mic.stopping) { finish(); return; }
+      if (++mic.restarts > 200) { finish(); return; }
+      setTimeout(restart, 150);
+    };
+  }
+  function restart(tries) {
+    tries = tries || 0;
+    if (!mic || mic.stopping) return;
+    try { openRec(); rec.start(); } catch (e) { if (tries < 5) setTimeout(function () { restart(tries + 1); }, 300); }
+  }
+  function live() {
+    var said = micText();
+    st.heard = said;
+    if (!mic || mic.stopping || !said) return;
+    var m = matchOptions(mic.options, said);
+    st.marks = m.marks;
+    if (m.ok) { mic.stopping = true; finish(); }
+  }
+  function finish() {
+    if (!mic) return;
+    clearTimeout(mic.stopTimer);
+    var said = micText(), opts = mic.options;
+    end("idle");
+    var m = matchOptions(opts, said);
+    st.heard = said; st.marks = m.marks; st.best = m.best;
+    st.mode = m.ok ? "done" : "fail";
+    st.msg = said ? (m.ok ? "" : "incomplete") : "silent";
+  }
+  function end(mode) {
+    if (mic) { clearTimeout(mic.stopTimer); clearInterval(mic.tick); }
+    mic = null;
+    if (rec) { rec.onstart = rec.onend = rec.onresult = rec.onerror = null; try { rec.abort(); } catch (e) {} }
+    rec = null;
+    st.mode = mode;
+  }
+  function listen(optionsJson, limit) {
+    stopSpeak();
+    if (!SR) { st.mode = "error"; st.msg = "nosr"; return false; }
+    if (mic) end("idle");
+    var opts = JSON.parse(optionsJson);
+    mic = { options: opts, done: [], session: "", stopping: false, fatal: null, restarts: 0, active: false, stopTimer: null, tick: null };
+    st = { mode: "listening", heard: "", marks: null, best: -1, left: limit, limit: limit, msg: "" };
+    mic.deadline = Date.now() + limit * 1000;
+    mic.tick = setInterval(function () {
+      if (!mic || mic.stopping) return;
+      var left = Math.max(0, mic.deadline - Date.now());
+      st.left = left / 1000;
+      if (left <= 0) stopListen();
+    }, 100);
+    openRec();
+    try { rec.start(); } catch (e) { end("error"); st.msg = "start"; return false; }
+    return true;
+  }
+  // หยุดแล้วตรวจคำตอบทันที
+  function stopListen() {
+    if (!mic || mic.stopping) return;
+    mic.stopping = true;
+    if (!mic.active || !rec) { finish(); return; }
+    mic.stopTimer = setTimeout(finish, 1200);
+    try { rec.stop(); } catch (e) { finish(); }
+  }
+  function cancelListen() { end("idle"); st.heard = ""; st.marks = null; }
+
+  // ======================= คลิปวิดีโอ =======================
+  var clips = {}, probing = 0;
+  function probe(idsJson) {
+    JSON.parse(idsJson).forEach(function (id) {
+      if (id in clips) return;
+      clips[id] = null; probing++;
+      fetch(CLIP_BASE + id + ".mp4", { method: "HEAD", cache: "no-cache" })
+        .then(function (r) { clips[id] = r.ok && !/text\/html/i.test(r.headers.get("content-type") || ""); })
+        .catch(function () { clips[id] = false; })
+        .then(function () { probing--; });
+    });
+  }
+  var vid = null, vidState = "none";
+  function playClip(id, nx, ny, nw, nh) {
+    stopClip();
+    if (!clips[id]) return false;
+    var canvas = document.querySelector("canvas");
+    var r = canvas ? canvas.getBoundingClientRect() : { left: 0, top: 0, width: innerWidth, height: innerHeight };
+    vid = document.createElement("video");
+    vid.src = CLIP_BASE + id + ".mp4";
+    vid.playsInline = true; vid.setAttribute("playsinline", "");
+    vid.style.cssText = "position:fixed;z-index:5;object-fit:cover;border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.45);pointer-events:none;" +
+      "left:" + (r.left + nx * r.width) + "px;top:" + (r.top + ny * r.height) + "px;width:" + (nw * r.width) + "px;height:" + (nh * r.height) + "px";
+    document.body.appendChild(vid);
+    vidState = "playing";
+    vid.onended = function () { vidState = "ended"; };
+    vid.onerror = function () { vidState = "ended"; };
+    var p = vid.play();
+    if (p && p.catch) p.catch(function () { vidState = "ended"; });
+    return true;
+  }
+  function placeClip(nx, ny, nw, nh) {
+    if (!vid) return;
+    var canvas = document.querySelector("canvas");
+    var r = canvas ? canvas.getBoundingClientRect() : { left: 0, top: 0, width: innerWidth, height: innerHeight };
+    vid.style.left = (r.left + nx * r.width) + "px"; vid.style.top = (r.top + ny * r.height) + "px";
+    vid.style.width = (nw * r.width) + "px"; vid.style.height = (nh * r.height) + "px";
+  }
+  function stopClip() {
+    if (vid) { try { vid.pause(); } catch (e) {} vid.remove(); }
+    vid = null; vidState = "none";
+  }
+  function replayClip() { if (vid) { vid.currentTime = 0; vidState = "playing"; vid.play(); return true; } return false; }
+
+  window.SEA = {
+    hasSR: function () { return !!SR; },
+    canSpeak: function () { return canSpeak; },
+    speak: speak,
+    stopSpeak: stopSpeak,
+    isSpeaking: function () { return speaking; },
+    listen: listen,
+    stopListen: stopListen,
+    cancelListen: cancelListen,
+    poll: function () { return JSON.stringify(st); },
+    check: function (optionsJson, text) { return JSON.stringify(matchOptions(JSON.parse(optionsJson), text)); },
+    probe: probe,
+    probing: function () { return probing; },
+    hasClip: function (id) { return !!clips[id]; },
+    playClip: playClip,
+    stopClip: stopClip,
+    placeClip: placeClip,
+    openPage: function (url) { window.open(url, "_blank"); },
+    replayClip: replayClip,
+    clipState: function () { return vidState; },
+    lang: function () { return (navigator.language || "").toLowerCase(); }
+  };
+})();

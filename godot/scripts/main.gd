@@ -1,0 +1,1070 @@
+extends Control
+## เกมนักสืบฝึกพูดภาษาอังกฤษ "Who Took the Key?"
+## ตัวละครพูด → ผู้เล่นอ่านตัวเลือกที่อยากพูดให้ครบทุกคำ → ไปฉากต่อไป
+## ระบบเสียง/ไมค์/วิดีโอ อยู่ใน web/sea.js (เรียกผ่าน JavaScriptBridge)
+
+const LIMIT_START := 15.0
+const LIMIT_STEP := 5.0
+const LIMIT_MAX := 30.0
+const RETRY_PAUSE := 1.8
+const SHOW_TYPE_AFTER := 3
+
+const C_INK := Color("2b2118")
+const C_MUTED := Color("7a6a5c")
+const C_ACCENT := Color("e8590c")
+const C_NAVY := Color("1d2b4f")
+const C_OK := Color("2b8a3e")
+const C_BAD := Color("c92a2a")
+
+var story := Story.new()
+var web := false
+var has_sr := false
+
+var font_body: Font
+var font_bold: Font
+var font_title: Font
+
+# ฉาก
+var bg: Control
+var person: Control
+var fg: Control
+var panel_scroll: ScrollContainer
+var panel: VBoxContainer
+var bubble: PanelContainer
+var name_label: Label
+var en_label: RichTextLabel
+var th_label: Label
+var opts_box: VBoxContainer
+var mic_row: HBoxContainer
+var mic_panel: PanelContainer
+var mic_btn: Button
+var mic_bar: ProgressBar
+var hint_label: Label
+var heard_label: Label
+var type_row: HBoxContainer
+var type_input: LineEdit
+var type_show_btn: Button
+var top_bar: PanelContainer
+var notebook_btn: Button
+var thai_btn: Button
+var fade: ColorRect
+var fade_label: Label
+var toast: PanelContainer
+var toast_label: Label
+var overlay_layer: Control
+var title_screen: Control
+var portrait := false
+
+# สถานะ
+var cur_id := ""
+var cur_speaker := ""
+var cur_opts: Array = []
+var cards: Array = []
+var phase := "title"      # title / speaking / choose / listening / busy
+var fails := 0
+var silent := 0
+var limit := LIMIT_START
+var speak_wait := 0.0
+var clip_on := false
+var show_th := true
+var slow := false
+var last_marks = null
+var stats := {"lines": 0, "tries": 0, "retries": 0}
+var _layout_busy := false
+
+
+# ======================= เริ่มต้น =======================
+func _ready() -> void:
+	web = OS.has_feature("web")
+	if web:
+		has_sr = bool(_js("SEA.hasSR()"))
+	story.load_story()
+	font_body = load("res://fonts/Sarabun-Regular.ttf")
+	font_bold = load("res://fonts/Sarabun-Bold.ttf")
+	font_title = load("res://fonts/Kanit-Bold.ttf")
+	theme = _make_theme()
+	set_anchors_preset(Control.PRESET_FULL_RECT)
+	_build_game()
+	_build_title()
+	get_viewport().size_changed.connect(_on_resize)
+	mic_panel.minimum_size_changed.connect(func(): call_deferred("_layout"))
+	_on_resize()
+	if web:
+		var ids: Array = []
+		for id in story.nodes:
+			ids.append(id)
+		_js("SEA.probe(%s)" % JSON.stringify(JSON.stringify(ids)))
+
+
+func _js(code: String):
+	if not web:
+		return null
+	return JavaScriptBridge.eval(code, true)
+
+
+func _q(s: String) -> String:
+	return JSON.stringify(s)
+
+
+func _make_theme() -> Theme:
+	var t := Theme.new()
+	t.default_font = font_body
+	t.default_font_size = 26
+	t.set_color("font_color", "Label", C_INK)
+	var btn := StyleBoxFlat.new()
+	btn.bg_color = C_ACCENT
+	btn.set_corner_radius_all(40)
+	btn.content_margin_left = 26
+	btn.content_margin_right = 26
+	btn.content_margin_top = 10
+	btn.content_margin_bottom = 12
+	btn.shadow_color = Color(0, 0, 0, 0.18)
+	btn.shadow_size = 6
+	btn.shadow_offset = Vector2(0, 3)
+	var hov := btn.duplicate()
+	hov.bg_color = C_ACCENT.lightened(0.12)
+	var prs := btn.duplicate()
+	prs.bg_color = C_ACCENT.darkened(0.15)
+	var dis := btn.duplicate()
+	dis.bg_color = Color("c9bfb5")
+	t.set_stylebox("normal", "Button", btn)
+	t.set_stylebox("hover", "Button", hov)
+	t.set_stylebox("pressed", "Button", prs)
+	t.set_stylebox("disabled", "Button", dis)
+	t.set_stylebox("focus", "Button", StyleBoxEmpty.new())
+	t.set_color("font_color", "Button", Color.WHITE)
+	t.set_color("font_hover_color", "Button", Color.WHITE)
+	t.set_color("font_pressed_color", "Button", Color.WHITE)
+	t.set_font("font", "Button", font_bold)
+	var le := StyleBoxFlat.new()
+	le.bg_color = Color.WHITE
+	le.set_corner_radius_all(16)
+	le.border_color = Color("e0d4c8")
+	le.set_border_width_all(2)
+	le.content_margin_left = 16
+	le.content_margin_right = 16
+	le.content_margin_top = 8
+	le.content_margin_bottom = 8
+	t.set_stylebox("normal", "LineEdit", le)
+	t.set_stylebox("focus", "LineEdit", le)
+	t.set_color("font_color", "LineEdit", C_INK)
+	t.set_color("font_color", "CheckBox", C_INK)
+	t.set_color("font_hover_color", "CheckBox", C_INK)
+	t.set_color("font_pressed_color", "CheckBox", C_INK)
+	t.set_color("font_hover_pressed_color", "CheckBox", C_INK)
+	t.set_stylebox("normal", "CheckBox", StyleBoxEmpty.new())
+	t.set_stylebox("hover", "CheckBox", StyleBoxEmpty.new())
+	t.set_stylebox("pressed", "CheckBox", StyleBoxEmpty.new())
+	t.set_stylebox("hover_pressed", "CheckBox", StyleBoxEmpty.new())
+	t.set_stylebox("focus", "CheckBox", StyleBoxEmpty.new())
+	var bar_bg := StyleBoxFlat.new()
+	bar_bg.bg_color = Color("eadfd3")
+	bar_bg.set_corner_radius_all(8)
+	var bar_fg := StyleBoxFlat.new()
+	bar_fg.bg_color = C_ACCENT
+	bar_fg.set_corner_radius_all(8)
+	t.set_stylebox("background", "ProgressBar", bar_bg)
+	t.set_stylebox("fill", "ProgressBar", bar_fg)
+	return t
+
+
+func _panel_style(col: Color, radius := 24, shadow := true) -> StyleBoxFlat:
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = col
+	sb.set_corner_radius_all(radius)
+	sb.content_margin_left = 22
+	sb.content_margin_right = 22
+	sb.content_margin_top = 16
+	sb.content_margin_bottom = 16
+	if shadow:
+		sb.shadow_color = Color(0, 0, 0, 0.22)
+		sb.shadow_size = 14
+		sb.shadow_offset = Vector2(0, 5)
+	return sb
+
+
+func _label(text: String, size := 26, col := C_INK, f: Font = null) -> Label:
+	var l := Label.new()
+	l.text = text
+	l.add_theme_font_size_override("font_size", size)
+	l.add_theme_color_override("font_color", col)
+	if f:
+		l.add_theme_font_override("font", f)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	return l
+
+
+func _button(text: String, cb: Callable, col := C_ACCENT, size := 26) -> Button:
+	var b := Button.new()
+	b.text = text
+	b.add_theme_font_size_override("font_size", size)
+	if col != C_ACCENT:
+		for st in ["normal", "hover", "pressed"]:
+			var sb: StyleBoxFlat = theme.get_stylebox(st, "Button").duplicate()
+			sb.bg_color = col if st == "normal" else (col.lightened(0.1) if st == "hover" else col.darkened(0.15))
+			b.add_theme_stylebox_override(st, sb)
+	b.pressed.connect(cb)
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	return b
+
+
+# ======================= สร้างหน้าจอ =======================
+func _build_game() -> void:
+	bg = Control.new()
+	bg.set_script(load("res://scripts/office_bg.gd"))
+	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(bg)
+	person = Control.new()
+	person.set_script(load("res://scripts/person.gd"))
+	person.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(person)
+	fg = Control.new()
+	fg.set_script(load("res://scripts/office_bg.gd"))
+	fg.front = true
+	fg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(fg)
+
+	# แถบด้านบน
+	top_bar = PanelContainer.new()
+	var tsb := _panel_style(Color(C_NAVY, 0.92), 0, false)
+	tsb.content_margin_top = 8
+	tsb.content_margin_bottom = 8
+	top_bar.add_theme_stylebox_override("panel", tsb)
+	add_child(top_bar)
+	var th := HBoxContainer.new()
+	th.add_theme_constant_override("separation", 14)
+	top_bar.add_child(th)
+	var tl := _label("Who Took the Key?", 30, Color("ffd43b"), font_title)
+	tl.name = "TopTitle"
+	tl.autowrap_mode = TextServer.AUTOWRAP_OFF
+	tl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	th.add_child(tl)
+	thai_btn = _button("แปลไทย: เปิด", _toggle_thai, Color("3b4a75"), 22)
+	th.add_child(thai_btn)
+	notebook_btn = _button("สมุดเบาะแส 0", _open_notebook, Color("2f9e44"), 22)
+	th.add_child(notebook_btn)
+
+	# แผงบทสนทนา
+	panel_scroll = ScrollContainer.new()
+	panel_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	add_child(panel_scroll)
+	panel = VBoxContainer.new()
+	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	panel.add_theme_constant_override("separation", 8)
+	panel_scroll.add_child(panel)
+
+	bubble = PanelContainer.new()
+	bubble.add_theme_stylebox_override("panel", _panel_style(Color("fffdf8")))
+	panel.add_child(bubble)
+	var bv := VBoxContainer.new()
+	bv.add_theme_constant_override("separation", 6)
+	bubble.add_child(bv)
+	var nh := HBoxContainer.new()
+	bv.add_child(nh)
+	name_label = _label("", 24, C_ACCENT, font_bold)
+	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	nh.add_child(name_label)
+	nh.add_child(_button("ฟังอีกครั้ง", _replay, Color("8c7b6b"), 20))
+	en_label = RichTextLabel.new()
+	en_label.bbcode_enabled = true
+	en_label.fit_content = true
+	en_label.scroll_active = false
+	en_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	en_label.add_theme_font_override("normal_font", font_bold)
+	en_label.add_theme_font_size_override("normal_font_size", 27)
+	en_label.add_theme_color_override("default_color", C_INK)
+	bv.add_child(en_label)
+	th_label = _label("", 20, C_MUTED)
+	bv.add_child(th_label)
+
+	var ol := _label("พูดตอบ (อ่านให้ครบทุกคำ):", 22, Color.WHITE, font_bold)
+	ol.name = "AnswerLabel"
+	ol.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.55))
+	ol.add_theme_constant_override("outline_size", 6)
+	panel.add_child(ol)
+	opts_box = VBoxContainer.new()
+	opts_box.add_theme_constant_override("separation", 8)
+	panel.add_child(opts_box)
+
+	# แถบไมค์
+	mic_panel = PanelContainer.new()
+	mic_panel.add_theme_stylebox_override("panel", _panel_style(Color("fffdf8"), 24))
+	add_child(mic_panel)
+	var mv := VBoxContainer.new()
+	mv.add_theme_constant_override("separation", 8)
+	mic_panel.add_child(mv)
+	mic_row = HBoxContainer.new()
+	mic_row.add_theme_constant_override("separation", 14)
+	mv.add_child(mic_row)
+	mic_btn = _button("เริ่มพูด", _on_mic, C_ACCENT, 26)
+	mic_btn.custom_minimum_size = Vector2(170, 64)
+	mic_row.add_child(mic_btn)
+	var mvv := VBoxContainer.new()
+	mvv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	mic_row.add_child(mvv)
+	hint_label = _label("", 22, C_MUTED)
+	mvv.add_child(hint_label)
+	mic_bar = ProgressBar.new()
+	mic_bar.show_percentage = false
+	mic_bar.custom_minimum_size = Vector2(0, 12)
+	mic_bar.max_value = 1.0
+	mic_bar.value = 0.0
+	mvv.add_child(mic_bar)
+	heard_label = _label("", 22, C_INK)
+	mv.add_child(heard_label)
+	type_show_btn = _button("พิมพ์แทน", _show_typing, Color("8c7b6b"), 20)
+	type_show_btn.visible = false
+	type_show_btn.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	mv.add_child(type_show_btn)
+	type_row = HBoxContainer.new()
+	type_row.visible = false
+	mv.add_child(type_row)
+	type_input = LineEdit.new()
+	type_input.placeholder_text = "พิมพ์ประโยคที่อยากตอบ"
+	type_input.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	type_input.text_submitted.connect(func(_t): _submit_typed())
+	type_input.keep_editing_on_text_submit = true
+	type_row.add_child(type_input)
+	type_row.add_child(_button("ส่ง", _submit_typed, C_NAVY, 22))
+
+	# ตัวแจ้งเบาะแสใหม่
+	toast = PanelContainer.new()
+	toast.add_theme_stylebox_override("panel", _panel_style(Color("2f9e44"), 20))
+	toast_label = _label("", 22, Color.WHITE, font_bold)
+	toast.add_child(toast_label)
+	toast.modulate.a = 0.0
+	toast.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(toast)
+
+	fade = ColorRect.new()
+	fade.color = Color(0.07, 0.09, 0.16, 1.0)
+	fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	fade.modulate.a = 0.0
+	add_child(fade)
+	fade_label = _label("", 40, Color.WHITE, font_title)
+	fade_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	fade_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	fade_label.set_anchors_preset(Control.PRESET_FULL_RECT)
+	fade.add_child(fade_label)
+
+	overlay_layer = Control.new()
+	overlay_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	overlay_layer.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(overlay_layer)
+
+
+func _build_title() -> void:
+	title_screen = ColorRect.new()
+	title_screen.color = Color(0.07, 0.09, 0.16, 0.86)
+	title_screen.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(title_screen)
+	var sc := ScrollContainer.new()
+	sc.set_anchors_preset(Control.PRESET_FULL_RECT)
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	title_screen.add_child(sc)
+	var cc := CenterContainer.new()
+	cc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	cc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	sc.add_child(cc)
+	var card := PanelContainer.new()
+	card.name = "Card"
+	var csb := _panel_style(Color("fffaf3"), 32)
+	csb.content_margin_left = 40
+	csb.content_margin_right = 40
+	csb.content_margin_top = 24
+	csb.content_margin_bottom = 30
+	card.add_theme_stylebox_override("panel", csb)
+	cc.add_child(card)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 12)
+	card.add_child(v)
+	var key := Control.new()
+	key.set_script(load("res://scripts/key_icon.gd"))
+	key.custom_minimum_size = Vector2(0, 80)
+	v.add_child(key)
+	var t := _label("Who Took the Key?", 52, C_NAVY, font_title)
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(t)
+	var st := _label("เกมนักสืบ ฝึกพูดภาษาอังกฤษ", 26, C_ACCENT, font_bold)
+	st.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(st)
+	v.add_child(_label("กุญแจตู้เอกสารของ Lina หายไป! เธอสงสัย Steve, Cherry และ Jack ลองคุยกับทุกคน เก็บเบาะแส และจับให้ได้ว่าใครโกหก เพราะทุกคนอาจไม่ได้พูดความจริง", 22, C_INK))
+	if web and not has_sr:
+		v.add_child(_label("เบราว์เซอร์นี้ฟังเสียงไม่ได้ แนะนำ Chrome, Edge หรือ Safari (หรือพิมพ์คำตอบแทน)", 20, C_BAD, font_bold))
+	var go := _button("เริ่มสืบสวน", _start_game, C_ACCENT, 30)
+	go.custom_minimum_size = Vector2(0, 68)
+	v.add_child(go)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 24)
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.add_child(row)
+	var cb1 := CheckBox.new()
+	cb1.text = "แสดงคำแปลไทย"
+	cb1.button_pressed = true
+	cb1.add_theme_font_size_override("font_size", 22)
+	cb1.toggled.connect(func(on): show_th = on; _update_thai())
+	row.add_child(cb1)
+	var cb2 := CheckBox.new()
+	cb2.text = "ตัวละครพูดช้าลง"
+	cb2.add_theme_font_size_override("font_size", 22)
+	cb2.toggled.connect(func(on): slow = on)
+	row.add_child(cb2)
+	v.add_child(_label("วิธีเล่น: ตัวละครพูดภาษาอังกฤษ แล้วไมค์จะเปิดเอง อ่านประโยคที่อยากตอบให้ครบทุกคำ พูดครบแล้วไปต่อเอง · แตะการ์ดคำตอบเพื่อฟังวิธีออกเสียงได้ · เปิด \"สมุดเบาะแส\" ดูสิ่งที่รู้มาแล้ว", 19, C_MUTED))
+	if web:
+		var pl := _button("คำสั่งสร้างวิดีโอตัวละคร (prompt.html)", func(): _js("SEA.openPage('prompt.html')"), Color("8c7b6b"), 18)
+		pl.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		v.add_child(pl)
+
+
+# ======================= จัดวาง =======================
+func _on_resize() -> void:
+	if _layout_busy:
+		return
+	_layout_busy = true
+	var win := get_window()
+	var ws := Vector2(win.size)
+	var want := Vector2i(600, 1000) if ws.y > ws.x * 1.05 else Vector2i(1280, 720)
+	if win.content_scale_size != want:
+		win.content_scale_size = want
+	_layout_busy = false
+	call_deferred("_layout")
+
+
+func _layout() -> void:
+	var vs := get_viewport_rect().size
+	size = vs
+	portrait = vs.y > vs.x * 1.05
+	var bar_h := 64.0
+	var tt := top_bar.find_child("TopTitle", true, false)
+	if tt:
+		tt.text = "Who Took the Key?" if not portrait else ""
+	top_bar.position = Vector2.ZERO
+	top_bar.size = Vector2(vs.x, bar_h)
+	var pr: Rect2
+	var pan: Rect2
+	if portrait:
+		pr = Rect2(vs.x * 0.16, bar_h + 10, vs.x * 0.68, vs.y * 0.34)
+		pan = Rect2(vs.x * 0.04, pr.end.y + 8, vs.x * 0.92, vs.y - pr.end.y - 18)
+	else:
+		pr = Rect2(vs.x * 0.02, vs.y * 0.17, vs.x * 0.42, vs.y * 0.83)
+		pan = Rect2(vs.x * 0.46, bar_h + 14, vs.x * 0.52, vs.y - bar_h - 24)
+	for c in [bg, fg]:
+		c.position = Vector2.ZERO
+		c.size = vs
+		c.focus = pr
+		c.queue_redraw()
+	person.position = pr.position
+	person.size = pr.size
+	mic_panel.size = Vector2(pan.size.x, 0)
+	mic_panel.reset_size()
+	var mh := mic_panel.get_combined_minimum_size().y
+	mic_panel.size = Vector2(pan.size.x, mh)
+	mic_panel.position = Vector2(pan.position.x, pan.end.y - mh)
+	panel_scroll.position = pan.position
+	panel_scroll.size = Vector2(pan.size.x, pan.size.y - mh - 10)
+	panel.custom_minimum_size = Vector2(pan.size.x - 14, 0)
+	fade.position = Vector2.ZERO
+	fade.size = vs
+	toast.position = Vector2(vs.x * 0.5 - toast.size.x * 0.5, bar_h + 12)
+	var tc := title_screen.find_child("Card", true, false)
+	if tc:
+		tc.custom_minimum_size = Vector2(min(vs.x * 0.92, 860.0), 0)
+	if clip_on:
+		var n := _clip_rect()
+		_js("SEA.placeClip(%f,%f,%f,%f)" % [n.position.x, n.position.y, n.size.x, n.size.y])
+
+
+func _clip_rect() -> Rect2:
+	var vs := get_viewport_rect().size
+	var r := Rect2(person.position, person.size)
+	# วิดีโอแนวตั้ง 9:16 หรือแนวนอนตามพื้นที่
+	var w: float = min(r.size.x, r.size.y * (0.75 if not portrait else 1.4))
+	var h := r.size.y * (0.92 if not portrait else 1.0)
+	var x := r.position.x + (r.size.x - w) / 2
+	var y := r.position.y + (r.size.y - h) / 2
+	return Rect2(x / vs.x, y / vs.y, w / vs.x, h / vs.y)
+
+
+# ======================= ลำดับเกม =======================
+func _start_game() -> void:
+	story.reset()
+	stats = {"lines": 0, "tries": 0, "retries": 0}
+	_update_notebook_btn()
+	var tw := create_tween()
+	tw.tween_property(title_screen, "modulate:a", 0.0, 0.4)
+	tw.tween_callback(func(): title_screen.visible = false)
+	cur_speaker = ""
+	_go(story.data["start"])
+
+
+func _go(next: String) -> void:
+	var id := story.resolve(next)
+	var sp: String = story.node(id)["speaker"]
+	if sp != cur_speaker and cur_speaker != "":
+		phase = "busy"
+		_clear_options()
+		fade_label.text = "ไปคุยกับ " + story.character(sp)["name"] + " ..."
+		var tw := create_tween()
+		tw.tween_property(fade, "modulate:a", 1.0, 0.35)
+		tw.tween_interval(0.45)
+		tw.tween_callback(func(): _show_node(id))
+		tw.tween_property(fade, "modulate:a", 0.0, 0.35)
+	else:
+		_show_node(id)
+
+
+func _show_node(id: String) -> void:
+	cur_id = id
+	var n: Dictionary = story.node(id)
+	var sp: String = n["speaker"]
+	cur_speaker = sp
+	var ch := story.character(sp)
+	bg.set_place(ch["place"])
+	fg.set_place(ch["place"])
+	person.set_who(sp)
+	person.mood = n.get("mood", "normal")
+	var fresh := story.apply(id)
+	stats["lines"] += 1
+	name_label.text = ch["name"] + "  ·  " + ch["role"]
+	en_label.text = n["en"]
+	en_label.visible_ratio = 0.0
+	var tw := create_tween()
+	tw.tween_property(en_label, "visible_ratio", 1.0, clamp(n["en"].length() * 0.025, 0.6, 3.0))
+	th_label.text = n["th"]
+	_update_thai()
+	_clear_options()
+	fails = 0
+	silent = 0
+	limit = LIMIT_START
+	type_show_btn.visible = false
+	type_row.visible = web and not has_sr
+	heard_label.text = ""
+	_update_notebook_btn()
+	if fresh.size() > 0:
+		var lines: Array = []
+		for c in fresh:
+			lines.append("+ " + story.clue_text(c))
+		_toast("ได้เบาะแสใหม่!\n" + "\n".join(lines))
+		var pt := create_tween()
+		pt.tween_property(notebook_btn, "scale", Vector2(1.15, 1.15), 0.15)
+		pt.tween_property(notebook_btn, "scale", Vector2.ONE, 0.2)
+	if n.get("item", "") == "key":
+		_toast("ได้กุญแจและเงินสดคืนแล้ว!")
+	_say_line()
+
+
+func _say_line() -> void:
+	phase = "speaking"
+	hint_label.text = "กำลังฟังตัวละครพูด..."
+	mic_btn.disabled = true
+	mic_bar.value = 0.0
+	var n: Dictionary = story.node(cur_id)
+	clip_on = false
+	if web and bool(_js("SEA.hasClip(%s)" % _q(cur_id))):
+		var r := _clip_rect()
+		clip_on = bool(_js("SEA.playClip(%s,%f,%f,%f,%f)" % [_q(cur_id), r.position.x, r.position.y, r.size.x, r.size.y]))
+	if clip_on:
+		person.visible = false
+		speak_wait = 0.5
+	else:
+		person.visible = true
+		_speak(n["en"], story.character(cur_speaker)["gender"])
+		speak_wait = 0.4 if web else n["en"].length() * 0.05
+
+
+func _speak(text: String, gender: String) -> void:
+	if web:
+		_js("SEA.speak(%s,%s,%f)" % [_q(text), _q(gender), 0.78 if slow else 0.95])
+
+
+func _replay() -> void:
+	if phase == "title" or cur_id == "":
+		return
+	if phase == "listening":
+		_js("SEA.cancelListen()")
+	if clip_on and bool(_js("SEA.replayClip()")):
+		phase = "speaking"
+		speak_wait = 0.5
+		return
+	_say_line_again()
+
+
+func _say_line_again() -> void:
+	var n: Dictionary = story.node(cur_id)
+	phase = "speaking"
+	mic_btn.disabled = true
+	_speak(n["en"], story.character(cur_speaker)["gender"])
+	speak_wait = 0.4 if web else n["en"].length() * 0.05
+
+
+func _line_done() -> void:
+	person.talking = false
+	var n: Dictionary = story.node(cur_id)
+	if n.get("ending", false):
+		phase = "busy"
+		get_tree().create_timer(1.0).timeout.connect(_show_ending)
+		return
+	if story.solved() and not story.solved_shown:
+		story.solved_shown = true
+		phase = "busy"
+		_show_conclusion()
+		return
+	_present_options()
+
+
+func _present_options() -> void:
+	if cards.is_empty():
+		cur_opts = story.options_for(cur_id)
+		_build_cards()
+	phase = "choose"
+	mic_btn.disabled = false
+	if web and has_sr:
+		get_tree().create_timer(0.35).timeout.connect(func():
+			if phase == "choose":
+				_start_listening())
+	else:
+		hint_label.text = "พิมพ์ประโยคที่อยากตอบ แล้วกดส่ง"
+		type_row.visible = true
+		type_input.grab_focus()
+		type_input.edit()
+		call_deferred("_layout")
+
+
+func _clear_options() -> void:
+	for c in opts_box.get_children():
+		c.queue_free()
+	cards.clear()
+	cur_opts = []
+	panel.get_node("AnswerLabel").visible = false
+
+
+func _build_cards() -> void:
+	panel.get_node("AnswerLabel").visible = true
+	panel.get_node("AnswerLabel").text = "พูดตอบ (อ่านให้ครบทุกคำ):" if cur_opts.size() > 1 else "พูดประโยคนี้ให้ครบทุกคำ:"
+	var i := 0
+	for o in cur_opts:
+		var card := PanelContainer.new()
+		card.add_theme_stylebox_override("panel", _card_style(Color.WHITE, Color("e8ddd2")))
+		card.mouse_filter = Control.MOUSE_FILTER_STOP
+		card.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		var idx := i
+		card.gui_input.connect(func(ev): _card_input(ev, idx))
+		var h := HBoxContainer.new()
+		h.add_theme_constant_override("separation", 14)
+		h.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		card.add_child(h)
+		var num := _label(str(i + 1), 26, Color.WHITE, font_title)
+		num.autowrap_mode = TextServer.AUTOWRAP_OFF
+		num.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		num.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		num.custom_minimum_size = Vector2(38, 38)
+		var nb := StyleBoxFlat.new()
+		nb.bg_color = C_NAVY
+		nb.set_corner_radius_all(22)
+		num.add_theme_stylebox_override("normal", nb)
+		num.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		h.add_child(num)
+		var v := VBoxContainer.new()
+		v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		h.add_child(v)
+		var en := RichTextLabel.new()
+		en.bbcode_enabled = true
+		en.fit_content = true
+		en.scroll_active = false
+		en.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		en.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		en.add_theme_font_override("normal_font", font_bold)
+		en.add_theme_font_size_override("normal_font_size", 25)
+		en.add_theme_color_override("default_color", C_INK)
+		en.text = _marked(o["en"], null, false)
+		v.add_child(en)
+		var th := _label(o["th"], 18, C_MUTED)
+		th.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		th.visible = show_th
+		th.name = "TH"
+		v.add_child(th)
+		var hear := _label("ฟัง", 16, C_MUTED)
+		hear.autowrap_mode = TextServer.AUTOWRAP_OFF
+		hear.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		hear.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		h.add_child(hear)
+		opts_box.add_child(card)
+		cards.append({"card": card, "en": en})
+		card.modulate.a = 0.0
+		card.position.x += 30
+		var tw := create_tween()
+		tw.tween_interval(0.08 * i)
+		tw.tween_property(card, "modulate:a", 1.0, 0.25)
+		i += 1
+	panel_scroll.scroll_vertical = 0
+
+
+func _card_style(col: Color, border: Color) -> StyleBoxFlat:
+	var sb := _panel_style(col, 20)
+	sb.border_color = border
+	sb.set_border_width_all(3)
+	sb.shadow_size = 6
+	sb.content_margin_top = 7
+	sb.content_margin_bottom = 7
+	sb.content_margin_left = 14
+	return sb
+
+
+func _card_input(ev: InputEvent, idx: int) -> void:
+	if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
+		if phase == "listening":
+			_js("SEA.cancelListen()")
+			phase = "choose"
+			_set_mic_ui(false)
+			hint_label.text = "ฟังตัวอย่าง แล้วกด \"เริ่มพูด\""
+		if phase == "choose" and idx < cur_opts.size():
+			_speak(cur_opts[idx]["en"], "f")
+
+
+func _marked(text: String, marks, show_missing: bool) -> String:
+	var toks := text.split(" ", false)
+	var out: Array = []
+	for i in toks.size():
+		var w := toks[i].replace("[", "(").replace("]", ")")
+		if marks != null and i < marks.size():
+			if marks[i]:
+				w = "[color=#2b8a3e]" + w + "[/color]"
+			elif show_missing:
+				w = "[color=#c92a2a][u]" + w + "[/u][/color]"
+		out.append(w)
+	return " ".join(out)
+
+
+func _paint_marks(marks, show_missing: bool, best := -1) -> void:
+	for i in cards.size():
+		var m = null
+		if marks != null and i < marks.size():
+			m = marks[i]
+		var miss := show_missing and (best == -1 or best == i)
+		cards[i]["en"].text = _marked(cur_opts[i]["en"], m, miss)
+
+
+# ======================= ไมโครโฟน =======================
+func _set_mic_ui(on: bool) -> void:
+	mic_btn.text = "หยุด / ส่ง" if on else "เริ่มพูด"
+	var col := C_BAD if on else C_ACCENT
+	var sb: StyleBoxFlat = theme.get_stylebox("normal", "Button").duplicate()
+	sb.bg_color = col
+	mic_btn.add_theme_stylebox_override("normal", sb)
+	mic_btn.add_theme_stylebox_override("hover", sb)
+
+
+func _on_mic() -> void:
+	if phase == "listening":
+		_js("SEA.stopListen()")
+		hint_label.text = "กำลังตรวจ..."
+		return
+	if phase == "choose":
+		if web and has_sr:
+			_start_listening()
+		else:
+			_show_typing()
+
+
+func _start_listening() -> void:
+	if not (web and has_sr):
+		return
+	var texts: Array = []
+	for o in cur_opts:
+		texts.append(o["en"])
+	var ok = _js("SEA.listen(%s,%f)" % [_q(JSON.stringify(texts)), limit])
+	if not ok:
+		hint_label.text = "เปิดไมค์ไม่ได้ ลองกด \"เริ่มพูด\" อีกครั้ง หรือพิมพ์แทน"
+		type_show_btn.visible = true
+		return
+	phase = "listening"
+	stats["tries"] += 1
+	_set_mic_ui(true)
+	heard_label.text = "กำลังฟัง..."
+
+
+func _poll_mic() -> void:
+	var raw = _js("SEA.poll()")
+	if raw == null:
+		return
+	var st = JSON.parse_string(str(raw))
+	if typeof(st) != TYPE_DICTIONARY:
+		return
+	var lim: float = max(1.0, float(st.get("limit", limit)))
+	match st["mode"]:
+		"listening":
+			mic_bar.value = float(st["left"]) / lim
+			hint_label.text = "พูดได้เลย... เหลือ %d วินาที" % int(ceil(float(st["left"])))
+			heard_label.text = ("ได้ยิน: " + st["heard"]) if st["heard"] != "" else "กำลังฟัง..."
+			if st["marks"] != null:
+				_paint_marks(st["marks"], false)
+		"done":
+			_set_mic_ui(false)
+			heard_label.text = "ได้ยิน: " + st["heard"]
+			_choose(int(st["best"]), st["marks"])
+		"fail":
+			_set_mic_ui(false)
+			_failed(st)
+		"error":
+			_set_mic_ui(false)
+			phase = "choose"
+			var msg := "ไมค์มีปัญหา ลองใหม่ หรือพิมพ์แทน"
+			match str(st.get("msg", "")):
+				"denied": msg = "ไม่ได้รับอนุญาตให้ใช้ไมค์ พิมพ์คำตอบแทนได้"
+				"network": msg = "ระบบฟังเสียงต้องใช้อินเทอร์เน็ต ลองใหม่อีกครั้ง"
+				"nomic": msg = "ไม่พบไมโครโฟน พิมพ์คำตอบแทนได้"
+			hint_label.text = msg
+			type_row.visible = true
+			_js("SEA.cancelListen()")
+		"idle":
+			pass
+
+
+func _failed(st: Dictionary) -> void:
+	phase = "choose"
+	fails += 1
+	stats["retries"] += 1
+	var said: String = st.get("heard", "")
+	if said == "":
+		silent += 1
+		heard_label.text = "ไม่ได้ยินเสียงเลย"
+	else:
+		silent = 0
+		heard_label.text = "ได้ยิน: " + said
+	_paint_marks(st["marks"], said != "", int(st.get("best", -1)) if said != "" else -1)
+	limit = min(LIMIT_MAX, limit + LIMIT_STEP)
+	if fails >= SHOW_TYPE_AFTER:
+		type_show_btn.visible = true
+	if silent >= 2:
+		hint_label.text = "กด \"เริ่มพูด\" เมื่อพร้อม"
+		return
+	hint_label.text = "ยังไม่ครบ คำสีแดงคือคำที่ขาด เดี๋ยวไมค์เปิดใหม่ (ได้เวลาเพิ่มเป็น %d วินาที)" % int(limit)
+	var id := cur_id
+	get_tree().create_timer(RETRY_PAUSE).timeout.connect(func():
+		if cur_id == id and phase == "choose":
+			_start_listening())
+
+
+func _show_typing() -> void:
+	type_row.visible = true
+	type_input.grab_focus()
+	type_input.edit()
+	call_deferred("_layout")
+
+
+func _submit_typed() -> void:
+	if phase != "choose" and phase != "listening":
+		return
+	var text := type_input.text.strip_edges()
+	if text == "":
+		return
+	if phase == "listening":
+		_js("SEA.cancelListen()")
+		_set_mic_ui(false)
+	var texts: Array = []
+	for o in cur_opts:
+		texts.append(o["en"])
+	var res: Dictionary
+	if web:
+		res = JSON.parse_string(str(_js("SEA.check(%s,%s)" % [_q(JSON.stringify(texts)), _q(text)])))
+	else:
+		res = _local_check(texts, text)
+	stats["tries"] += 1
+	if res["ok"]:
+		type_input.text = ""
+		_choose(int(res["best"]), res["marks"])
+	else:
+		phase = "choose"
+		fails += 1
+		_paint_marks(res["marks"], true, int(res["best"]))
+		hint_label.text = "ยังไม่ครบ คำสีแดงคือคำที่ขาด"
+
+
+func _local_check(texts: Array, text: String) -> Dictionary:
+	var norm := func(s: String) -> String:
+		return s.to_lower().replace(".", "").replace(",", "").replace("?", "").replace("!", "").strip_edges()
+	for i in texts.size():
+		if norm.call(texts[i]) == norm.call(text):
+			return {"ok": true, "best": i, "marks": null}
+	return {"ok": false, "best": 0, "marks": null}
+
+
+func _choose(idx: int, marks) -> void:
+	phase = "busy"
+	mic_btn.disabled = true
+	_paint_marks(marks, false)
+	hint_label.text = "เยี่ยม!"
+	mic_bar.value = 0.0
+	for i in cards.size():
+		var c: PanelContainer = cards[i]["card"]
+		if i == idx:
+			c.add_theme_stylebox_override("panel", _card_style(Color("ebfbee"), C_OK))
+			var tw := create_tween()
+			tw.tween_property(c, "scale", Vector2(1.03, 1.03), 0.12)
+			tw.tween_property(c, "scale", Vector2.ONE, 0.15)
+		else:
+			c.modulate.a = 0.35
+	var next: String = cur_opts[idx]["next"]
+	if web and clip_on:
+		_js("SEA.stopClip()")
+		clip_on = false
+	get_tree().create_timer(0.8).timeout.connect(func(): _go(next))
+
+
+# ======================= ทุกเฟรม =======================
+func _process(delta: float) -> void:
+	match phase:
+		"speaking":
+			speak_wait -= delta
+			var busy := false
+			if web:
+				if clip_on:
+					busy = str(_js("SEA.clipState()")) == "playing"
+				else:
+					busy = bool(_js("SEA.isSpeaking()"))
+			person.talking = busy if web else speak_wait > 0.0
+			if speak_wait <= 0.0 and not busy:
+				_line_done()
+		"listening":
+			_poll_mic()
+
+
+# ======================= แปลไทย / สมุดเบาะแส / แจ้งเตือน =======================
+func _toggle_thai() -> void:
+	show_th = not show_th
+	_update_thai()
+
+
+func _update_thai() -> void:
+	thai_btn.text = "แปลไทย: " + ("เปิด" if show_th else "ปิด")
+	th_label.visible = show_th
+	for c in cards:
+		var th = c["card"].find_child("TH", true, false)
+		if th:
+			th.visible = show_th
+
+
+func _update_notebook_btn() -> void:
+	notebook_btn.text = "สมุดเบาะแส %d/%d" % [story.found.size(), story.data["clues"].size()]
+
+
+func _toast(text: String) -> void:
+	toast.modulate.a = 0.0
+	toast_label.text = text
+	var vs := get_viewport_rect().size
+	toast_label.custom_minimum_size = Vector2(min(vs.x * 0.8, 620.0) if portrait else min(person.size.x * 0.85, 480.0), 0)
+	await get_tree().process_frame
+	toast.size = toast.get_combined_minimum_size()
+	if portrait:
+		toast.position = Vector2(vs.x * 0.5 - toast.size.x * 0.5, 76)
+	else:
+		toast.position = Vector2(person.position.x + 10, 80)
+	var tw := create_tween()
+	tw.tween_property(toast, "modulate:a", 1.0, 0.25)
+	tw.tween_interval(3.2)
+	tw.tween_property(toast, "modulate:a", 0.0, 0.5)
+
+
+func _overlay(build: Callable) -> Control:
+	var dim := ColorRect.new()
+	dim.color = Color(0.05, 0.07, 0.12, 0.72)
+	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	overlay_layer.add_child(dim)
+	var sc := ScrollContainer.new()
+	sc.set_anchors_preset(Control.PRESET_FULL_RECT)
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	dim.add_child(sc)
+	var cc := CenterContainer.new()
+	cc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	cc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	sc.add_child(cc)
+	var card := PanelContainer.new()
+	var csb := _panel_style(Color("fffaf3"), 28)
+	csb.content_margin_left = 34
+	csb.content_margin_right = 34
+	csb.content_margin_top = 24
+	csb.content_margin_bottom = 26
+	card.add_theme_stylebox_override("panel", csb)
+	var vs := get_viewport_rect().size
+	card.custom_minimum_size = Vector2(min(vs.x * 0.9, 760.0), 0)
+	cc.add_child(card)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 12)
+	card.add_child(v)
+	build.call(v, dim)
+	dim.modulate.a = 0.0
+	create_tween().tween_property(dim, "modulate:a", 1.0, 0.25)
+	return dim
+
+
+func _open_notebook() -> void:
+	if phase == "title":
+		return
+	_overlay(func(v: VBoxContainer, dim: Control):
+		v.add_child(_label("สมุดเบาะแส", 40, C_NAVY, font_title))
+		v.add_child(_label("ได้แล้ว %d จาก %d ข้อ · ข้อที่มีดาวคือคำสารภาพสำคัญ" % [story.found.size(), story.data["clues"].size()], 20, C_MUTED))
+		for c in story.data["clues"]:
+			var got: bool = story.flags.has(c["id"])
+			var txt: String = ("★ " if c.get("key", false) else "• ") + (c["th"] if got else "? ? ?")
+			v.add_child(_label(txt, 22, C_INK if got else Color("b5a99c"), font_bold if c.get("key", false) and got else null))
+		v.add_child(_button("ปิด", func(): dim.queue_free(), C_NAVY, 24)))
+
+
+func _show_conclusion() -> void:
+	var s: Dictionary = story.data["solve"]
+	_overlay(func(v: VBoxContainer, dim: Control):
+		var key := Control.new()
+		key.set_script(load("res://scripts/key_icon.gd"))
+		key.custom_minimum_size = Vector2(0, 100)
+		v.add_child(key)
+		v.add_child(_label(s["title"], 36, C_ACCENT, font_title))
+		for r in s["reasons"]:
+			v.add_child(_label("• " + r, 24, C_INK))
+		v.add_child(_label("ตอนนี้ทุกคนจะบอกให้คุณกลับไปหา Jack", 20, C_MUTED))
+		var b := _button("ไปต่อ", _close_conclusion.bind(dim), C_ACCENT, 28)
+		v.add_child(b)
+		b.call_deferred("grab_focus"))
+
+
+func _show_ending() -> void:
+	var total: int = story.data["clues"].size()
+	_overlay(func(v: VBoxContainer, dim: Control):
+		var key := Control.new()
+		key.set_script(load("res://scripts/key_icon.gd"))
+		key.custom_minimum_size = Vector2(0, 140)
+		v.add_child(key)
+		var t := _label("คดีปิดแล้ว!", 56, C_ACCENT, font_title)
+		t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		v.add_child(t)
+		v.add_child(_label("Jack คืนกุญแจและเงินสดให้ Lina แล้ว คุณคือนักสืบตัวจริง!", 26, C_INK, font_bold))
+		v.add_child(_label("บทสนทนาที่ผ่านมา: %d ฉาก\nเบาะแสที่เก็บได้: %d / %d\nพูดตอบทั้งหมด: %d ครั้ง (ต้องพูดซ้ำ %d ครั้ง)" % [stats["lines"], story.found.size(), total, stats["tries"], stats["retries"]], 24, C_MUTED))
+		var b := _button("เล่นอีกครั้ง", _close_ending.bind(dim), C_ACCENT, 30)
+		v.add_child(b)
+		b.call_deferred("grab_focus"))
+
+
+func _close_conclusion(dim: Control) -> void:
+	dim.queue_free()
+	_present_options()
+
+
+func _close_ending(dim: Control) -> void:
+	dim.queue_free()
+	_restart()
+
+
+func _restart() -> void:
+	phase = "title"
+	title_screen.visible = true
+	title_screen.modulate.a = 1.0
+	cur_id = ""
+	cur_speaker = ""
+	_clear_options()
+	en_label.text = ""
+	th_label.text = ""
+	name_label.text = ""
+	person.visible = true
+	if web:
+		_js("SEA.stopClip()")
+		_js("SEA.stopSpeak()")

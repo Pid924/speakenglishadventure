@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>คำสั่งสร้างวิดีโอ · Who Took the Key?</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet" />
+<style>
+  body { font-family: "Sarabun", sans-serif; max-width: 880px; margin: 0 auto; padding: 16px; background: #f6f3ee; color: #2b2118; }
+  h1 { color: #1d2b4f; margin-bottom: 4px; }
+  h2 { margin-top: 32px; border-bottom: 3px solid #f2c14e; padding-bottom: 4px; color: #1d2b4f; }
+  a { color: #e8590c; }
+  .steps { background: #fff; border-radius: 14px; padding: 12px 16px 12px 34px; line-height: 1.7; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+  .card { background: #fff; border-radius: 14px; padding: 12px 14px; margin: 10px 0; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+  .card.done { opacity: .55; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .file { font-family: ui-monospace, monospace; background: #fff0d6; color: #b03a0c; padding: 2px 8px; border-radius: 6px; font-weight: 700; }
+  .who { color: #7a6a5c; font-size: 14px; }
+  .en { font-weight: 700; margin: 6px 0 2px; }
+  .th { color: #7a6a5c; font-size: 14px; }
+  .warn { color: #c92a2a; font-size: 13px; font-weight: 700; }
+  pre { white-space: pre-wrap; background: #f8f9fa; border-radius: 10px; padding: 10px; font-size: 13px; margin: 8px 0 0; }
+  button { font: inherit; font-weight: 700; border: 0; border-radius: 999px; padding: 6px 14px; background: #e8590c; color: #fff; cursor: pointer; }
+  button.copied { background: #2b8a3e; }
+  .status { font-size: 13px; font-weight: 700; }
+  .ok { color: #2b8a3e; } .no { color: #c92a2a; }
+  .progress { font-weight: 700; font-size: 18px; }
+  details summary { cursor: pointer; color: #7a6a5c; font-size: 14px; margin-top: 6px; }
+</style>
+</head>
+<body>
+<h1>🎬 คำสั่งสร้างวิดีโอตัวละคร</h1>
+<p>เกม <a href="./">Who Took the Key?</a> · หน้านี้สร้างคำสั่ง (prompt) ให้ทุกประโยคที่ตัวละครพูด ใช้กับ Gemini (สร้างรูปภาพ และสร้างวิดีโอ) ได้เลย</p>
+<ol class="steps">
+  <li><b>สร้างรูปตัวละครก่อน</b> (ครั้งเดียวต่อตัวละคร): คัดลอกคำสั่งในหัวข้อ "รูปตัวละคร" ไปวางใน Gemini แล้วเก็บรูปที่ชอบไว้ ใช้รูปเดิมทุกครั้ง หน้าตาจะได้ไม่เปลี่ยน</li>
+  <li><b>สร้างวิดีโอทีละประโยค:</b> ใน Gemini เลือกสร้างวิดีโอ แนบรูปของตัวละครนั้น แล้ววางคำสั่งของประโยคนั้น</li>
+  <li><b>ดาวน์โหลดวิดีโอ</b> แล้วตั้งชื่อไฟล์ให้ตรงกับชื่อสีส้ม เช่น <span class="file">lina_intro.mp4</span></li>
+  <li><b>อัปโหลดขึ้น GitHub:</b> เปิด <a href="https://github.com/Pid924/speakenglishadventure/upload/main/clips" target="_blank">หน้าอัปโหลดโฟลเดอร์ clips</a> ลากไฟล์ลงไป (ได้ทีละหลายไฟล์) แล้วกด <b>Commit changes</b></li>
+  <li>รอ 1-2 นาที เกมจะเล่นคลิปนั้นแทนตัวละครวาดเองอัตโนมัติ และหน้านี้จะขึ้น ✅ ให้ประโยคที่มีคลิปแล้ว ประโยคที่ยังไม่มีคลิป เกมจะใช้ตัวละครวาดกับเสียงสังเคราะห์เหมือนเดิม</li>
+</ol>
+<p class="progress" id="progress">กำลังโหลด...</p>
+<div id="chars"></div>
+<div id="list"></div>
+
+<script>
+const MOOD = {
+  normal: "calm and natural",
+  worried: "worried and a little stressed",
+  lie: "nervous and lying: avoids eye contact, glances to the side, fidgets, forced smile",
+  angry: "annoyed and defensive, frowning",
+  sad: "ashamed and sad, finally admitting the truth, looks down",
+  happy: "very happy and relieved, big smile",
+  smug: "confident and smug, slight smirk",
+};
+const ORDER = ["lina", "steve", "cherry", "jack"];
+const STYLE = "Photorealistic, cinematic, natural soft office lighting, shallow depth of field.";
+
+function copyBtn(text) {
+  const b = document.createElement("button");
+  b.textContent = "📋 คัดลอกคำสั่ง";
+  b.onclick = () => navigator.clipboard.writeText(text).then(() => {
+    b.textContent = "✅ คัดลอกแล้ว"; b.classList.add("copied");
+    setTimeout(() => { b.textContent = "📋 คัดลอกคำสั่ง"; b.classList.remove("copied"); }, 1500);
+  });
+  return b;
+}
+
+fetch("godot/story.json", { cache: "no-cache" }).then((r) => r.json()).then((S) => {
+  const C = S.characters, P = S.places, N = S.nodes;
+  const imagePrompt = (k) => `${STYLE} Portrait photo, front-facing, from the waist up, looking at the camera, plain light office background: ${C[k].look}. Personality: ${C[k].acting}.`;
+  const videoPrompt = (id) => {
+    const n = N[id], c = C[n.speaker];
+    return `${STYLE} 8-second video. Use the attached image as the character: ${c.look}. Setting: ${P[c.place]}. ` +
+      `Medium close-up, the character talks to the viewer, who is a detective asking questions. Personality: ${c.acting}. Emotion in this line: ${MOOD[n.mood] || MOOD.normal}. ` +
+      `The character says exactly this, in clear, natural American English at a calm, learner-friendly pace, with accurate lip sync: "${n.en}" ` +
+      `Only this sentence, nothing else. No subtitles, no text on screen, no background music, only quiet office room sound.`;
+  };
+
+  const chars = document.getElementById("chars");
+  chars.innerHTML = "<h2>👤 รูปตัวละคร (ทำก่อน)</h2>";
+  ORDER.forEach((k) => {
+    const c = document.createElement("div");
+    c.className = "card";
+    c.innerHTML = `<div class="row"><b></b><span class="who"></span></div><pre></pre>`;
+    c.querySelector("b").textContent = C[k].name;
+    c.querySelector(".who").textContent = C[k].role;
+    c.querySelector("pre").textContent = imagePrompt(k);
+    c.querySelector(".row").appendChild(copyBtn(imagePrompt(k)));
+    chars.appendChild(c);
+  });
+
+  const list = document.getElementById("list");
+  let total = 0, done = 0;
+  const prog = () => (document.getElementById("progress").textContent = `มีคลิปแล้ว ${done}/${total} ประโยค`);
+  ORDER.forEach((k) => {
+    const h = document.createElement("h2");
+    h.textContent = `🎥 ${C[k].name} · ${C[k].role}`;
+    list.appendChild(h);
+    Object.keys(N).filter((id) => N[id].speaker === k).forEach((id) => {
+      total++;
+      const n = N[id];
+      const p = videoPrompt(id);
+      const words = n.en.split(/\s+/).length;
+      const c = document.createElement("div");
+      c.className = "card";
+      c.innerHTML = `<div class="row"><span class="file">${id}.mp4</span><span class="status"></span></div>
+        <div class="en"></div><div class="th"></div>${words > 22 ? '<div class="warn">ประโยคยาว อาจเกิน 8 วินาที ถ้าคลิปตัดก่อนจบ ให้สร้างใหม่ หรือขอให้พูดเร็วขึ้นเล็กน้อย</div>' : ""}
+        <details><summary>ดูคำสั่งเต็ม</summary><pre></pre></details>`;
+      c.querySelector(".en").textContent = n.en;
+      c.querySelector(".th").textContent = n.th;
+      c.querySelector("pre").textContent = p;
+      c.querySelector(".row").appendChild(copyBtn(p));
+      list.appendChild(c);
+      fetch("clips/" + id + ".mp4", { method: "HEAD", cache: "no-cache" }).then((r) => {
+        const st = c.querySelector(".status");
+        if (r.ok) { done++; st.textContent = "✅ มีคลิปแล้ว"; st.className = "status ok"; c.classList.add("done"); }
+        else { st.textContent = "ยังไม่มีคลิป"; st.className = "status no"; }
+        prog();
+      }).catch(() => {});
+    });
+  });
+  prog();
+});
+</script>
+</body>
+</html>
