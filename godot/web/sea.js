@@ -87,7 +87,12 @@
     return { score: Math.max(wordScore, charScore), marks: marks, missing: total - hit, total: total };
   }
   var MARGIN = 0.12;
-  function allowedMiss(total) { return Math.floor(total / 10); }
+  // missSetting: -1 = อัตโนมัติ (1 คำต่อทุก 10 คำ), 0..n = จำนวนคำที่พลาดได้ (แต่ต้องพูดได้อย่างน้อยครึ่งประโยค)
+  var missSetting = -1;
+  function allowedMiss(total) {
+    if (missSetting < 0) return Math.floor(total / 10);
+    return Math.min(missSetting, Math.floor(total / 2));
+  }
   function matchOptions(texts, heard) {
     var res = texts.map(function (t) { return scoreSpeech(t, heard); });
     var order = res.map(function (_, i) { return i; }).sort(function (a, b) { return res[b].score - res[a].score; });
@@ -287,6 +292,7 @@
     stopListen: stopListen,
     cancelListen: cancelListen,
     poll: function () { return JSON.stringify(st); },
+    setMiss: function (n) { missSetting = Number(n); return true; },
     check: function (optionsJson, text) { return JSON.stringify(matchOptions(JSON.parse(optionsJson), text)); },
     probe: probe,
     probing: function () { return probing; },

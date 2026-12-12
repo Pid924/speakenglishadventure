@@ -63,7 +63,7 @@ var cards: Array = []
 var phase := "title"      # title / speaking / choose / listening / busy
 var fails := 0
 var silent := 0
-var limit := LIMIT_START
+var limit := 15.0
 var speak_wait := 0.0
 var clip_on := false
 var show_th := true
@@ -394,7 +394,131 @@ func _build_game() -> void:
 	add_child(overlay_layer)
 
 
+const STORIES := [
+	{"id": "key", "title": "Who Took the Key?", "th": "กุญแจตู้เอกสารหาย",
+		"desc": "กุญแจตู้เอกสารของ Lina หายไป! เธอสงสัย Steve, Cherry และ Jack ลองคุยกับทุกคน เก็บเบาะแส และจับให้ได้ว่าใครโกหก เพราะทุกคนอาจไม่ได้พูดความจริง",
+		"tag": "เกมนักสืบ · ออฟฟิศ · 4 ตัวละคร"},
+]
+const MISS_CHOICES := [["อัตโนมัติ", -1], ["0 คำ", 0], ["1 คำ", 1], ["2 คำ", 2], ["3 คำ", 3]]
+const TIME_CHOICES := [["10 วิ", 10], ["15 วิ", 15], ["20 วิ", 20], ["30 วิ", 30], ["45 วิ", 45], ["60 วิ", 60]]
+const SETTINGS_PATH := "user://settings.cfg"
+
+var menu_card: PanelContainer
+var story_card: PanelContainer
+var miss_allow := -1
+var limit_start := 15.0
+var miss_hint: Label
+
+
+func _load_settings() -> void:
+	var cf := ConfigFile.new()
+	if cf.load(SETTINGS_PATH) != OK:
+		return
+	show_th = bool(cf.get_value("s", "show_th", show_th))
+	slow = bool(cf.get_value("s", "slow", slow))
+	miss_allow = int(cf.get_value("s", "miss", miss_allow))
+	limit_start = float(cf.get_value("s", "time", limit_start))
+
+
+func _save_settings() -> void:
+	var cf := ConfigFile.new()
+	cf.set_value("s", "show_th", show_th)
+	cf.set_value("s", "slow", slow)
+	cf.set_value("s", "miss", miss_allow)
+	cf.set_value("s", "time", limit_start)
+	cf.save(SETTINGS_PATH)
+	_apply_miss()
+
+
+func _apply_miss() -> void:
+	_js("SEA.setMiss(%d)" % miss_allow)
+
+
+func _limit_max() -> float:
+	return max(LIMIT_MAX, limit_start + 15.0)
+
+
+func _title_card(nm: String) -> PanelContainer:
+	var card := PanelContainer.new()
+	card.name = nm
+	var csb := _panel_style(Color("fffaf3"), 32)
+	csb.content_margin_left = 36
+	csb.content_margin_right = 36
+	csb.content_margin_top = 24
+	csb.content_margin_bottom = 28
+	card.add_theme_stylebox_override("panel", csb)
+	return card
+
+
+func _seg_style(col: Color, border: Color) -> StyleBoxFlat:
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = col
+	sb.set_corner_radius_all(30)
+	sb.set_border_width_all(2)
+	sb.border_color = border
+	sb.content_margin_left = 16
+	sb.content_margin_right = 16
+	sb.content_margin_top = 6
+	sb.content_margin_bottom = 6
+	return sb
+
+
+# แถวปุ่มเลือก (กดได้ทีละอัน)
+func _seg(choices: Array, current, cb: Callable) -> HFlowContainer:
+	var row := HFlowContainer.new()
+	row.add_theme_constant_override("h_separation", 8)
+	row.add_theme_constant_override("v_separation", 8)
+	var group := ButtonGroup.new()
+	var off := _seg_style(Color("f3ebe0"), Color("e2d5c3"))
+	var on := _seg_style(C_NAVY, C_NAVY)
+	for ch in choices:
+		var b := Button.new()
+		b.text = ch[0]
+		b.toggle_mode = true
+		b.button_group = group
+		b.add_theme_font_size_override("font_size", 21)
+		for st in ["normal", "hover", "focus", "disabled"]:
+			b.add_theme_stylebox_override(st, off)
+		for st in ["pressed", "hover_pressed"]:
+			b.add_theme_stylebox_override(st, on)
+		b.add_theme_color_override("font_color", C_INK)
+		b.add_theme_color_override("font_hover_color", C_INK)
+		b.add_theme_color_override("font_focus_color", C_INK)
+		b.add_theme_color_override("font_pressed_color", Color.WHITE)
+		b.add_theme_color_override("font_hover_pressed_color", Color.WHITE)
+		b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		b.button_pressed = ch[1] == current
+		var val = ch[1]
+		b.toggled.connect(func(pressed): if pressed: cb.call(val))
+		row.add_child(b)
+	return row
+
+
+func _set_miss(v) -> void:
+	miss_allow = int(v)
+	_update_miss_hint()
+	_save_settings()
+
+
+func _set_time(v) -> void:
+	limit_start = float(v)
+	_save_settings()
+
+
+func _update_miss_hint() -> void:
+	if miss_hint == null:
+		return
+	if miss_allow < 0:
+		miss_hint.text = "อัตโนมัติ: ประโยคสั้นต้องพูดครบ ยาว 10 คำขึ้นไปพลาดได้ 1 คำ ทุก 10 คำ"
+	elif miss_allow == 0:
+		miss_hint.text = "ต้องพูดครบทุกคำ"
+	else:
+		miss_hint.text = "พูดผิดหรือขาดได้ไม่เกิน %d คำ (ประโยคสั้นมากต้องพูดได้อย่างน้อยครึ่งหนึ่ง)" % miss_allow
+
+
 func _build_title() -> void:
+	_load_settings()
+	_apply_miss()
 	title_screen = ColorRect.new()
 	title_screen.color = Color(0.07, 0.09, 0.16, 0.86)
 	title_screen.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -407,54 +531,160 @@ func _build_title() -> void:
 	cc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	cc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.add_child(cc)
-	var card := PanelContainer.new()
-	card.name = "Card"
-	var csb := _panel_style(Color("fffaf3"), 32)
-	csb.content_margin_left = 40
-	csb.content_margin_right = 40
-	csb.content_margin_top = 24
-	csb.content_margin_bottom = 30
-	card.add_theme_stylebox_override("panel", csb)
-	cc.add_child(card)
+	var holder := VBoxContainer.new()
+	cc.add_child(holder)
+	menu_card = _title_card("Card")
+	holder.add_child(menu_card)
+	story_card = _title_card("StoryCard")
+	story_card.visible = false
+	holder.add_child(story_card)
+
+	# ---------- เมนูรวม ----------
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 10)
+	menu_card.add_child(v)
+	var t := _label("Speak English Adventure", 40, C_NAVY, font_title)
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(t)
+	var st := _label("ฝึกพูดภาษาอังกฤษผ่านเรื่องราว เลือกเรื่องที่อยากเล่นได้เลย", 21, C_MUTED)
+	st.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(st)
+	v.add_child(_label("เลือกเรื่อง", 24, C_ACCENT, font_bold))
+	for s in STORIES:
+		v.add_child(_story_tile(s))
+	var soon := PanelContainer.new()
+	var ssb := _seg_style(Color("f6f1ea"), Color("e2d5c3"))
+	ssb.set_corner_radius_all(20)
+	ssb.content_margin_left = 20
+	ssb.content_margin_top = 10
+	ssb.content_margin_bottom = 10
+	soon.add_theme_stylebox_override("panel", ssb)
+	soon.add_child(_label("เรื่องใหม่ เร็ว ๆ นี้...", 20, C_MUTED))
+	v.add_child(soon)
+	if web and not has_sr:
+		v.add_child(_label("เบราว์เซอร์นี้ฟังเสียงไม่ได้ แนะนำ Chrome, Edge หรือ Safari (หรือพิมพ์คำตอบแทน)", 19, C_BAD, font_bold))
+
+	var sep := HSeparator.new()
+	sep.add_theme_constant_override("separation", 10)
+	v.add_child(sep)
+	v.add_child(_label("ตั้งค่า", 24, C_ACCENT, font_bold))
+	v.add_child(_label("พูดผิดหรือขาดได้กี่คำ ถึงยังให้ผ่าน", 21, C_INK, font_bold))
+	v.add_child(_seg(MISS_CHOICES, miss_allow, _set_miss))
+	miss_hint = _label("", 18, C_MUTED)
+	v.add_child(miss_hint)
+	_update_miss_hint()
+	v.add_child(_label("เวลาพูดแต่ละรอบ", 21, C_INK, font_bold))
+	v.add_child(_seg(TIME_CHOICES, int(limit_start), _set_time))
+	v.add_child(_label("ถ้าพูดไม่ทัน รอบถัดไปจะได้เวลาเพิ่มอีกรอบละ 5 วินาที", 18, C_MUTED))
+	var row := HFlowContainer.new()
+	row.add_theme_constant_override("h_separation", 24)
+	v.add_child(row)
+	var cb1 := CheckBox.new()
+	cb1.text = "แสดงคำแปลไทย"
+	cb1.button_pressed = show_th
+	cb1.add_theme_font_size_override("font_size", 21)
+	cb1.toggled.connect(func(on): show_th = on; _update_thai(); _save_settings())
+	row.add_child(cb1)
+	var cb2 := CheckBox.new()
+	cb2.text = "ตัวละครพูดช้าลง"
+	cb2.button_pressed = slow
+	cb2.add_theme_font_size_override("font_size", 21)
+	cb2.toggled.connect(func(on): slow = on; _save_settings())
+	row.add_child(cb2)
+	if web:
+		var pl := _button("คำสั่งสร้างวิดีโอตัวละคร (prompt.html)", func(): _js("SEA.openPage('prompt.html')"), Color("8c7b6b"), 17)
+		pl.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		v.add_child(pl)
+	_update_thai()
+
+
+func _story_tile(s: Dictionary) -> Button:
+	var b := Button.new()
+	var n := _seg_style(Color("fff3e6"), C_ACCENT)
+	n.set_corner_radius_all(22)
+	n.content_margin_left = 18
+	n.content_margin_right = 18
+	n.content_margin_top = 12
+	n.content_margin_bottom = 12
+	var h := n.duplicate()
+	h.bg_color = Color("ffe8d1")
+	b.add_theme_stylebox_override("normal", n)
+	b.add_theme_stylebox_override("focus", n)
+	b.add_theme_stylebox_override("hover", h)
+	b.add_theme_stylebox_override("pressed", h)
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	var hb := HBoxContainer.new()
+	hb.add_theme_constant_override("separation", 14)
+	hb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hb.set_anchors_preset(Control.PRESET_FULL_RECT)
+	hb.offset_left = 16
+	hb.offset_right = -16
+	b.add_child(hb)
+	var key := Control.new()
+	key.set_script(load("res://scripts/key_icon.gd"))
+	key.custom_minimum_size = Vector2(70, 70)
+	key.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hb.add_child(key)
+	var tv := VBoxContainer.new()
+	tv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tv.alignment = BoxContainer.ALIGNMENT_CENTER
+	tv.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tv.add_theme_constant_override("separation", 0)
+	hb.add_child(tv)
+	tv.add_child(_label(s["title"], 28, C_NAVY, font_title))
+	tv.add_child(_label(s["th"] + "  ·  " + s["tag"], 18, C_MUTED))
+	for c in tv.get_children():
+		c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var go := _label("เล่น ›", 24, C_ACCENT, font_bold)
+	go.autowrap_mode = TextServer.AUTOWRAP_OFF
+	go.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	go.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hb.add_child(go)
+	hb.minimum_size_changed.connect(func(): b.custom_minimum_size.y = hb.get_combined_minimum_size().y + 8)
+	b.custom_minimum_size.y = 96
+	b.pressed.connect(_open_story.bind(s))
+	return b
+
+
+func _open_story(s: Dictionary) -> void:
+	for c in story_card.get_children():
+		story_card.remove_child(c)
+		c.queue_free()
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 12)
-	card.add_child(v)
+	story_card.add_child(v)
 	var key := Control.new()
 	key.set_script(load("res://scripts/key_icon.gd"))
 	key.custom_minimum_size = Vector2(0, 80)
 	v.add_child(key)
-	var t := _label("Who Took the Key?", 52, C_NAVY, font_title)
+	var t := _label(s["title"], 50, C_NAVY, font_title)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(t)
 	var st := _label("เกมนักสืบ ฝึกพูดภาษาอังกฤษ", 26, C_ACCENT, font_bold)
 	st.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(st)
-	v.add_child(_label("กุญแจตู้เอกสารของ Lina หายไป! เธอสงสัย Steve, Cherry และ Jack ลองคุยกับทุกคน เก็บเบาะแส และจับให้ได้ว่าใครโกหก เพราะทุกคนอาจไม่ได้พูดความจริง", 22, C_INK))
-	if web and not has_sr:
-		v.add_child(_label("เบราว์เซอร์นี้ฟังเสียงไม่ได้ แนะนำ Chrome, Edge หรือ Safari (หรือพิมพ์คำตอบแทน)", 20, C_BAD, font_bold))
+	v.add_child(_label(s["desc"], 22, C_INK))
 	var go := _button("เริ่มสืบสวน", _start_game, C_ACCENT, 30)
 	go.custom_minimum_size = Vector2(0, 68)
 	v.add_child(go)
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 24)
-	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	v.add_child(row)
-	var cb1 := CheckBox.new()
-	cb1.text = "แสดงคำแปลไทย"
-	cb1.button_pressed = true
-	cb1.add_theme_font_size_override("font_size", 22)
-	cb1.toggled.connect(func(on): show_th = on; _update_thai())
-	row.add_child(cb1)
-	var cb2 := CheckBox.new()
-	cb2.text = "ตัวละครพูดช้าลง"
-	cb2.add_theme_font_size_override("font_size", 22)
-	cb2.toggled.connect(func(on): slow = on)
-	row.add_child(cb2)
+	var mt := "ตั้งค่า: พลาดได้ %s · เวลาพูด %d วินาที · คำแปลไทย %s" % [
+		"อัตโนมัติ" if miss_allow < 0 else "%d คำ" % miss_allow, int(limit_start), "เปิด" if show_th else "ปิด"]
+	var ml := _label(mt, 18, C_MUTED, font_bold)
+	ml.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(ml)
 	v.add_child(_label("วิธีเล่น: ตัวละครพูดภาษาอังกฤษ แล้วไมค์จะเปิดเอง อ่านประโยคที่อยากตอบให้ครบทุกคำ พูดครบแล้วไปต่อเอง · แตะการ์ดคำตอบเพื่อฟังวิธีออกเสียงได้ · เปิด \"สมุดเบาะแส\" ดูสิ่งที่รู้มาแล้ว", 19, C_MUTED))
-	if web:
-		var pl := _button("คำสั่งสร้างวิดีโอตัวละคร (prompt.html)", func(): _js("SEA.openPage('prompt.html')"), Color("8c7b6b"), 18)
-		pl.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-		v.add_child(pl)
+	var back := _button("‹ กลับเมนู", _show_menu, Color("8c7b6b"), 20)
+	back.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	v.add_child(back)
+	menu_card.visible = false
+	story_card.visible = true
+	_queue_layout()
+
+
+func _show_menu() -> void:
+	story_card.visible = false
+	menu_card.visible = true
+	_queue_layout()
 
 
 # ======================= จัดวาง =======================
@@ -534,9 +764,9 @@ func _layout() -> void:
 	person.size = pr.size
 	fade.position = Vector2.ZERO
 	fade.size = vs
-	var tc := title_screen.find_child("Card", true, false)
-	if tc:
-		tc.custom_minimum_size = Vector2(min(vs.x * 0.92, 860.0), 0)
+	for tc in [menu_card, story_card]:
+		if tc:
+			tc.custom_minimum_size = Vector2(min(vs.x * 0.94, 860.0), 0)
 	if was_portrait != portrait:
 		_update_thai()
 	if clip_on:
@@ -617,7 +847,7 @@ func _show_node(id: String) -> void:
 		panel.get_node("AnswerLabel").modulate.a = 0.0
 	fails = 0
 	silent = 0
-	limit = LIMIT_START
+	limit = limit_start
 	type_show_btn.visible = false
 	type_row.visible = web and not has_sr
 	heard_label.text = ""
@@ -919,7 +1149,7 @@ func _failed(st: Dictionary) -> void:
 		silent = 0
 		heard_label.text = "ได้ยิน: " + said
 	_paint_marks(st["marks"], said != "", int(st.get("best", -1)) if said != "" else -1)
-	limit = min(LIMIT_MAX, limit + LIMIT_STEP)
+	limit = min(_limit_max(), limit + LIMIT_STEP)
 	if fails >= SHOW_TYPE_AFTER:
 		type_show_btn.visible = true
 	if silent >= 2:
@@ -1175,6 +1405,7 @@ func _restart() -> void:
 	phase = "title"
 	title_screen.visible = true
 	title_screen.modulate.a = 1.0
+	_show_menu()
 	cur_id = ""
 	cur_speaker = ""
 	_clear_options()
