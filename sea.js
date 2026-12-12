@@ -242,18 +242,23 @@
         .then(function () { probing--; });
     });
   }
-  var vid = null, vidState = "none";
+  var vid = null, box = null, vidState = "none";
+  function rectFor(nx, ny, nw, nh) {
+    var canvas = document.querySelector("canvas");
+    var r = canvas ? canvas.getBoundingClientRect() : { left: 0, top: 0, width: innerWidth, height: innerHeight };
+    return "left:" + (r.left + nx * r.width) + "px;top:" + (r.top + ny * r.height) + "px;width:" + (nw * r.width) + "px;height:" + (nh * r.height) + "px;";
+  }
   function playClip(id, nx, ny, nw, nh) {
     stopClip();
     if (!clips[id]) return false;
-    var canvas = document.querySelector("canvas");
-    var r = canvas ? canvas.getBoundingClientRect() : { left: 0, top: 0, width: innerWidth, height: innerHeight };
+    box = document.createElement("div");
+    box.style.cssText = "position:fixed;z-index:5;overflow:hidden;border-radius:18px;background:#111;pointer-events:none;box-shadow:0 10px 40px rgba(0,0,0,.45);" + rectFor(nx, ny, nw, nh);
     vid = document.createElement("video");
     vid.src = CLIP_BASE + id + ".mp4";
     vid.playsInline = true; vid.setAttribute("playsinline", "");
-    vid.style.cssText = "position:fixed;z-index:5;object-fit:cover;border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.45);pointer-events:none;" +
-      "left:" + (r.left + nx * r.width) + "px;top:" + (r.top + ny * r.height) + "px;width:" + (nw * r.width) + "px;height:" + (nh * r.height) + "px";
-    document.body.appendChild(vid);
+    vid.style.cssText = "display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%;";
+    box.appendChild(vid);
+    document.body.appendChild(box);
     vidState = "playing";
     vid.onended = function () { vidState = "ended"; };
     vid.onerror = function () { vidState = "ended"; };
@@ -262,15 +267,13 @@
     return true;
   }
   function placeClip(nx, ny, nw, nh) {
-    if (!vid) return;
-    var canvas = document.querySelector("canvas");
-    var r = canvas ? canvas.getBoundingClientRect() : { left: 0, top: 0, width: innerWidth, height: innerHeight };
-    vid.style.left = (r.left + nx * r.width) + "px"; vid.style.top = (r.top + ny * r.height) + "px";
-    vid.style.width = (nw * r.width) + "px"; vid.style.height = (nh * r.height) + "px";
+    if (!box) return;
+    box.style.cssText = box.style.cssText.replace(/left:[^;]*;top:[^;]*;width:[^;]*;height:[^;]*;?/, "") + rectFor(nx, ny, nw, nh);
   }
   function stopClip() {
-    if (vid) { try { vid.pause(); } catch (e) {} vid.remove(); }
-    vid = null; vidState = "none";
+    if (vid) { try { vid.pause(); } catch (e) {} }
+    if (box) box.remove();
+    vid = null; box = null; vidState = "none";
   }
   function replayClip() { if (vid) { vid.currentTime = 0; vidState = "playing"; vid.play(); return true; } return false; }
 

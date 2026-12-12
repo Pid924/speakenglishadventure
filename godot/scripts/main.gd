@@ -71,6 +71,15 @@ var slow := false
 var last_marks = null
 var stats := {"lines": 0, "tries": 0, "retries": 0}
 var _layout_busy := false
+var _layout_queued := false
+# มือถือ (จอแนวตั้ง): ซ่อนคำพูดและคำแปลไว้ กดปุ่มเพื่อดู
+var mob_bar: HBoxContainer
+var mob_name: Label
+var line_btn: Button
+var tr_btn: Button
+var bubble_head: HBoxContainer
+var mob_line := false
+var mob_tr := false
 
 
 # ======================= เริ่มต้น =======================
@@ -87,7 +96,9 @@ func _ready() -> void:
 	_build_game()
 	_build_title()
 	get_viewport().size_changed.connect(_on_resize)
-	mic_panel.minimum_size_changed.connect(func(): call_deferred("_layout"))
+	mic_panel.minimum_size_changed.connect(_queue_layout)
+	panel.minimum_size_changed.connect(_queue_layout)
+	bubble.minimum_size_changed.connect(_queue_layout)
 	_on_resize()
 	if web:
 		var ids: Array = []
@@ -260,6 +271,7 @@ func _build_game() -> void:
 	bv.add_theme_constant_override("separation", 6)
 	bubble.add_child(bv)
 	var nh := HBoxContainer.new()
+	bubble_head = nh
 	bv.add_child(nh)
 	name_label = _label("", 24, C_ACCENT, font_bold)
 	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -326,6 +338,35 @@ func _build_game() -> void:
 	type_input.keep_editing_on_text_submit = true
 	type_row.add_child(type_input)
 	type_row.add_child(_button("ส่ง", _submit_typed, C_NAVY, 22))
+
+	# แถบปุ่มบนมือถือ: ชื่อตัวละคร · ดูคำพูด · ดูคำแปล · ฟังอีกครั้ง
+	mob_bar = HBoxContainer.new()
+	mob_bar.add_theme_constant_override("separation", 8)
+	mob_bar.visible = false
+	add_child(mob_bar)
+	var np := PanelContainer.new()
+	var nps := _panel_style(Color(1, 1, 1, 0.92), 18, false)
+	nps.content_margin_top = 4
+	nps.content_margin_bottom = 4
+	nps.content_margin_left = 14
+	nps.content_margin_right = 14
+	np.add_theme_stylebox_override("panel", nps)
+	np.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	mob_bar.add_child(np)
+	mob_name = _label("", 22, C_ACCENT, font_bold)
+	mob_name.autowrap_mode = TextServer.AUTOWRAP_OFF
+	mob_name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	mob_name.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	np.add_child(mob_name)
+	line_btn = _button("ดูคำพูด", func():
+		mob_line = not mob_line
+		_update_thai(), C_NAVY, 20)
+	mob_bar.add_child(line_btn)
+	tr_btn = _button("ดูคำแปล", func():
+		mob_tr = not mob_tr
+		_update_thai(), Color("3b4a75"), 20)
+	mob_bar.add_child(tr_btn)
+	mob_bar.add_child(_button("ฟังอีกครั้ง", _replay, Color("8c7b6b"), 20))
 
 	# ตัวแจ้งเบาะแสใหม่
 	toast = PanelContainer.new()
@@ -427,12 +468,14 @@ func _on_resize() -> void:
 	if win.content_scale_size != want:
 		win.content_scale_size = want
 	_layout_busy = false
-	call_deferred("_layout")
+	_queue_layout()
 
 
 func _layout() -> void:
+	_layout_queued = false
 	var vs := get_viewport_rect().size
 	size = vs
+	var was_portrait := portrait
 	portrait = vs.y > vs.x * 1.05
 	var bar_h := 64.0
 	var tt := top_bar.find_child("TopTitle", true, false)
@@ -441,13 +484,47 @@ func _layout() -> void:
 	top_bar.position = Vector2.ZERO
 	top_bar.size = Vector2(vs.x, bar_h)
 	var pr: Rect2
-	var pan: Rect2
 	if portrait:
-		pr = Rect2(vs.x * 0.16, bar_h + 10, vs.x * 0.68, vs.y * 0.34)
-		pan = Rect2(vs.x * 0.04, pr.end.y + 8, vs.x * 0.92, vs.y - pr.end.y - 18)
+		# มือถือ: ตัวละคร + ช้อย + ไมค์ อยู่ในจอเดียว ไม่ต้องเลื่อน
+		if bubble.get_parent() != self:
+			bubble.reparent(self)
+			move_child(bubble, mob_bar.get_index())
+		bubble_head.visible = false
+		mob_bar.visible = true
+		var m := vs.x * 0.03
+		var w := vs.x - 2 * m
+		mic_panel.size = Vector2(w, 0)
+		var mh := mic_panel.get_combined_minimum_size().y
+		mic_panel.size = Vector2(w, mh)
+		mic_panel.position = Vector2(m, vs.y - mh - m)
+		panel.custom_minimum_size = Vector2(w - 4, 0)
+		var ph: float = min(panel.get_combined_minimum_size().y, vs.y * 0.55)
+		panel_scroll.position = Vector2(m, mic_panel.position.y - ph - 8)
+		panel_scroll.size = Vector2(w, ph)
+		var mbh := mob_bar.get_combined_minimum_size().y
+		mob_bar.position = Vector2(m, bar_h + 6)
+		mob_bar.size = Vector2(w, mbh)
+		var top := bar_h + 6 + mbh + 4
+		pr = Rect2(vs.x * 0.08, top, vs.x * 0.84, max(120.0, panel_scroll.position.y - 6 - top))
+		bubble.size = Vector2(w, 0)
+		var bh := bubble.get_combined_minimum_size().y
+		bubble.size = Vector2(w, bh)
+		bubble.position = Vector2(m, max(top, panel_scroll.position.y - bh - 10))
 	else:
+		if bubble.get_parent() != panel:
+			bubble.reparent(panel)
+			panel.move_child(bubble, 0)
+		bubble_head.visible = true
+		mob_bar.visible = false
 		pr = Rect2(vs.x * 0.02, vs.y * 0.17, vs.x * 0.42, vs.y * 0.83)
-		pan = Rect2(vs.x * 0.46, bar_h + 14, vs.x * 0.52, vs.y - bar_h - 24)
+		var pan := Rect2(vs.x * 0.46, bar_h + 14, vs.x * 0.52, vs.y - bar_h - 24)
+		mic_panel.size = Vector2(pan.size.x, 0)
+		var mh2 := mic_panel.get_combined_minimum_size().y
+		mic_panel.size = Vector2(pan.size.x, mh2)
+		mic_panel.position = Vector2(pan.position.x, pan.end.y - mh2)
+		panel_scroll.position = pan.position
+		panel_scroll.size = Vector2(pan.size.x, pan.size.y - mh2 - 10)
+		panel.custom_minimum_size = Vector2(pan.size.x - 14, 0)
 	for c in [bg, fg]:
 		c.position = Vector2.ZERO
 		c.size = vs
@@ -455,20 +532,13 @@ func _layout() -> void:
 		c.queue_redraw()
 	person.position = pr.position
 	person.size = pr.size
-	mic_panel.size = Vector2(pan.size.x, 0)
-	mic_panel.reset_size()
-	var mh := mic_panel.get_combined_minimum_size().y
-	mic_panel.size = Vector2(pan.size.x, mh)
-	mic_panel.position = Vector2(pan.position.x, pan.end.y - mh)
-	panel_scroll.position = pan.position
-	panel_scroll.size = Vector2(pan.size.x, pan.size.y - mh - 10)
-	panel.custom_minimum_size = Vector2(pan.size.x - 14, 0)
 	fade.position = Vector2.ZERO
 	fade.size = vs
-	toast.position = Vector2(vs.x * 0.5 - toast.size.x * 0.5, bar_h + 12)
 	var tc := title_screen.find_child("Card", true, false)
 	if tc:
 		tc.custom_minimum_size = Vector2(min(vs.x * 0.92, 860.0), 0)
+	if was_portrait != portrait:
+		_update_thai()
 	if clip_on:
 		var n := _clip_rect()
 		_js("SEA.placeClip(%f,%f,%f,%f)" % [n.position.x, n.position.y, n.size.x, n.size.y])
@@ -477,6 +547,9 @@ func _layout() -> void:
 func _clip_rect() -> Rect2:
 	var vs := get_viewport_rect().size
 	var r := Rect2(person.position, person.size)
+	# มือถือ: ถ้าเปิดดูคำพูด/คำแปล ให้วิดีโออยู่เหนือกล่องข้อความ (วิดีโออยู่ชั้นบนสุดของหน้าเว็บ)
+	if portrait and bubble.visible:
+		r.size.y = max(80.0, bubble.position.y - r.position.y - 6)
 	# วิดีโอแนวตั้ง 9:16 หรือแนวนอนตามพื้นที่
 	var w: float = min(r.size.x, r.size.y * (0.75 if not portrait else 1.4))
 	var h := r.size.y * (0.92 if not portrait else 1.0)
@@ -526,6 +599,9 @@ func _show_node(id: String) -> void:
 	var fresh := story.apply(id)
 	stats["lines"] += 1
 	name_label.text = ch["name"] + "  ·  " + ch["role"]
+	mob_name.text = ch["name"]
+	mob_line = false
+	mob_tr = false
 	en_label.text = n["en"]
 	en_label.visible_ratio = 0.0
 	var tw := create_tween()
@@ -533,6 +609,12 @@ func _show_node(id: String) -> void:
 	th_label.text = n["th"]
 	_update_thai()
 	_clear_options()
+	# สร้างช้อยไว้ก่อนแต่ซ่อนไว้ จอมือถือจะได้จัดที่ทางคงที่ ไม่กระโดดตอนช้อยโผล่
+	if not n.get("ending", false):
+		cur_opts = story.options_for(id)
+		_build_cards()
+		opts_box.modulate.a = 0.0
+		panel.get_node("AnswerLabel").modulate.a = 0.0
 	fails = 0
 	silent = 0
 	limit = LIMIT_START
@@ -616,6 +698,9 @@ func _present_options() -> void:
 	if cards.is_empty():
 		cur_opts = story.options_for(cur_id)
 		_build_cards()
+	var tw := create_tween().set_parallel()
+	tw.tween_property(opts_box, "modulate:a", 1.0, 0.3)
+	tw.tween_property(panel.get_node("AnswerLabel"), "modulate:a", 1.0, 0.3)
 	phase = "choose"
 	mic_btn.disabled = false
 	if web and has_sr:
@@ -632,6 +717,7 @@ func _present_options() -> void:
 
 func _clear_options() -> void:
 	for c in opts_box.get_children():
+		opts_box.remove_child(c)
 		c.queue_free()
 	cards.clear()
 	cur_opts = []
@@ -681,7 +767,7 @@ func _build_cards() -> void:
 		v.add_child(en)
 		var th := _label(o["th"], 18, C_MUTED)
 		th.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		th.visible = show_th
+		th.visible = _th_on()
 		th.name = "TH"
 		v.add_child(th)
 		var hear := _label("ฟัง", 16, C_MUTED)
@@ -936,13 +1022,35 @@ func _toggle_thai() -> void:
 	_update_thai()
 
 
+func _th_on() -> bool:
+	return mob_tr if portrait else show_th
+
+
 func _update_thai() -> void:
 	thai_btn.text = "แปลไทย: " + ("เปิด" if show_th else "ปิด")
-	th_label.visible = show_th
+	thai_btn.visible = not portrait
+	var on := _th_on()
+	th_label.visible = on
 	for c in cards:
 		var th = c["card"].find_child("TH", true, false)
 		if th:
-			th.visible = show_th
+			th.visible = on
+	if portrait:
+		en_label.visible = mob_line
+		bubble.visible = mob_line or mob_tr
+		line_btn.text = "ซ่อนคำพูด" if mob_line else "ดูคำพูด"
+		tr_btn.text = "ซ่อนคำแปล" if mob_tr else "ดูคำแปล"
+	else:
+		en_label.visible = true
+		bubble.visible = true
+	_queue_layout()
+
+
+func _queue_layout() -> void:
+	if _layout_queued:
+		return
+	_layout_queued = true
+	call_deferred("_layout")
 
 
 func _update_notebook_btn() -> void:
@@ -957,9 +1065,18 @@ func _toast(text: String) -> void:
 	await get_tree().process_frame
 	toast.size = toast.get_combined_minimum_size()
 	if portrait:
-		toast.position = Vector2(vs.x * 0.5 - toast.size.x * 0.5, 76)
+		toast.position = Vector2(vs.x * 0.5 - toast.size.x * 0.5, person.position.y + 4)
 	else:
 		toast.position = Vector2(person.position.x + 10, 80)
+	# คลิปวิดีโออยู่ชั้นบนสุดของหน้าเว็บ ย้ายป้ายเบาะแสไม่ให้โดนวิดีโอบัง
+	if clip_on:
+		var c := _clip_rect()
+		var cr := Rect2(c.position * vs, c.size * vs)
+		if portrait:
+			var y: float = min(cr.end.y + 8, mic_panel.position.y - toast.size.y - 6)
+			toast.position = Vector2(vs.x * 0.5 - toast.size.x * 0.5, y)
+		elif cr.position.x - person.position.x < toast.size.x + 16:
+			toast.position = Vector2(panel_scroll.global_position.x + 10, panel_scroll.global_position.y + 10)
 	var tw := create_tween()
 	tw.tween_property(toast, "modulate:a", 1.0, 0.25)
 	tw.tween_interval(3.2)
