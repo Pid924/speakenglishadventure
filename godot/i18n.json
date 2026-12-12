@@ -1,0 +1,787 @@
+{
+ "สวัสดี ฉันชื่อลีน่า ขอบคุณที่มานะ ฉันทำกุญแจตู้เอกสารหาย และคิดว่ามีคนเอาไป ช่วยฉันหน่อยได้ไหม ฉันคิดว่าเป็น Steve, Cherry หรือ Jack": {
+  "en": "Hi, I'm Lina. Thank you for coming. I lost the key to my filing cabinet, and I think someone took it. Can you help me? I think it was Steve, Cherry, or Jack.",
+  "de": "Hallo, ich bin Lina. Danke, dass Sie gekommen sind. Ich habe den Schlüssel zu meinem Aktenschrank verloren, und ich glaube, jemand hat ihn genommen. Können Sie mir helfen? Ich glaube, es war Steve, Cherry oder Jack.",
+  "nl": "Hoi, ik ben Lina. Bedankt dat je gekomen bent. Ik ben de sleutel van mijn archiefkast kwijt, en ik denk dat iemand hem heeft gepakt. Kun je me helpen? Ik denk dat het Steve, Cherry of Jack was."
+ },
+ "เจออะไรบ้างไหม จะไปคุยกับใครต่อดี": {
+  "en": "Did you find anything? Who do you want to talk to next?",
+  "de": "Haben Sie etwas gefunden? Mit wem möchten Sie als Nächstes sprechen?",
+  "nl": "Heb je iets gevonden? Met wie wil je nu praten?"
+ },
+ "อืม บางทีพวกเขาอาจโกหกเราทุกคนเลยก็ได้ แต่ Steve พูดถูก คุณควรกลับไปคุยกับ Jack": {
+  "en": "Hmm. Maybe they are all lying to us. But Steve is right. You should talk to Jack again.",
+  "de": "Hm. Vielleicht lügen uns alle an. Aber Steve hat recht. Sie sollten noch einmal mit Jack sprechen.",
+  "nl": "Hm. Misschien liegen ze allemaal tegen ons. Maar Steve heeft gelijk. Je moet nog eens met Jack praten."
+ },
+ "เดี๋ยวจะไปคุยกับ Jack": {
+  "en": "I'll go and talk to Jack.",
+  "de": "Ich gehe zu Jack und rede mit ihm.",
+  "nl": "Ik ga met Jack praten."
+ },
+ "เงินสดเหรอ ไม่มีหรอก ในนั้นไม่มีเงินสด มีแต่เอกสาร": {
+  "en": "Cash? No, no. There's no cash in there. Only papers.",
+  "de": "Bargeld? Nein, nein. Da ist kein Bargeld drin. Nur Papiere.",
+  "nl": "Contant geld? Nee, nee. Daar zit geen geld in. Alleen papieren."
+ },
+ "ก็ได้ คุณพูดถูก ในตู้มีเงินสดจริง ฉันเคยหยิบไปครั้งหนึ่ง แต่เอามาคืนแล้ว ฉันไม่ได้ภูมิใจกับเรื่องนี้เลย มีแค่ฉันกับ Jack ที่รู้เรื่องเงินสดนี้": {
+  "en": "OK. You're right. There is cash in the cabinet. I took some once, but I put it back. I'm not proud of it. Only Jack and I know about the cash.",
+  "de": "Okay. Sie haben recht. Im Schrank ist Bargeld. Ich habe einmal etwas genommen, aber ich habe es zurückgelegt. Ich bin nicht stolz darauf. Nur Jack und ich wissen von dem Geld.",
+  "nl": "Oké. Je hebt gelijk. Er zit contant geld in de kast. Ik heb er een keer wat uit gepakt, maar ik heb het teruggelegd. Ik ben er niet trots op. Alleen Jack en ik weten van het geld."
+ },
+ "กุญแจหายเหรอ เมื่อวานผมไม่ได้เดินผ่านโต๊ะ Lina เลยนะ แต่ผมเห็น Cherry กับ Jack เดินผ่าน": {
+  "en": "A missing key? Well, I didn't walk past Lina's desk yesterday. But I saw Cherry and Jack walk past it.",
+  "de": "Ein verlorener Schlüssel? Also, ich bin gestern nicht an Linas Schreibtisch vorbeigegangen. Aber ich habe gesehen, wie Cherry und Jack vorbeigegangen sind.",
+  "nl": "Een kwijte sleutel? Nou, ik ben gisteren niet langs Lina's bureau gelopen. Maar ik zag Cherry en Jack er wel langs lopen."
+ },
+ "ใช่ ผมยืมกุญแจไปเมื่อสองวันก่อน แต่คืนในวันเดียวกัน ฟังนะ ผมไม่ไว้ใจ Jack ไปคุยกับเขาเดี๋ยวนี้เลย ผมว่าเขาโกหก": {
+  "en": "Yes, I borrowed the key two days ago, but I put it back the same day. Listen, I don't trust Jack. Go and talk to him right now. I think he's lying.",
+  "de": "Ja, ich habe mir den Schlüssel vor zwei Tagen geliehen, aber am selben Tag zurückgelegt. Hören Sie, ich traue Jack nicht. Gehen Sie sofort zu ihm. Ich glaube, er lügt.",
+  "nl": "Ja, ik heb de sleutel twee dagen geleden geleend, maar ik heb hem dezelfde dag teruggelegd. Luister, ik vertrouw Jack niet. Ga nu meteen met hem praten. Ik denk dat hij liegt."
+ },
+ "กลับไปคุยกับ Lina": {
+  "en": "I'll go back to Lina.",
+  "de": "Ich gehe zurück zu Lina.",
+  "nl": "Ik ga terug naar Lina."
+ },
+ "คุณอีกแล้วเหรอ ผมยุ่งกับรายงานพวกนี้อยู่ ต้องการอะไรอีก": {
+  "en": "You again? I'm busy with these reports. What do you need?",
+  "de": "Sie schon wieder? Ich bin mit diesen Berichten beschäftigt. Was brauchen Sie?",
+  "nl": "Jij weer? Ik ben bezig met deze rapporten. Wat heb je nodig?"
+ },
+ "อะไรนะ ผมไม่ได้แกล้ง Jack สักหน่อย Jack โกหก เขาชอบแต่งเรื่องตลอด": {
+  "en": "What? I don't play tricks on Jack! Jack is lying. He always tells stories.",
+  "de": "Was? Ich ärgere Jack nicht! Jack lügt. Er erfindet immer Geschichten.",
+  "nl": "Wat? Ik pest Jack niet! Jack liegt. Hij verzint altijd verhalen."
+ },
+ "ก็ได้ๆ ใช่ ผมแกล้งเขา แต่เขาหัวเราะเยาะงานของผมต่อหน้าทุกคน! ส่วนเงินสดในตู้เหรอ ผมไม่รู้เรื่องเลย แต่อาทิตย์ก่อน Cherry มาขอยืมเงินผม": {
+  "en": "OK, OK. Yes, I play tricks on him. But he laughed at my work in front of everyone! And cash in the cabinet? I didn't know about that. But Cherry asked to borrow money from me last week.",
+  "de": "Okay, okay. Ja, ich ärgere ihn. Aber er hat sich vor allen über meine Arbeit lustig gemacht! Und Bargeld im Schrank? Davon wusste ich nichts. Aber Cherry wollte sich letzte Woche Geld von mir leihen.",
+  "nl": "Oké, oké. Ja, ik pest hem. Maar hij lachte mijn werk uit waar iedereen bij was! En geld in de kast? Daar wist ik niets van. Maar Cherry vroeg vorige week of ze geld van me kon lenen."
+ },
+ "สวัสดี ใช่ เมื่อวานฉันเดินผ่านโต๊ะ Lina แต่ไม่เห็นกุญแจนะ": {
+  "en": "Hi! Yes, I walked past Lina's desk yesterday, but I didn't see the key.",
+  "de": "Hallo! Ja, ich bin gestern an Linas Schreibtisch vorbeigegangen, aber den Schlüssel habe ich nicht gesehen.",
+  "nl": "Hoi! Ja, ik ben gisteren langs Lina's bureau gelopen, maar ik heb de sleutel niet gezien."
+ },
+ "อ้าว สวัสดีอีกครั้ง มีคำถามอีกเหรอ": {
+  "en": "Oh, hi again. Do you have more questions?",
+  "de": "Oh, hallo noch mal. Haben Sie noch Fragen?",
+  "nl": "O, hoi weer. Heb je nog meer vragen?"
+ },
+ "ขอคิดก่อนนะ ฉันเห็นมันครั้งล่าสุดเมื่อสองวันก่อน Steve เอาไป แต่ Jack บอกว่าจะใช้ต่อ": {
+  "en": "Let me think. I last saw it two days ago. Steve took it. But Jack said he wanted to use it next.",
+  "de": "Lassen Sie mich nachdenken. Ich habe ihn zuletzt vor zwei Tagen gesehen. Steve hat ihn genommen. Aber Jack sagte, er wolle ihn als Nächster benutzen.",
+  "nl": "Even denken. Ik heb hem twee dagen geleden voor het laatst gezien. Steve pakte hem. Maar Jack zei dat hij hem daarna wilde gebruiken."
+ },
+ "อะไรนะ ไม่นะ! ฉันสบายดี ใครบอกคุณ": {
+  "en": "What? No! I'm fine. Who told you that?",
+  "de": "Was? Nein! Mir geht es gut. Wer hat Ihnen das gesagt?",
+  "nl": "Wat? Nee! Het gaat prima met me. Wie heeft je dat verteld?"
+ },
+ "เงินสดเหรอ ฉันไม่รู้อะไรเรื่องเงินสดเลย แต่อาทิตย์ก่อนฉันเห็น Lina เอาซองใส่ในตู้ ท่าทางเธอร้อนรนมาก": {
+  "en": "Cash? I don't know anything about cash. But last week I saw Lina put an envelope in the cabinet. She looked nervous.",
+  "de": "Bargeld? Ich weiß nichts von Bargeld. Aber letzte Woche habe ich gesehen, wie Lina einen Umschlag in den Schrank gelegt hat. Sie sah nervös aus.",
+  "nl": "Contant geld? Ik weet niks van geld. Maar vorige week zag ik Lina een envelop in de kast leggen. Ze leek zenuwachtig."
+ },
+ "ใช่ จริง ฉันต้องใช้เงินจ่ายค่าเช่าห้อง ขอโทษที่โกหกนะ แต่ฉันไม่รู้จริงๆ ว่าในตู้มีเงินสด!": {
+  "en": "Yes, it's true. I need money for my rent. I'm sorry I lied. But I really didn't know there was cash in the cabinet!",
+  "de": "Ja, es stimmt. Ich brauche Geld für meine Miete. Es tut mir leid, dass ich gelogen habe. Aber ich wusste wirklich nicht, dass Bargeld im Schrank war!",
+  "nl": "Ja, het is waar. Ik heb geld nodig voor mijn huur. Sorry dat ik loog. Maar ik wist echt niet dat er geld in de kast zat!"
+ },
+ "กุญแจเหรอ ผมไม่เห็นนะ แต่ผมว่า Cherry หรือไม่ก็ Steve โกหก": {
+  "en": "The key? I didn't see it. But I think Cherry or Steve is lying.",
+  "de": "Der Schlüssel? Den habe ich nicht gesehen. Aber ich glaube, Cherry oder Steve lügt.",
+  "nl": "De sleutel? Die heb ik niet gezien. Maar ik denk dat Cherry of Steve liegt."
+ },
+ "อะไรนะ ผมไม่เคยพูดแบบนั้น Cherry โกหก หรือไม่ก็ Steve ผมว่าต้องมีคนใดคนหนึ่งโกหก": {
+  "en": "What? I never said that. Cherry is lying. Or maybe Steve. I think one of them is lying.",
+  "de": "Was? Das habe ich nie gesagt. Cherry lügt. Oder vielleicht Steve. Ich glaube, einer von beiden lügt.",
+  "nl": "Wat? Dat heb ik nooit gezegd. Cherry liegt. Of misschien Steve. Ik denk dat een van hen liegt."
+ },
+ "Steve บอกคุณแบบนั้นเหรอ ก็แน่ล่ะ เขาต้องโทษผมอยู่แล้ว ตาลุงนั่นทำงานไม่ได้เรื่อง แล้วยังชอบแกล้งผมตลอดเลย!": {
+  "en": "Steve told you that? Of course he blames me. He's an old guy who can't do his job, and he always plays tricks on me!",
+  "de": "Das hat Steve Ihnen erzählt? Natürlich gibt er mir die Schuld. Er ist ein alter Typ, der seinen Job nicht kann, und er ärgert mich ständig!",
+  "nl": "Heeft Steve dat gezegd? Natuurlijk geeft hij mij de schuld. Hij is een oude vent die zijn werk niet kan, en hij pest me altijd!"
+ },
+ "ว่าไง เจอกุญแจหรือยัง": {
+  "en": "Hey. Did you find the key yet?",
+  "de": "Hey. Haben Sie den Schlüssel schon gefunden?",
+  "nl": "Hé. Heb je de sleutel al gevonden?"
+ },
+ "ก็ Cherry ร้อนเงิน แล้วในตู้เอกสารนั้นก็มีเงินสด ส่วน Steve ก็แกล้งผมตลอดเวลา": {
+  "en": "Well, Cherry needs money, and there's cash in that filing cabinet. And Steve plays tricks on me all the time.",
+  "de": "Na ja, Cherry braucht Geld, und in diesem Aktenschrank ist Bargeld. Und Steve ärgert mich die ganze Zeit.",
+  "nl": "Nou, Cherry heeft geld nodig, en er zit contant geld in die archiefkast. En Steve pest me de hele tijd."
+ },
+ "ทุกคนในออฟฟิศก็รู้กันทั้งนั้น ไม่ใช่ความลับหรอก": {
+  "en": "Everybody in the office knows about it. It's not a secret.",
+  "de": "Jeder im Büro weiß davon. Das ist kein Geheimnis.",
+  "nl": "Iedereen op kantoor weet ervan. Het is geen geheim."
+ },
+ "เขาโกหก! อาทิตย์ก่อนเขาซ่อนไฟล์ของผม เขาแค่โกรธเพราะทำงานช้าเอง ลองไปถามเขาอีกทีสิ": {
+  "en": "He's lying! Last week he hid my files. He's just angry because his work is so slow. Ask him again.",
+  "de": "Er lügt! Letzte Woche hat er meine Dateien versteckt. Er ist nur sauer, weil er so langsam arbeitet. Fragen Sie ihn noch mal.",
+  "nl": "Hij liegt! Vorige week verstopte hij mijn bestanden. Hij is gewoon boos omdat hij zo traag werkt. Vraag het hem nog eens."
+ },
+ "อ้าว คุณอีกแล้ว มีอะไรอีก ผมยุ่งมากนะ": {
+  "en": "Oh, it's you again. What now? I'm really busy.",
+  "de": "Oh, Sie schon wieder. Was denn jetzt? Ich bin wirklich beschäftigt.",
+  "nl": "O, jij weer. Wat nu? Ik heb het echt druk."
+ },
+ "มีแค่คุณกับ Lina ที่รู้เรื่องเงินสด": {
+  "en": "Only you and Lina knew about the cash.",
+  "de": "Nur Sie und Lina wussten von dem Bargeld.",
+  "nl": "Alleen jij en Lina wisten van het geld."
+ },
+ "คุณบอกว่าทุกคนรู้เรื่องเงินสด นั่นคือเรื่องโกหก": {
+  "en": "You said everyone knew about the cash. That was a lie.",
+  "de": "Sie sagten, alle wüssten von dem Geld. Das war gelogen.",
+  "nl": "Je zei dat iedereen van het geld wist. Dat was een leugen."
+ },
+ "ก็ได้ คุณจับผมได้แล้ว ผมเอากุญแจไปเอง ผมต้องการเงิน เลยอยากได้เงินสดในตู้ นี่กุญแจ และนี่เงินสด ผมขอโทษจริงๆ": {
+  "en": "OK. You got me. I took the key. I needed the money, so I wanted the cash. Here's the key, and here's the cash. I'm really sorry.",
+  "de": "Okay. Sie haben mich erwischt. Ich habe den Schlüssel genommen. Ich brauchte Geld, also wollte ich das Bargeld. Hier ist der Schlüssel, und hier ist das Geld. Es tut mir wirklich leid.",
+  "nl": "Oké. Je hebt me door. Ik heb de sleutel gepakt. Ik had geld nodig, dus ik wilde het contante geld. Hier is de sleutel, en hier is het geld. Het spijt me echt."
+ },
+ "เอาไปคืน Lina กันเถอะ": {
+  "en": "Let's give them back to Lina.",
+  "de": "Bringen wir sie Lina zurück.",
+  "nl": "Laten we ze teruggeven aan Lina."
+ },
+ "กุญแจของฉัน! แล้วก็เงินสดด้วย! ขอบคุณมากๆ เลย Jack เราต้องคุยกันหน่อยนะ ส่วนคุณ คุณเป็นนักสืบที่เก่งมาก!": {
+  "en": "My key! And the cash! Thank you so much. Jack, we need to have a talk. And you, you are a great detective!",
+  "de": "Mein Schlüssel! Und das Geld! Vielen Dank. Jack, wir müssen reden. Und Sie, Sie sind ein großartiger Detektiv!",
+  "nl": "Mijn sleutel! En het geld! Heel erg bedankt. Jack, wij moeten even praten. En jij, jij bent een geweldige detective!"
+ },
+ "ในตู้เอกสารมีเงินสดอยู่จริงไหม": {
+  "en": "Is there really cash in the filing cabinet?",
+  "de": "Ist wirklich Bargeld im Aktenschrank?",
+  "nl": "Zit er echt contant geld in de archiefkast?"
+ },
+ "Cherry เห็นคุณเอาซองใส่ในตู้ ในซองมีอะไร": {
+  "en": "Cherry saw you put an envelope in the cabinet. What was in it?",
+  "de": "Cherry hat gesehen, wie Sie einen Umschlag in den Schrank gelegt haben. Was war darin?",
+  "nl": "Cherry zag je een envelop in de kast leggen. Wat zat erin?"
+ },
+ "ทำไมคุณชอบแกล้ง Jack": {
+  "en": "Why do you always play tricks on Jack?",
+  "de": "Warum ärgern Sie Jack immer?",
+  "nl": "Waarom pest je Jack altijd?"
+ },
+ "Jack บอกว่าคุณซ่อนไฟล์ของเขาเมื่ออาทิตย์ก่อน จริงไหม": {
+  "en": "Jack says you hid his files last week. Is that true?",
+  "de": "Jack sagt, Sie hätten letzte Woche seine Dateien versteckt. Stimmt das?",
+  "nl": "Jack zegt dat jij vorige week zijn bestanden hebt verstopt. Klopt dat?"
+ },
+ "คุณเห็นกุญแจครั้งล่าสุดเมื่อไหร่": {
+  "en": "When did you last see the key?",
+  "de": "Wann haben Sie den Schlüssel zuletzt gesehen?",
+  "nl": "Wanneer heb je de sleutel voor het laatst gezien?"
+ },
+ "คุณร้อนเงินจริงไหม": {
+  "en": "Do you really need money?",
+  "de": "Brauchen Sie wirklich Geld?",
+  "nl": "Heb je echt geld nodig?"
+ },
+ "คุณรู้อะไรเรื่องเงินสดในตู้บ้างไหม": {
+  "en": "Do you know anything about cash in the cabinet?",
+  "de": "Wissen Sie etwas über Bargeld im Schrank?",
+  "nl": "Weet je iets van contant geld in de kast?"
+ },
+ "Steve บอกว่าคุณไปขอยืมเงินเขา จริงไหม": {
+  "en": "Steve says you asked him to borrow money. Is that true?",
+  "de": "Steve sagt, Sie wollten sich Geld von ihm leihen. Stimmt das?",
+  "nl": "Steve zegt dat je geld van hem wilde lenen. Klopt dat?"
+ },
+ "คุณรู้ได้ยังไงว่าสองคนนั้นโกหก": {
+  "en": "How do you know they're lying?",
+  "de": "Woher wissen Sie, dass die beiden lügen?",
+  "nl": "Hoe weet je dat ze liegen?"
+ },
+ "Lina บอกว่าไม่มีเงินสด แล้วคุณรู้เรื่องนี้ได้ยังไง": {
+  "en": "Lina says there's no cash. How do you know about it?",
+  "de": "Lina sagt, es gibt kein Bargeld. Woher wissen Sie davon?",
+  "nl": "Lina zegt dat er geen geld is. Hoe weet jij ervan?"
+ },
+ "Steve บอกว่าเขาไม่ได้แกล้งคุณ": {
+  "en": "Steve says he doesn't play tricks on you.",
+  "de": "Steve sagt, er ärgert Sie nicht.",
+  "nl": "Steve zegt dat hij je niet pest."
+ },
+ "เดี๋ยวจะไปคุยกับ Steve": {
+  "en": "I'll go and talk to Steve.",
+  "de": "Ich gehe zu Steve und rede mit ihm.",
+  "nl": "Ik ga met Steve praten."
+ },
+ "เดี๋ยวจะไปคุยกับ Cherry": {
+  "en": "I'll go and talk to Cherry.",
+  "de": "Ich gehe zu Cherry und rede mit ihr.",
+  "nl": "Ik ga met Cherry praten."
+ },
+ "ฉันต้องกลับไปคุยกับ Jack อีกครั้ง": {
+  "en": "I need to talk to Jack again.",
+  "de": "Ich muss noch einmal mit Jack sprechen.",
+  "nl": "Ik moet nog een keer met Jack praten."
+ },
+ "ผู้จัดการออฟฟิศ เจ้าของตู้เอกสาร": {
+  "en": "Office manager, owner of the filing cabinet",
+  "de": "Büroleiterin, Besitzerin des Aktenschranks",
+  "nl": "Officemanager, eigenaar van de archiefkast"
+ },
+ "นักบัญชีอาวุโส อายุ 40 กว่า": {
+  "en": "Senior accountant, in his 40s",
+  "de": "Erfahrener Buchhalter, Mitte 40",
+  "nl": "Senior boekhouder, in de veertig"
+ },
+ "ผู้ช่วยฝ่ายต้อนรับ อายุ 20 กว่า": {
+  "en": "Receptionist, in her 20s",
+  "de": "Empfangsassistentin, Mitte 20",
+  "nl": "Receptioniste, in de twintig"
+ },
+ "พนักงานขาย หนุ่มไฟแรง": {
+  "en": "Young, ambitious salesman",
+  "de": "Junger, ehrgeiziger Verkäufer",
+  "nl": "Jonge, ambitieuze verkoper"
+ },
+ "ข้อสรุป: คนที่เอากุญแจไปคือ Jack": {
+  "en": "Conclusion: Jack took the key",
+  "de": "Fazit: Jack hat den Schlüssel genommen",
+  "nl": "Conclusie: Jack heeft de sleutel gepakt"
+ },
+ "เงินสดในตู้ มีแค่ Lina กับ Jack ที่รู้": {
+  "en": "Only Lina and Jack knew about the cash in the cabinet",
+  "de": "Nur Lina und Jack wussten vom Bargeld im Schrank",
+  "nl": "Alleen Lina en Jack wisten van het geld in de kast"
+ },
+ "Jack โกหกว่า \"ทุกคนในออฟฟิศรู้\" แต่ Steve กับ Cherry ไม่รู้เลย": {
+  "en": "Jack lied that \"everyone in the office knows\", but Steve and Cherry didn't know at all",
+  "de": "Jack log, dass \"jeder im Büro es weiß\", aber Steve und Cherry wussten nichts",
+  "nl": "Jack loog dat \"iedereen op kantoor het weet\", maar Steve en Cherry wisten van niets"
+ },
+ "Cherry เคยได้ยิน Jack บอกว่าจะใช้กุญแจต่อ": {
+  "en": "Cherry heard Jack say he would use the key next",
+  "de": "Cherry hörte Jack sagen, dass er den Schlüssel als Nächster benutzen will",
+  "nl": "Cherry hoorde Jack zeggen dat hij de sleutel daarna zou gebruiken"
+ },
+ "Steve กับ Cherry ยอมรับความจริงหมดแล้ว เหลือแค่ Jack ที่ยังโกหก": {
+  "en": "Steve and Cherry have told the whole truth; only Jack is still lying",
+  "de": "Steve und Cherry haben alles zugegeben, nur Jack lügt noch",
+  "nl": "Steve en Cherry hebben alles toegegeven, alleen Jack liegt nog"
+ },
+ "Steve: เมื่อวานไม่ได้ผ่านโต๊ะ Lina แต่เห็น Cherry กับ Jack ผ่าน": {
+  "en": "Steve: didn't pass Lina's desk yesterday, but saw Cherry and Jack pass it",
+  "de": "Steve: ging gestern nicht an Linas Tisch vorbei, sah aber Cherry und Jack dort",
+  "nl": "Steve: liep gisteren niet langs Lina's bureau, maar zag Cherry en Jack er langs lopen"
+ },
+ "Cherry: เมื่อวานผ่านโต๊ะ Lina แต่ไม่เห็นกุญแจ": {
+  "en": "Cherry: passed Lina's desk yesterday but didn't see the key",
+  "de": "Cherry: ging gestern an Linas Tisch vorbei, sah aber keinen Schlüssel",
+  "nl": "Cherry: liep gisteren langs Lina's bureau maar zag de sleutel niet"
+ },
+ "Cherry: เห็นกุญแจล่าสุด 2 วันก่อน Steve เอาไป และ Jack บอกว่าจะใช้ต่อ": {
+  "en": "Cherry: last saw the key 2 days ago; Steve took it and Jack said he'd use it next",
+  "de": "Cherry: sah den Schlüssel zuletzt vor 2 Tagen; Steve nahm ihn, Jack wollte ihn danach",
+  "nl": "Cherry: zag de sleutel 2 dagen geleden voor het laatst; Steve pakte hem en Jack wilde hem daarna"
+ },
+ "Steve: ยืมกุญแจไป 2 วันก่อน แต่คืนวันเดียวกัน และไม่ไว้ใจ Jack": {
+  "en": "Steve: borrowed the key 2 days ago, returned it the same day, and doesn't trust Jack",
+  "de": "Steve: lieh den Schlüssel vor 2 Tagen, gab ihn am selben Tag zurück und traut Jack nicht",
+  "nl": "Steve: leende de sleutel 2 dagen geleden, gaf hem dezelfde dag terug en vertrouwt Jack niet"
+ },
+ "Jack: ไม่เห็นกุญแจ และสงสัยว่า Cherry หรือ Steve โกหก": {
+  "en": "Jack: didn't see the key and suspects Cherry or Steve is lying",
+  "de": "Jack: sah den Schlüssel nicht und glaubt, Cherry oder Steve lügt",
+  "nl": "Jack: zag de sleutel niet en denkt dat Cherry of Steve liegt"
+ },
+ "Jack: ปฏิเสธว่าไม่เคยพูดว่าจะใช้กุญแจต่อ": {
+  "en": "Jack: denies ever saying he'd use the key next",
+  "de": "Jack: bestreitet, gesagt zu haben, dass er den Schlüssel danach benutzen will",
+  "nl": "Jack: ontkent dat hij zei de sleutel daarna te gebruiken"
+ },
+ "Steve ชอบแกล้ง Jack": {
+  "en": "Steve likes to play tricks on Jack",
+  "de": "Steve ärgert Jack gern",
+  "nl": "Steve pest Jack graag"
+ },
+ "Jack: ในตู้เอกสารมีเงินสด": {
+  "en": "Jack: there is cash in the filing cabinet",
+  "de": "Jack: im Aktenschrank ist Bargeld",
+  "nl": "Jack: er zit contant geld in de archiefkast"
+ },
+ "Jack: Cherry ร้อนเงิน": {
+  "en": "Jack: Cherry needs money",
+  "de": "Jack: Cherry braucht Geld",
+  "nl": "Jack: Cherry heeft geld nodig"
+ },
+ "Lina: บอกว่าในตู้ไม่มีเงินสด มีแต่เอกสาร": {
+  "en": "Lina: says there's no cash in the cabinet, only papers",
+  "de": "Lina: sagt, im Schrank ist kein Geld, nur Papiere",
+  "nl": "Lina: zegt dat er geen geld in de kast zit, alleen papieren"
+ },
+ "Jack: บอกว่าทุกคนในออฟฟิศรู้เรื่องเงินสด": {
+  "en": "Jack: says everyone in the office knows about the cash",
+  "de": "Jack: sagt, jeder im Büro weiß vom Bargeld",
+  "nl": "Jack: zegt dat iedereen op kantoor van het geld weet"
+ },
+ "Steve: ปฏิเสธว่าไม่ได้แกล้ง Jack": {
+  "en": "Steve: denies playing tricks on Jack",
+  "de": "Steve: bestreitet, Jack zu ärgern",
+  "nl": "Steve: ontkent dat hij Jack pest"
+ },
+ "Jack: Steve ซ่อนไฟล์ของ Jack เมื่ออาทิตย์ก่อน": {
+  "en": "Jack: Steve hid Jack's files last week",
+  "de": "Jack: Steve hat letzte Woche Jacks Dateien versteckt",
+  "nl": "Jack: Steve verstopte vorige week Jacks bestanden"
+ },
+ "Cherry: ปฏิเสธว่าไม่ได้ร้อนเงิน": {
+  "en": "Cherry: denies needing money",
+  "de": "Cherry: bestreitet, Geld zu brauchen",
+  "nl": "Cherry: ontkent dat ze geld nodig heeft"
+ },
+ "Cherry: ไม่รู้เรื่องเงินสด แต่เห็น Lina เอาซองใส่ตู้ ท่าทางร้อนรน": {
+  "en": "Cherry: knows nothing about cash, but saw a nervous Lina put an envelope in the cabinet",
+  "de": "Cherry: weiß nichts vom Geld, sah aber, wie Lina nervös einen Umschlag in den Schrank legte",
+  "nl": "Cherry: weet niets van geld, maar zag een zenuwachtige Lina een envelop in de kast leggen"
+ },
+ "Steve ยอมรับ: แกล้ง Jack เพราะ Jack เคยดูถูกงานของเขา และไม่รู้เรื่องเงินสด": {
+  "en": "Steve admits: he plays tricks on Jack because Jack mocked his work; he knew nothing about the cash",
+  "de": "Steve gibt zu: er ärgert Jack, weil Jack seine Arbeit verspottet hat; vom Geld wusste er nichts",
+  "nl": "Steve geeft toe: hij pest Jack omdat Jack zijn werk uitlachte; van het geld wist hij niets"
+ },
+ "Steve: Cherry เคยมาขอยืมเงิน": {
+  "en": "Steve: Cherry asked to borrow money from him",
+  "de": "Steve: Cherry wollte sich Geld von ihm leihen",
+  "nl": "Steve: Cherry vroeg om geld te lenen"
+ },
+ "Lina ยอมรับ: มีเงินสดจริง เคยหยิบไปแล้วเอามาคืน รู้กันแค่ Lina กับ Jack": {
+  "en": "Lina admits: there is cash; she once took some and put it back; only Lina and Jack know",
+  "de": "Lina gibt zu: es gibt Bargeld; sie nahm einmal etwas und legte es zurück; nur Lina und Jack wissen davon",
+  "nl": "Lina geeft toe: er is geld; ze pakte er ooit wat uit en legde het terug; alleen Lina en Jack weten ervan"
+ },
+ "Cherry ยอมรับ: ร้อนเงินจริง แต่ไม่รู้ว่ามีเงินสดในตู้": {
+  "en": "Cherry admits: she really needs money, but didn't know there was cash in the cabinet",
+  "de": "Cherry gibt zu: sie braucht wirklich Geld, wusste aber nichts vom Bargeld im Schrank",
+  "nl": "Cherry geeft toe: ze heeft echt geld nodig, maar wist niet dat er geld in de kast zat"
+ },
+ "แปลไทย: เปิด": {
+  "en": "Translation: on",
+  "de": "Übersetzung: an",
+  "nl": "Vertaling: aan"
+ },
+ "สมุดเบาะแส 0": {
+  "en": "Clue notebook 0",
+  "de": "Hinweisbuch 0",
+  "nl": "Aanwijzingen 0"
+ },
+ "ฟังอีกครั้ง": {
+  "en": "Listen again",
+  "de": "Nochmal hören",
+  "nl": "Opnieuw luisteren"
+ },
+ "พูดตอบ (อ่านให้ครบทุกคำ):": {
+  "en": "Answer out loud (read every word):",
+  "de": "Antworte laut (lies jedes Wort):",
+  "nl": "Antwoord hardop (lees elk woord):"
+ },
+ "เริ่มพูด": {
+  "en": "Speak",
+  "de": "Sprechen",
+  "nl": "Spreken"
+ },
+ "พิมพ์แทน": {
+  "en": "Type instead",
+  "de": "Stattdessen tippen",
+  "nl": "Typ in plaats daarvan"
+ },
+ "พิมพ์ประโยคที่อยากตอบ": {
+  "en": "Type the sentence you want to say",
+  "de": "Tippe den Satz, den du sagen willst",
+  "nl": "Typ de zin die je wilt zeggen"
+ },
+ "ส่ง": {
+  "en": "Send",
+  "de": "Senden",
+  "nl": "Verstuur"
+ },
+ "ดูคำพูด": {
+  "en": "Show line",
+  "de": "Satz zeigen",
+  "nl": "Zin tonen"
+ },
+ "ดูคำแปล": {
+  "en": "Show translation",
+  "de": "Übersetzung zeigen",
+  "nl": "Vertaling tonen"
+ },
+ "กุญแจตู้เอกสารหาย": {
+  "en": "The missing cabinet key",
+  "de": "Der verschwundene Schrankschlüssel",
+  "nl": "De verdwenen kastsleutel"
+ },
+ "กุญแจตู้เอกสารของ Lina หายไป! เธอสงสัย Steve, Cherry และ Jack ลองคุยกับทุกคน เก็บเบาะแส และจับให้ได้ว่าใครโกหก เพราะทุกคนอาจไม่ได้พูดความจริง": {
+  "en": "Lina's filing cabinet key is missing! She suspects Steve, Cherry and Jack. Talk to everyone, collect clues and find out who is lying, because nobody may be telling the truth.",
+  "de": "Linas Schlüssel zum Aktenschrank ist weg! Sie verdächtigt Steve, Cherry und Jack. Sprich mit allen, sammle Hinweise und finde heraus, wer lügt – denn vielleicht sagt niemand die Wahrheit.",
+  "nl": "Lina's sleutel van de archiefkast is weg! Ze verdenkt Steve, Cherry en Jack. Praat met iedereen, verzamel aanwijzingen en ontdek wie er liegt, want misschien spreekt niemand de waarheid."
+ },
+ "เกมนักสืบ · ออฟฟิศ · 4 ตัวละคร": {
+  "en": "Detective · Office · 4 characters",
+  "de": "Krimi · Büro · 4 Figuren",
+  "nl": "Detective · Kantoor · 4 personages"
+ },
+ "อัตโนมัติ": {
+  "en": "Auto",
+  "de": "Automatisch",
+  "nl": "Automatisch"
+ },
+ "0 คำ": {
+  "en": "0 words",
+  "de": "0 Wörter",
+  "nl": "0 woorden"
+ },
+ "1 คำ": {
+  "en": "1 word",
+  "de": "1 Wort",
+  "nl": "1 woord"
+ },
+ "2 คำ": {
+  "en": "2 words",
+  "de": "2 Wörter",
+  "nl": "2 woorden"
+ },
+ "3 คำ": {
+  "en": "3 words",
+  "de": "3 Wörter",
+  "nl": "3 woorden"
+ },
+ "10 วิ": {
+  "en": "10 s",
+  "de": "10 s",
+  "nl": "10 s"
+ },
+ "15 วิ": {
+  "en": "15 s",
+  "de": "15 s",
+  "nl": "15 s"
+ },
+ "20 วิ": {
+  "en": "20 s",
+  "de": "20 s",
+  "nl": "20 s"
+ },
+ "30 วิ": {
+  "en": "30 s",
+  "de": "30 s",
+  "nl": "30 s"
+ },
+ "45 วิ": {
+  "en": "45 s",
+  "de": "45 s",
+  "nl": "45 s"
+ },
+ "60 วิ": {
+  "en": "60 s",
+  "de": "60 s",
+  "nl": "60 s"
+ },
+ "อัตโนมัติ: ประโยคสั้นต้องพูดครบ ยาว 10 คำขึ้นไปพลาดได้ 1 คำ ทุก 10 คำ": {
+  "en": "Auto: short sentences must be complete; from 10 words you may miss 1 word per 10 words",
+  "de": "Automatisch: kurze Sätze müssen vollständig sein; ab 10 Wörtern darfst du 1 Wort pro 10 Wörter verpassen",
+  "nl": "Automatisch: korte zinnen moeten compleet zijn; vanaf 10 woorden mag je 1 woord per 10 woorden missen"
+ },
+ "ต้องพูดครบทุกคำ": {
+  "en": "Every word must be said",
+  "de": "Jedes Wort muss gesagt werden",
+  "nl": "Elk woord moet gezegd worden"
+ },
+ "พูดผิดหรือขาดได้ไม่เกิน %d คำ (ประโยคสั้นมากต้องพูดได้อย่างน้อยครึ่งหนึ่ง)": {
+  "en": "Up to %d wrong or missing words (very short sentences still need at least half)",
+  "de": "Bis zu %d falsche oder fehlende Wörter (sehr kurze Sätze brauchen trotzdem mindestens die Hälfte)",
+  "nl": "Maximaal %d foute of ontbrekende woorden (heel korte zinnen moeten nog minstens voor de helft kloppen)"
+ },
+ "ฝึกพูดภาษาอังกฤษผ่านเรื่องราว เลือกเรื่องที่อยากเล่นได้เลย": {
+  "en": "Practise speaking English through stories. Pick a story to play.",
+  "de": "Übe Englischsprechen mit Geschichten. Wähle eine Geschichte.",
+  "nl": "Oefen Engels spreken met verhalen. Kies een verhaal."
+ },
+ "เลือกเรื่อง": {
+  "en": "Choose a story",
+  "de": "Geschichte wählen",
+  "nl": "Kies een verhaal"
+ },
+ "เรื่องใหม่ เร็ว ๆ นี้...": {
+  "en": "New stories coming soon...",
+  "de": "Neue Geschichten folgen bald...",
+  "nl": "Nieuwe verhalen komen eraan..."
+ },
+ "เบราว์เซอร์นี้ฟังเสียงไม่ได้ แนะนำ Chrome, Edge หรือ Safari (หรือพิมพ์คำตอบแทน)": {
+  "en": "This browser can't listen to your voice. Try Chrome, Edge or Safari (or type your answers).",
+  "de": "Dieser Browser kann deine Stimme nicht erkennen. Nimm Chrome, Edge oder Safari (oder tippe deine Antworten).",
+  "nl": "Deze browser kan je stem niet herkennen. Probeer Chrome, Edge of Safari (of typ je antwoorden)."
+ },
+ "ตั้งค่า": {
+  "en": "Settings",
+  "de": "Einstellungen",
+  "nl": "Instellingen"
+ },
+ "พูดผิดหรือขาดได้กี่คำ ถึงยังให้ผ่าน": {
+  "en": "How many wrong or missing words are still OK",
+  "de": "Wie viele falsche oder fehlende Wörter sind noch okay",
+  "nl": "Hoeveel foute of ontbrekende woorden zijn nog oké"
+ },
+ "เวลาพูดแต่ละรอบ": {
+  "en": "Speaking time per try",
+  "de": "Sprechzeit pro Versuch",
+  "nl": "Spreektijd per poging"
+ },
+ "ถ้าพูดไม่ทัน รอบถัดไปจะได้เวลาเพิ่มอีกรอบละ 5 วินาที": {
+  "en": "If you run out of time, the next try gets 5 more seconds",
+  "de": "Wenn die Zeit nicht reicht, bekommt der nächste Versuch 5 Sekunden mehr",
+  "nl": "Als je tijd tekortkomt, krijgt de volgende poging 5 seconden extra"
+ },
+ "แสดงคำแปลไทย": {
+  "en": "Show translation",
+  "de": "Übersetzung zeigen",
+  "nl": "Vertaling tonen"
+ },
+ "ตัวละครพูดช้าลง": {
+  "en": "Characters speak slower",
+  "de": "Figuren sprechen langsamer",
+  "nl": "Personages praten langzamer"
+ },
+ "คำสั่งสร้างวิดีโอตัวละคร (prompt.html)": {
+  "en": "Character video prompts (prompt.html)",
+  "de": "Video-Prompts für Figuren (prompt.html)",
+  "nl": "Videoprompts voor personages (prompt.html)"
+ },
+ "เวอร์ชัน ": {
+  "en": "Version ",
+  "de": "Version ",
+  "nl": "Versie "
+ },
+ "เล่น ›": {
+  "en": "Play ›",
+  "de": "Spielen ›",
+  "nl": "Spelen ›"
+ },
+ "เกมนักสืบ ฝึกพูดภาษาอังกฤษ": {
+  "en": "A detective game to practise speaking English",
+  "de": "Ein Krimispiel zum Englischsprechen",
+  "nl": "Een detectivespel om Engels te oefenen"
+ },
+ "เริ่มสืบสวน": {
+  "en": "Start investigating",
+  "de": "Ermittlung starten",
+  "nl": "Start het onderzoek"
+ },
+ "ตั้งค่า: พลาดได้ %s · เวลาพูด %d วินาที · คำแปลไทย %s": {
+  "en": "Settings: misses allowed %s · speaking time %d s · translation %s",
+  "de": "Einstellungen: Fehler erlaubt %s · Sprechzeit %d s · Übersetzung %s",
+  "nl": "Instellingen: fouten toegestaan %s · spreektijd %d s · vertaling %s"
+ },
+ "%d คำ": {
+  "en": "%d words",
+  "de": "%d Wörter",
+  "nl": "%d woorden"
+ },
+ "เปิด": {
+  "en": "on",
+  "de": "an",
+  "nl": "aan"
+ },
+ "ปิด": {
+  "en": "off",
+  "de": "aus",
+  "nl": "uit"
+ },
+ "วิธีเล่น: ตัวละครพูดภาษาอังกฤษ แล้วไมค์จะเปิดเอง อ่านประโยคที่อยากตอบให้ครบทุกคำ พูดครบแล้วไปต่อเอง · แตะการ์ดคำตอบเพื่อฟังวิธีออกเสียงได้ · เปิด \"สมุดเบาะแส\" ดูสิ่งที่รู้มาแล้ว": {
+  "en": "How to play: a character speaks English, then the mic opens by itself. Read the answer you want, every word. Once it's complete the story goes on · Tap an answer card to hear how to say it · Open the \"clue notebook\" to see what you know",
+  "de": "So geht's: Eine Figur spricht Englisch, dann öffnet sich das Mikro von selbst. Lies die gewünschte Antwort vollständig vor. Wenn alles stimmt, geht es weiter · Tippe auf eine Antwortkarte, um die Aussprache zu hören · Im \"Hinweisbuch\" siehst du, was du schon weißt",
+  "nl": "Zo speel je: een personage spreekt Engels, daarna gaat de microfoon vanzelf aan. Lees het antwoord dat je kiest helemaal voor. Is het compleet, dan gaat het verhaal verder · Tik op een antwoordkaart om de uitspraak te horen · Open \"aanwijzingen\" om te zien wat je al weet"
+ },
+ "‹ กลับเมนู": {
+  "en": "‹ Back to menu",
+  "de": "‹ Zurück zum Menü",
+  "nl": "‹ Terug naar menu"
+ },
+ "ไปคุยกับ ": {
+  "en": "Going to talk to ",
+  "de": "Auf zu ",
+  "nl": "Op weg naar "
+ },
+ "ได้เบาะแสใหม่!\n": {
+  "en": "New clue!\n",
+  "de": "Neuer Hinweis!\n",
+  "nl": "Nieuwe aanwijzing!\n"
+ },
+ "ได้กุญแจและเงินสดคืนแล้ว!": {
+  "en": "You got the key and the cash back!",
+  "de": "Schlüssel und Geld sind zurück!",
+  "nl": "De sleutel en het geld zijn terug!"
+ },
+ "กำลังฟังตัวละครพูด...": {
+  "en": "Listening to the character...",
+  "de": "Hör der Figur zu...",
+  "nl": "Luister naar het personage..."
+ },
+ "พิมพ์ประโยคที่อยากตอบ แล้วกดส่ง": {
+  "en": "Type the sentence you want to say, then press Send",
+  "de": "Tippe deinen Satz und drücke Senden",
+  "nl": "Typ je zin en druk op Verstuur"
+ },
+ "พูดประโยคนี้ให้ครบทุกคำ:": {
+  "en": "Say this sentence, every word:",
+  "de": "Sag diesen Satz vollständig:",
+  "nl": "Zeg deze zin helemaal:"
+ },
+ "ฟัง": {
+  "en": "listen",
+  "de": "hören",
+  "nl": "luister"
+ },
+ "ฟังตัวอย่าง แล้วกด \"เริ่มพูด\"": {
+  "en": "Listen to the example, then press \"Speak\"",
+  "de": "Hör das Beispiel und drücke \"Sprechen\"",
+  "nl": "Luister naar het voorbeeld en druk op \"Spreken\""
+ },
+ "หยุด / ส่ง": {
+  "en": "Stop / send",
+  "de": "Stopp / senden",
+  "nl": "Stop / verstuur"
+ },
+ "กำลังตรวจ...": {
+  "en": "Checking...",
+  "de": "Wird geprüft...",
+  "nl": "Controleren..."
+ },
+ "เปิดไมค์ไม่ได้ ลองกด \"เริ่มพูด\" อีกครั้ง หรือพิมพ์แทน": {
+  "en": "Couldn't open the mic. Press \"Speak\" again, or type instead",
+  "de": "Mikro ließ sich nicht öffnen. Drück nochmal \"Sprechen\" oder tippe",
+  "nl": "Microfoon ging niet aan. Druk opnieuw op \"Spreken\" of typ"
+ },
+ "กำลังฟัง...": {
+  "en": "Listening...",
+  "de": "Ich höre zu...",
+  "nl": "Aan het luisteren..."
+ },
+ "พูดได้เลย... เหลือ %d วินาที": {
+  "en": "Speak now... %d seconds left",
+  "de": "Sprich jetzt... noch %d Sekunden",
+  "nl": "Spreek nu... nog %d seconden"
+ },
+ "ได้ยิน: ": {
+  "en": "Heard: ",
+  "de": "Gehört: ",
+  "nl": "Gehoord: "
+ },
+ "ไมค์มีปัญหา ลองใหม่ หรือพิมพ์แทน": {
+  "en": "Mic problem. Try again or type instead",
+  "de": "Problem mit dem Mikro. Nochmal versuchen oder tippen",
+  "nl": "Probleem met de microfoon. Probeer opnieuw of typ"
+ },
+ "ไม่ได้รับอนุญาตให้ใช้ไมค์ พิมพ์คำตอบแทนได้": {
+  "en": "No permission to use the mic. You can type your answer",
+  "de": "Kein Zugriff aufs Mikro. Du kannst die Antwort tippen",
+  "nl": "Geen toegang tot de microfoon. Je kunt je antwoord typen"
+ },
+ "ระบบฟังเสียงต้องใช้อินเทอร์เน็ต ลองใหม่อีกครั้ง": {
+  "en": "Speech recognition needs the internet. Try again",
+  "de": "Die Spracherkennung braucht Internet. Versuch es nochmal",
+  "nl": "Spraakherkenning heeft internet nodig. Probeer opnieuw"
+ },
+ "ไม่พบไมโครโฟน พิมพ์คำตอบแทนได้": {
+  "en": "No microphone found. You can type your answer",
+  "de": "Kein Mikrofon gefunden. Du kannst die Antwort tippen",
+  "nl": "Geen microfoon gevonden. Je kunt je antwoord typen"
+ },
+ "ไม่ได้ยินเสียงเลย": {
+  "en": "Didn't hear anything",
+  "de": "Nichts gehört",
+  "nl": "Niets gehoord"
+ },
+ "กด \"เริ่มพูด\" เมื่อพร้อม": {
+  "en": "Press \"Speak\" when you're ready",
+  "de": "Drück \"Sprechen\", wenn du bereit bist",
+  "nl": "Druk op \"Spreken\" als je klaar bent"
+ },
+ "ยังไม่ครบ คำสีแดงคือคำที่ขาด เดี๋ยวไมค์เปิดใหม่ (ได้เวลาเพิ่มเป็น %d วินาที)": {
+  "en": "Not complete yet. Red words are missing. The mic opens again soon (now %d seconds)",
+  "de": "Noch nicht vollständig. Rote Wörter fehlen. Das Mikro öffnet gleich wieder (jetzt %d Sekunden)",
+  "nl": "Nog niet compleet. Rode woorden ontbreken. De microfoon gaat zo weer aan (nu %d seconden)"
+ },
+ "ยังไม่ครบ คำสีแดงคือคำที่ขาด": {
+  "en": "Not complete yet. Red words are missing",
+  "de": "Noch nicht vollständig. Rote Wörter fehlen",
+  "nl": "Nog niet compleet. Rode woorden ontbreken"
+ },
+ "เยี่ยม!": {
+  "en": "Great!",
+  "de": "Super!",
+  "nl": "Top!"
+ },
+ "แปลไทย: ": {
+  "en": "Translation: ",
+  "de": "Übersetzung: ",
+  "nl": "Vertaling: "
+ },
+ "ซ่อนคำพูด": {
+  "en": "Hide line",
+  "de": "Satz ausblenden",
+  "nl": "Zin verbergen"
+ },
+ "ซ่อนคำแปล": {
+  "en": "Hide translation",
+  "de": "Übersetzung ausblenden",
+  "nl": "Vertaling verbergen"
+ },
+ "สมุดเบาะแส %d/%d": {
+  "en": "Clues %d/%d",
+  "de": "Hinweise %d/%d",
+  "nl": "Aanwijzingen %d/%d"
+ },
+ "สมุดเบาะแส": {
+  "en": "Clue notebook",
+  "de": "Hinweisbuch",
+  "nl": "Aanwijzingen"
+ },
+ "ได้แล้ว %d จาก %d ข้อ · ข้อที่มีดาวคือคำสารภาพสำคัญ": {
+  "en": "Found %d of %d · starred items are key confessions",
+  "de": "%d von %d gefunden · Sterne markieren wichtige Geständnisse",
+  "nl": "%d van %d gevonden · sterren zijn belangrijke bekentenissen"
+ },
+ "ตอนนี้ทุกคนจะบอกให้คุณกลับไปหา Jack": {
+  "en": "Now everyone will tell you to go back to Jack",
+  "de": "Jetzt schicken dich alle zurück zu Jack",
+  "nl": "Nu stuurt iedereen je terug naar Jack"
+ },
+ "ไปต่อ": {
+  "en": "Continue",
+  "de": "Weiter",
+  "nl": "Verder"
+ },
+ "คดีปิดแล้ว!": {
+  "en": "Case closed!",
+  "de": "Fall gelöst!",
+  "nl": "Zaak opgelost!"
+ },
+ "Jack คืนกุญแจและเงินสดให้ Lina แล้ว คุณคือนักสืบตัวจริง!": {
+  "en": "Jack gave the key and the cash back to Lina. You're a real detective!",
+  "de": "Jack hat Lina Schlüssel und Geld zurückgegeben. Du bist ein echter Detektiv!",
+  "nl": "Jack heeft de sleutel en het geld aan Lina teruggegeven. Jij bent een echte detective!"
+ },
+ "บทสนทนาที่ผ่านมา: %d ฉาก\nเบาะแสที่เก็บได้: %d / %d\nพูดตอบทั้งหมด: %d ครั้ง (ต้องพูดซ้ำ %d ครั้ง)": {
+  "en": "Conversations: %d scenes\nClues found: %d / %d\nAnswers spoken: %d (repeated %d times)",
+  "de": "Gespräche: %d Szenen\nHinweise: %d / %d\nGesprochene Antworten: %d (%d-mal wiederholt)",
+  "nl": "Gesprekken: %d scènes\nAanwijzingen: %d / %d\nGesproken antwoorden: %d (%d keer herhaald)"
+ },
+ "เล่นอีกครั้ง": {
+  "en": "Play again",
+  "de": "Nochmal spielen",
+  "nl": "Opnieuw spelen"
+ },
+ "ตัวละครพูดภาษาอังกฤษ ส่วนเมนู คำใบ้ และคำแปลใช้ภาษาที่เลือกด้านบน": {
+  "en": "",
+  "de": "Die Figuren sprechen Englisch. Menüs, Hinweise und Übersetzungen erscheinen in der oben gewählten Sprache.",
+  "nl": "De personages spreken Engels. Menu's, hints en vertalingen gebruiken de taal die je hierboven kiest."
+ }
+}

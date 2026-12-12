@@ -92,6 +92,8 @@ func _ready() -> void:
 	font_bold = load("res://fonts/Sarabun-Bold.ttf")
 	font_title = load("res://fonts/Kanit-Bold.ttf")
 	theme = _make_theme()
+	_load_i18n()
+	_load_settings()
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	_build_game()
 	_build_title()
@@ -250,9 +252,9 @@ func _build_game() -> void:
 	tl.autowrap_mode = TextServer.AUTOWRAP_OFF
 	tl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	th.add_child(tl)
-	thai_btn = _button("แปลไทย: เปิด", _toggle_thai, Color("3b4a75"), 22)
+	thai_btn = _button(T("แปลไทย: เปิด"), _toggle_thai, Color("3b4a75"), 22)
 	th.add_child(thai_btn)
-	notebook_btn = _button("สมุดเบาะแส 0", _open_notebook, Color("2f9e44"), 22)
+	notebook_btn = _button(T("สมุดเบาะแส 0"), _open_notebook, Color("2f9e44"), 22)
 	th.add_child(notebook_btn)
 
 	# แผงบทสนทนา
@@ -276,7 +278,7 @@ func _build_game() -> void:
 	name_label = _label("", 24, C_ACCENT, font_bold)
 	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	nh.add_child(name_label)
-	nh.add_child(_button("ฟังอีกครั้ง", _replay, Color("8c7b6b"), 20))
+	nh.add_child(_button(T("ฟังอีกครั้ง"), _replay, Color("8c7b6b"), 20))
 	en_label = RichTextLabel.new()
 	en_label.bbcode_enabled = true
 	en_label.fit_content = true
@@ -289,7 +291,7 @@ func _build_game() -> void:
 	th_label = _label("", 20, C_MUTED)
 	bv.add_child(th_label)
 
-	var ol := _label("พูดตอบ (อ่านให้ครบทุกคำ):", 22, Color.WHITE, font_bold)
+	var ol := _label(T("พูดตอบ (อ่านให้ครบทุกคำ):"), 22, Color.WHITE, font_bold)
 	ol.name = "AnswerLabel"
 	ol.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.55))
 	ol.add_theme_constant_override("outline_size", 6)
@@ -308,7 +310,7 @@ func _build_game() -> void:
 	mic_row = HBoxContainer.new()
 	mic_row.add_theme_constant_override("separation", 14)
 	mv.add_child(mic_row)
-	mic_btn = _button("เริ่มพูด", _on_mic, C_ACCENT, 26)
+	mic_btn = _button(T("เริ่มพูด"), _on_mic, C_ACCENT, 26)
 	mic_btn.custom_minimum_size = Vector2(170, 64)
 	mic_row.add_child(mic_btn)
 	var mvv := VBoxContainer.new()
@@ -324,7 +326,7 @@ func _build_game() -> void:
 	mvv.add_child(mic_bar)
 	heard_label = _label("", 22, C_INK)
 	mv.add_child(heard_label)
-	type_show_btn = _button("พิมพ์แทน", _show_typing, Color("8c7b6b"), 20)
+	type_show_btn = _button(T("พิมพ์แทน"), _show_typing, Color("8c7b6b"), 20)
 	type_show_btn.visible = false
 	type_show_btn.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	mv.add_child(type_show_btn)
@@ -332,12 +334,12 @@ func _build_game() -> void:
 	type_row.visible = false
 	mv.add_child(type_row)
 	type_input = LineEdit.new()
-	type_input.placeholder_text = "พิมพ์ประโยคที่อยากตอบ"
+	type_input.placeholder_text = T("พิมพ์ประโยคที่อยากตอบ")
 	type_input.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	type_input.text_submitted.connect(func(_t): _submit_typed())
 	type_input.keep_editing_on_text_submit = true
 	type_row.add_child(type_input)
-	type_row.add_child(_button("ส่ง", _submit_typed, C_NAVY, 22))
+	type_row.add_child(_button(T("ส่ง"), _submit_typed, C_NAVY, 22))
 
 	# แถบปุ่มบนมือถือ: ชื่อตัวละคร · ดูคำพูด · ดูคำแปล · ฟังอีกครั้ง
 	mob_bar = HBoxContainer.new()
@@ -352,21 +354,22 @@ func _build_game() -> void:
 	nps.content_margin_right = 14
 	np.add_theme_stylebox_override("panel", nps)
 	np.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	np.custom_minimum_size = Vector2(76, 0)
 	mob_bar.add_child(np)
 	mob_name = _label("", 22, C_ACCENT, font_bold)
 	mob_name.autowrap_mode = TextServer.AUTOWRAP_OFF
 	mob_name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	mob_name.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	np.add_child(mob_name)
-	line_btn = _button("ดูคำพูด", func():
+	line_btn = _button(T("ดูคำพูด"), func():
 		mob_line = not mob_line
 		_update_thai(), C_NAVY, 20)
 	mob_bar.add_child(line_btn)
-	tr_btn = _button("ดูคำแปล", func():
+	tr_btn = _button(T("ดูคำแปล"), func():
 		mob_tr = not mob_tr
 		_update_thai(), Color("3b4a75"), 20)
 	mob_bar.add_child(tr_btn)
-	mob_bar.add_child(_button("ฟังอีกครั้ง", _replay, Color("8c7b6b"), 20))
+	mob_bar.add_child(_button(T("ฟังอีกครั้ง"), _replay, Color("8c7b6b"), 20))
 
 	# ตัวแจ้งเบาะแสใหม่
 	toast = PanelContainer.new()
@@ -402,8 +405,30 @@ const STORIES := [
 const MISS_CHOICES := [["อัตโนมัติ", -1], ["0 คำ", 0], ["1 คำ", 1], ["2 คำ", 2], ["3 คำ", 3]]
 const TIME_CHOICES := [["10 วิ", 10], ["15 วิ", 15], ["20 วิ", 20], ["30 วิ", 30], ["45 วิ", 45], ["60 วิ", 60]]
 const SETTINGS_PATH := "user://settings.cfg"
+const LANGS := [["ไทย", "th"], ["English", "en"], ["Deutsch", "de"], ["Nederlands", "nl"]]
+
+## ภาษาเมนู/คำแปล (ตัวละครยังพูดอังกฤษ) ข้อความไทยในโค้ดและ story.json เป็นคีย์ คำแปลอยู่ใน i18n.json
+var lang := ""
+var i18n := {}
+
+
+func T(s: String) -> String:
+	if lang == "th" or lang == "":
+		return s
+	var e = i18n.get(s)
+	if e is Dictionary and e.has(lang):
+		return e[lang]
+	return s
+
+
+func _load_i18n() -> void:
+	var f := FileAccess.open("res://i18n.json", FileAccess.READ)
+	if f:
+		var d = JSON.parse_string(f.get_as_text())
+		if d is Dictionary:
+			i18n = d
 ## เปลี่ยนเลขนี้ทุกครั้งที่อัปเดตเกม
-const VERSION := "v1.2.0 (12 ธ.ค. 2026)"
+const VERSION := "v1.3.0 · 2026-12-12"
 
 var menu_card: PanelContainer
 var story_card: PanelContainer
@@ -413,6 +438,12 @@ var miss_hint: Label
 
 
 func _load_settings() -> void:
+	if lang == "":
+		var bl := str(_js("SEA.lang()")) if web else "th"
+		lang = "th"
+		for l in ["th", "en", "de", "nl"]:
+			if bl.begins_with(l):
+				lang = l
 	var cf := ConfigFile.new()
 	if cf.load(SETTINGS_PATH) != OK:
 		return
@@ -420,6 +451,7 @@ func _load_settings() -> void:
 	slow = bool(cf.get_value("s", "slow", slow))
 	miss_allow = int(cf.get_value("s", "miss", miss_allow))
 	limit_start = float(cf.get_value("s", "time", limit_start))
+	lang = str(cf.get_value("s", "lang", lang))
 
 
 func _save_settings() -> void:
@@ -428,6 +460,7 @@ func _save_settings() -> void:
 	cf.set_value("s", "slow", slow)
 	cf.set_value("s", "miss", miss_allow)
 	cf.set_value("s", "time", limit_start)
+	cf.set_value("s", "lang", lang)
 	cf.save(SETTINGS_PATH)
 	_apply_miss()
 
@@ -475,7 +508,7 @@ func _seg(choices: Array, current, cb: Callable) -> HFlowContainer:
 	var on := _seg_style(C_NAVY, C_NAVY)
 	for ch in choices:
 		var b := Button.new()
-		b.text = ch[0]
+		b.text = T(ch[0])
 		b.toggle_mode = true
 		b.button_group = group
 		b.add_theme_font_size_override("font_size", 21)
@@ -502,6 +535,17 @@ func _set_miss(v) -> void:
 	_save_settings()
 
 
+func _set_lang(v) -> void:
+	if str(v) == lang:
+		return
+	lang = str(v)
+	_save_settings()
+	if web:
+		_js("SEA.stopClip()")
+		_js("SEA.stopSpeak()")
+	get_tree().call_deferred("reload_current_scene")
+
+
 func _set_time(v) -> void:
 	limit_start = float(v)
 	_save_settings()
@@ -511,15 +555,14 @@ func _update_miss_hint() -> void:
 	if miss_hint == null:
 		return
 	if miss_allow < 0:
-		miss_hint.text = "อัตโนมัติ: ประโยคสั้นต้องพูดครบ ยาว 10 คำขึ้นไปพลาดได้ 1 คำ ทุก 10 คำ"
+		miss_hint.text = T("อัตโนมัติ: ประโยคสั้นต้องพูดครบ ยาว 10 คำขึ้นไปพลาดได้ 1 คำ ทุก 10 คำ")
 	elif miss_allow == 0:
-		miss_hint.text = "ต้องพูดครบทุกคำ"
+		miss_hint.text = T("ต้องพูดครบทุกคำ")
 	else:
-		miss_hint.text = "พูดผิดหรือขาดได้ไม่เกิน %d คำ (ประโยคสั้นมากต้องพูดได้อย่างน้อยครึ่งหนึ่ง)" % miss_allow
+		miss_hint.text = T("พูดผิดหรือขาดได้ไม่เกิน %d คำ (ประโยคสั้นมากต้องพูดได้อย่างน้อยครึ่งหนึ่ง)") % miss_allow
 
 
 func _build_title() -> void:
-	_load_settings()
 	_apply_miss()
 	title_screen = ColorRect.new()
 	title_screen.color = Color(0.07, 0.09, 0.16, 0.86)
@@ -548,10 +591,13 @@ func _build_title() -> void:
 	var t := _label("Speak English Adventure", 40, C_NAVY, font_title)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(t)
-	var st := _label("ฝึกพูดภาษาอังกฤษผ่านเรื่องราว เลือกเรื่องที่อยากเล่นได้เลย", 21, C_MUTED)
+	var st := _label(T("ฝึกพูดภาษาอังกฤษผ่านเรื่องราว เลือกเรื่องที่อยากเล่นได้เลย"), 21, C_MUTED)
 	st.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(st)
-	v.add_child(_label("เลือกเรื่อง", 24, C_ACCENT, font_bold))
+	var lr := _seg(LANGS, lang, _set_lang)
+	lr.alignment = FlowContainer.ALIGNMENT_CENTER
+	v.add_child(lr)
+	v.add_child(_label(T("เลือกเรื่อง"), 24, C_ACCENT, font_bold))
 	for s in STORIES:
 		v.add_child(_story_tile(s))
 	var soon := PanelContainer.new()
@@ -561,43 +607,46 @@ func _build_title() -> void:
 	ssb.content_margin_top = 10
 	ssb.content_margin_bottom = 10
 	soon.add_theme_stylebox_override("panel", ssb)
-	soon.add_child(_label("เรื่องใหม่ เร็ว ๆ นี้...", 20, C_MUTED))
+	soon.add_child(_label(T("เรื่องใหม่ เร็ว ๆ นี้..."), 20, C_MUTED))
 	v.add_child(soon)
 	if web and not has_sr:
-		v.add_child(_label("เบราว์เซอร์นี้ฟังเสียงไม่ได้ แนะนำ Chrome, Edge หรือ Safari (หรือพิมพ์คำตอบแทน)", 19, C_BAD, font_bold))
+		v.add_child(_label(T("เบราว์เซอร์นี้ฟังเสียงไม่ได้ แนะนำ Chrome, Edge หรือ Safari (หรือพิมพ์คำตอบแทน)"), 19, C_BAD, font_bold))
 
 	var sep := HSeparator.new()
 	sep.add_theme_constant_override("separation", 10)
 	v.add_child(sep)
-	v.add_child(_label("ตั้งค่า", 24, C_ACCENT, font_bold))
-	v.add_child(_label("พูดผิดหรือขาดได้กี่คำ ถึงยังให้ผ่าน", 21, C_INK, font_bold))
+	v.add_child(_label(T("ตั้งค่า"), 24, C_ACCENT, font_bold))
+	if lang != "th":
+		v.add_child(_label("The characters speak English. Menus, hints and translations use the language above." if lang == "en" else T("ตัวละครพูดภาษาอังกฤษ ส่วนเมนู คำใบ้ และคำแปลใช้ภาษาที่เลือกด้านบน"), 18, C_MUTED))
+	v.add_child(_label(T("พูดผิดหรือขาดได้กี่คำ ถึงยังให้ผ่าน"), 21, C_INK, font_bold))
 	v.add_child(_seg(MISS_CHOICES, miss_allow, _set_miss))
 	miss_hint = _label("", 18, C_MUTED)
 	v.add_child(miss_hint)
 	_update_miss_hint()
-	v.add_child(_label("เวลาพูดแต่ละรอบ", 21, C_INK, font_bold))
+	v.add_child(_label(T("เวลาพูดแต่ละรอบ"), 21, C_INK, font_bold))
 	v.add_child(_seg(TIME_CHOICES, int(limit_start), _set_time))
-	v.add_child(_label("ถ้าพูดไม่ทัน รอบถัดไปจะได้เวลาเพิ่มอีกรอบละ 5 วินาที", 18, C_MUTED))
+	v.add_child(_label(T("ถ้าพูดไม่ทัน รอบถัดไปจะได้เวลาเพิ่มอีกรอบละ 5 วินาที"), 18, C_MUTED))
 	var row := HFlowContainer.new()
 	row.add_theme_constant_override("h_separation", 24)
 	v.add_child(row)
 	var cb1 := CheckBox.new()
-	cb1.text = "แสดงคำแปลไทย"
+	cb1.text = T("แสดงคำแปลไทย")
 	cb1.button_pressed = show_th
 	cb1.add_theme_font_size_override("font_size", 21)
 	cb1.toggled.connect(func(on): show_th = on; _update_thai(); _save_settings())
+	cb1.visible = lang != "en"
 	row.add_child(cb1)
 	var cb2 := CheckBox.new()
-	cb2.text = "ตัวละครพูดช้าลง"
+	cb2.text = T("ตัวละครพูดช้าลง")
 	cb2.button_pressed = slow
 	cb2.add_theme_font_size_override("font_size", 21)
 	cb2.toggled.connect(func(on): slow = on; _save_settings())
 	row.add_child(cb2)
 	if web:
-		var pl := _button("คำสั่งสร้างวิดีโอตัวละคร (prompt.html)", func(): _js("SEA.openPage('prompt.html')"), Color("8c7b6b"), 17)
+		var pl := _button(T("คำสั่งสร้างวิดีโอตัวละคร (prompt.html)"), func(): _js("SEA.openPage('prompt.html')"), Color("8c7b6b"), 17)
 		pl.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		v.add_child(pl)
-	var ver := _label("เวอร์ชัน " + VERSION, 16, C_MUTED)
+	var ver := _label(T("เวอร์ชัน ") + VERSION, 16, C_MUTED)
 	ver.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(ver)
 	_update_thai()
@@ -637,10 +686,10 @@ func _story_tile(s: Dictionary) -> Button:
 	tv.add_theme_constant_override("separation", 0)
 	hb.add_child(tv)
 	tv.add_child(_label(s["title"], 28, C_NAVY, font_title))
-	tv.add_child(_label(s["th"] + "  ·  " + s["tag"], 18, C_MUTED))
+	tv.add_child(_label(T(s["th"]) + "  ·  " + T(s["tag"]), 18, C_MUTED))
 	for c in tv.get_children():
 		c.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var go := _label("เล่น ›", 24, C_ACCENT, font_bold)
+	var go := _label(T("เล่น ›"), 24, C_ACCENT, font_bold)
 	go.autowrap_mode = TextServer.AUTOWRAP_OFF
 	go.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	go.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -665,20 +714,20 @@ func _open_story(s: Dictionary) -> void:
 	var t := _label(s["title"], 50, C_NAVY, font_title)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(t)
-	var st := _label("เกมนักสืบ ฝึกพูดภาษาอังกฤษ", 26, C_ACCENT, font_bold)
+	var st := _label(T("เกมนักสืบ ฝึกพูดภาษาอังกฤษ"), 26, C_ACCENT, font_bold)
 	st.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(st)
-	v.add_child(_label(s["desc"], 22, C_INK))
-	var go := _button("เริ่มสืบสวน", _start_game, C_ACCENT, 30)
+	v.add_child(_label(T(s["desc"]), 22, C_INK))
+	var go := _button(T("เริ่มสืบสวน"), _start_game, C_ACCENT, 30)
 	go.custom_minimum_size = Vector2(0, 68)
 	v.add_child(go)
-	var mt := "ตั้งค่า: พลาดได้ %s · เวลาพูด %d วินาที · คำแปลไทย %s" % [
-		"อัตโนมัติ" if miss_allow < 0 else "%d คำ" % miss_allow, int(limit_start), "เปิด" if show_th else "ปิด"]
+	var mt := T("ตั้งค่า: พลาดได้ %s · เวลาพูด %d วินาที · คำแปลไทย %s") % [
+		T("อัตโนมัติ") if miss_allow < 0 else T("%d คำ") % miss_allow, int(limit_start), T("เปิด") if (show_th and lang != "en") else T("ปิด")]
 	var ml := _label(mt, 18, C_MUTED, font_bold)
 	ml.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(ml)
-	v.add_child(_label("วิธีเล่น: ตัวละครพูดภาษาอังกฤษ แล้วไมค์จะเปิดเอง อ่านประโยคที่อยากตอบให้ครบทุกคำ พูดครบแล้วไปต่อเอง · แตะการ์ดคำตอบเพื่อฟังวิธีออกเสียงได้ · เปิด \"สมุดเบาะแส\" ดูสิ่งที่รู้มาแล้ว", 19, C_MUTED))
-	var back := _button("‹ กลับเมนู", _show_menu, Color("8c7b6b"), 20)
+	v.add_child(_label(T("วิธีเล่น: ตัวละครพูดภาษาอังกฤษ แล้วไมค์จะเปิดเอง อ่านประโยคที่อยากตอบให้ครบทุกคำ พูดครบแล้วไปต่อเอง · แตะการ์ดคำตอบเพื่อฟังวิธีออกเสียงได้ · เปิด \"สมุดเบาะแส\" ดูสิ่งที่รู้มาแล้ว"), 19, C_MUTED))
+	var back := _button(T("‹ กลับเมนู"), _show_menu, Color("8c7b6b"), 20)
 	back.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	v.add_child(back)
 	menu_card.visible = false
@@ -736,6 +785,7 @@ func _layout() -> void:
 		var ph: float = min(panel.get_combined_minimum_size().y, vs.y * 0.55)
 		panel_scroll.position = Vector2(m, mic_panel.position.y - ph - 8)
 		panel_scroll.size = Vector2(w, ph)
+		_fit_mob_bar(w)
 		var mbh := mob_bar.get_combined_minimum_size().y
 		mob_bar.position = Vector2(m, bar_h + 6)
 		mob_bar.size = Vector2(w, mbh)
@@ -811,7 +861,7 @@ func _go(next: String) -> void:
 	if sp != cur_speaker and cur_speaker != "":
 		phase = "busy"
 		_clear_options()
-		fade_label.text = "ไปคุยกับ " + story.character(sp)["name"] + " ..."
+		fade_label.text = T("ไปคุยกับ ") + story.character(sp)["name"] + " ..."
 		var tw := create_tween()
 		tw.tween_property(fade, "modulate:a", 1.0, 0.35)
 		tw.tween_interval(0.45)
@@ -833,7 +883,7 @@ func _show_node(id: String) -> void:
 	person.mood = n.get("mood", "normal")
 	var fresh := story.apply(id)
 	stats["lines"] += 1
-	name_label.text = ch["name"] + "  ·  " + ch["role"]
+	name_label.text = ch["name"] + "  ·  " + T(ch["role"])
 	mob_name.text = ch["name"]
 	mob_line = false
 	mob_tr = false
@@ -841,7 +891,7 @@ func _show_node(id: String) -> void:
 	en_label.visible_ratio = 0.0
 	var tw := create_tween()
 	tw.tween_property(en_label, "visible_ratio", 1.0, clamp(n["en"].length() * 0.025, 0.6, 3.0))
-	th_label.text = n["th"]
+	th_label.text = T(n["th"])
 	_update_thai()
 	_clear_options()
 	# สร้างช้อยไว้ก่อนแต่ซ่อนไว้ จอมือถือจะได้จัดที่ทางคงที่ ไม่กระโดดตอนช้อยโผล่
@@ -860,19 +910,19 @@ func _show_node(id: String) -> void:
 	if fresh.size() > 0:
 		var lines: Array = []
 		for c in fresh:
-			lines.append("+ " + story.clue_text(c))
-		_toast("ได้เบาะแสใหม่!\n" + "\n".join(lines))
+			lines.append("+ " + T(story.clue_text(c)))
+		_toast(T("ได้เบาะแสใหม่!\n") + "\n".join(lines))
 		var pt := create_tween()
 		pt.tween_property(notebook_btn, "scale", Vector2(1.15, 1.15), 0.15)
 		pt.tween_property(notebook_btn, "scale", Vector2.ONE, 0.2)
 	if n.get("item", "") == "key":
-		_toast("ได้กุญแจและเงินสดคืนแล้ว!")
+		_toast(T("ได้กุญแจและเงินสดคืนแล้ว!"))
 	_say_line()
 
 
 func _say_line() -> void:
 	phase = "speaking"
-	hint_label.text = "กำลังฟังตัวละครพูด..."
+	hint_label.text = T("กำลังฟังตัวละครพูด...")
 	mic_btn.disabled = true
 	mic_bar.value = 0.0
 	var n: Dictionary = story.node(cur_id)
@@ -943,7 +993,7 @@ func _present_options() -> void:
 			if phase == "choose":
 				_start_listening())
 	else:
-		hint_label.text = "พิมพ์ประโยคที่อยากตอบ แล้วกดส่ง"
+		hint_label.text = T("พิมพ์ประโยคที่อยากตอบ แล้วกดส่ง")
 		type_row.visible = true
 		type_input.grab_focus()
 		type_input.edit()
@@ -961,7 +1011,7 @@ func _clear_options() -> void:
 
 func _build_cards() -> void:
 	panel.get_node("AnswerLabel").visible = true
-	panel.get_node("AnswerLabel").text = "พูดตอบ (อ่านให้ครบทุกคำ):" if cur_opts.size() > 1 else "พูดประโยคนี้ให้ครบทุกคำ:"
+	panel.get_node("AnswerLabel").text = T("พูดตอบ (อ่านให้ครบทุกคำ):") if cur_opts.size() > 1 else T("พูดประโยคนี้ให้ครบทุกคำ:")
 	var i := 0
 	for o in cur_opts:
 		var card := PanelContainer.new()
@@ -1000,12 +1050,12 @@ func _build_cards() -> void:
 		en.add_theme_color_override("default_color", C_INK)
 		en.text = _marked(o["en"], null, false)
 		v.add_child(en)
-		var th := _label(o["th"], 18, C_MUTED)
+		var th := _label(T(o["th"]), 18, C_MUTED)
 		th.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		th.visible = _th_on()
 		th.name = "TH"
 		v.add_child(th)
-		var hear := _label("ฟัง", 16, C_MUTED)
+		var hear := _label(T("ฟัง"), 16, C_MUTED)
 		hear.autowrap_mode = TextServer.AUTOWRAP_OFF
 		hear.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		hear.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1038,7 +1088,7 @@ func _card_input(ev: InputEvent, idx: int) -> void:
 			_js("SEA.cancelListen()")
 			phase = "choose"
 			_set_mic_ui(false)
-			hint_label.text = "ฟังตัวอย่าง แล้วกด \"เริ่มพูด\""
+			hint_label.text = T("ฟังตัวอย่าง แล้วกด \"เริ่มพูด\"")
 		if phase == "choose" and idx < cur_opts.size():
 			_speak(cur_opts[idx]["en"], "f")
 
@@ -1068,7 +1118,7 @@ func _paint_marks(marks, show_missing: bool, best := -1) -> void:
 
 # ======================= ไมโครโฟน =======================
 func _set_mic_ui(on: bool) -> void:
-	mic_btn.text = "หยุด / ส่ง" if on else "เริ่มพูด"
+	mic_btn.text = T("หยุด / ส่ง") if on else T("เริ่มพูด")
 	var col := C_BAD if on else C_ACCENT
 	var sb: StyleBoxFlat = theme.get_stylebox("normal", "Button").duplicate()
 	sb.bg_color = col
@@ -1079,7 +1129,7 @@ func _set_mic_ui(on: bool) -> void:
 func _on_mic() -> void:
 	if phase == "listening":
 		_js("SEA.stopListen()")
-		hint_label.text = "กำลังตรวจ..."
+		hint_label.text = T("กำลังตรวจ...")
 		return
 	if phase == "choose":
 		if web and has_sr:
@@ -1096,13 +1146,13 @@ func _start_listening() -> void:
 		texts.append(o["en"])
 	var ok = _js("SEA.listen(%s,%f)" % [_q(JSON.stringify(texts)), limit])
 	if not ok:
-		hint_label.text = "เปิดไมค์ไม่ได้ ลองกด \"เริ่มพูด\" อีกครั้ง หรือพิมพ์แทน"
+		hint_label.text = T("เปิดไมค์ไม่ได้ ลองกด \"เริ่มพูด\" อีกครั้ง หรือพิมพ์แทน")
 		type_show_btn.visible = true
 		return
 	phase = "listening"
 	stats["tries"] += 1
 	_set_mic_ui(true)
-	heard_label.text = "กำลังฟัง..."
+	heard_label.text = T("กำลังฟัง...")
 
 
 func _poll_mic() -> void:
@@ -1116,13 +1166,13 @@ func _poll_mic() -> void:
 	match st["mode"]:
 		"listening":
 			mic_bar.value = float(st["left"]) / lim
-			hint_label.text = "พูดได้เลย... เหลือ %d วินาที" % int(ceil(float(st["left"])))
-			heard_label.text = ("ได้ยิน: " + st["heard"]) if st["heard"] != "" else "กำลังฟัง..."
+			hint_label.text = T("พูดได้เลย... เหลือ %d วินาที") % int(ceil(float(st["left"])))
+			heard_label.text = (T("ได้ยิน: ") + st["heard"]) if st["heard"] != "" else T("กำลังฟัง...")
 			if st["marks"] != null:
 				_paint_marks(st["marks"], false)
 		"done":
 			_set_mic_ui(false)
-			heard_label.text = "ได้ยิน: " + st["heard"]
+			heard_label.text = T("ได้ยิน: ") + st["heard"]
 			_choose(int(st["best"]), st["marks"])
 		"fail":
 			_set_mic_ui(false)
@@ -1130,11 +1180,11 @@ func _poll_mic() -> void:
 		"error":
 			_set_mic_ui(false)
 			phase = "choose"
-			var msg := "ไมค์มีปัญหา ลองใหม่ หรือพิมพ์แทน"
+			var msg := T("ไมค์มีปัญหา ลองใหม่ หรือพิมพ์แทน")
 			match str(st.get("msg", "")):
-				"denied": msg = "ไม่ได้รับอนุญาตให้ใช้ไมค์ พิมพ์คำตอบแทนได้"
-				"network": msg = "ระบบฟังเสียงต้องใช้อินเทอร์เน็ต ลองใหม่อีกครั้ง"
-				"nomic": msg = "ไม่พบไมโครโฟน พิมพ์คำตอบแทนได้"
+				"denied": msg = T("ไม่ได้รับอนุญาตให้ใช้ไมค์ พิมพ์คำตอบแทนได้")
+				"network": msg = T("ระบบฟังเสียงต้องใช้อินเทอร์เน็ต ลองใหม่อีกครั้ง")
+				"nomic": msg = T("ไม่พบไมโครโฟน พิมพ์คำตอบแทนได้")
 			hint_label.text = msg
 			type_row.visible = true
 			_js("SEA.cancelListen()")
@@ -1149,18 +1199,18 @@ func _failed(st: Dictionary) -> void:
 	var said: String = st.get("heard", "")
 	if said == "":
 		silent += 1
-		heard_label.text = "ไม่ได้ยินเสียงเลย"
+		heard_label.text = T("ไม่ได้ยินเสียงเลย")
 	else:
 		silent = 0
-		heard_label.text = "ได้ยิน: " + said
+		heard_label.text = T("ได้ยิน: ") + said
 	_paint_marks(st["marks"], said != "", int(st.get("best", -1)) if said != "" else -1)
 	limit = min(_limit_max(), limit + LIMIT_STEP)
 	if fails >= SHOW_TYPE_AFTER:
 		type_show_btn.visible = true
 	if silent >= 2:
-		hint_label.text = "กด \"เริ่มพูด\" เมื่อพร้อม"
+		hint_label.text = T("กด \"เริ่มพูด\" เมื่อพร้อม")
 		return
-	hint_label.text = "ยังไม่ครบ คำสีแดงคือคำที่ขาด เดี๋ยวไมค์เปิดใหม่ (ได้เวลาเพิ่มเป็น %d วินาที)" % int(limit)
+	hint_label.text = T("ยังไม่ครบ คำสีแดงคือคำที่ขาด เดี๋ยวไมค์เปิดใหม่ (ได้เวลาเพิ่มเป็น %d วินาที)") % int(limit)
 	var id := cur_id
 	get_tree().create_timer(RETRY_PAUSE).timeout.connect(func():
 		if cur_id == id and phase == "choose":
@@ -1199,7 +1249,7 @@ func _submit_typed() -> void:
 		phase = "choose"
 		fails += 1
 		_paint_marks(res["marks"], true, int(res["best"]))
-		hint_label.text = "ยังไม่ครบ คำสีแดงคือคำที่ขาด"
+		hint_label.text = T("ยังไม่ครบ คำสีแดงคือคำที่ขาด")
 
 
 func _local_check(texts: Array, text: String) -> Dictionary:
@@ -1215,7 +1265,7 @@ func _choose(idx: int, marks) -> void:
 	phase = "busy"
 	mic_btn.disabled = true
 	_paint_marks(marks, false)
-	hint_label.text = "เยี่ยม!"
+	hint_label.text = T("เยี่ยม!")
 	mic_bar.value = 0.0
 	for i in cards.size():
 		var c: PanelContainer = cards[i]["card"]
@@ -1258,12 +1308,15 @@ func _toggle_thai() -> void:
 
 
 func _th_on() -> bool:
+	if lang == "en":
+		return false
 	return mob_tr if portrait else show_th
 
 
 func _update_thai() -> void:
-	thai_btn.text = "แปลไทย: " + ("เปิด" if show_th else "ปิด")
-	thai_btn.visible = not portrait
+	thai_btn.text = T("แปลไทย: ") + (T("เปิด") if show_th else T("ปิด"))
+	thai_btn.visible = not portrait and lang != "en"
+	tr_btn.visible = lang != "en"
 	var on := _th_on()
 	th_label.visible = on
 	for c in cards:
@@ -1273,12 +1326,35 @@ func _update_thai() -> void:
 	if portrait:
 		en_label.visible = mob_line
 		bubble.visible = mob_line or mob_tr
-		line_btn.text = "ซ่อนคำพูด" if mob_line else "ดูคำพูด"
-		tr_btn.text = "ซ่อนคำแปล" if mob_tr else "ดูคำแปล"
+		line_btn.text = T("ซ่อนคำพูด") if mob_line else T("ดูคำพูด")
+		tr_btn.text = T("ซ่อนคำแปล") if mob_tr else T("ดูคำแปล")
 	else:
 		en_label.visible = true
 		bubble.visible = true
 	_queue_layout()
+
+
+# ปุ่มแถวบนของมือถือ: ถ้าภาษาที่เลือกข้อความยาว ให้ลดขนาดตัวอักษรและขอบปุ่มจนพอดีจอ
+func _fit_mob_bar(w: float) -> void:
+	var btns: Array = []
+	for c in mob_bar.get_children():
+		if c is Button:
+			btns.append(c)
+	for step in range(0, 9):
+		var fs := 20 - step
+		var pad := 22 - step * 2
+		for b in btns:
+			b.add_theme_font_size_override("font_size", fs)
+			for st in ["normal", "hover", "pressed", "focus", "disabled"]:
+				var sb = b.get_theme_stylebox(st)
+				if sb is StyleBoxFlat:
+					if not b.has_theme_stylebox_override(st) or sb.content_margin_left != pad:
+						var nsb: StyleBoxFlat = sb.duplicate()
+						nsb.content_margin_left = pad
+						nsb.content_margin_right = pad
+						b.add_theme_stylebox_override(st, nsb)
+		if mob_bar.get_combined_minimum_size().x <= w:
+			return
 
 
 func _queue_layout() -> void:
@@ -1289,7 +1365,7 @@ func _queue_layout() -> void:
 
 
 func _update_notebook_btn() -> void:
-	notebook_btn.text = "สมุดเบาะแส %d/%d" % [story.found.size(), story.data["clues"].size()]
+	notebook_btn.text = T("สมุดเบาะแส %d/%d") % [story.found.size(), story.data["clues"].size()]
 
 
 func _toast(text: String) -> void:
@@ -1354,13 +1430,13 @@ func _open_notebook() -> void:
 	if phase == "title":
 		return
 	_overlay(func(v: VBoxContainer, dim: Control):
-		v.add_child(_label("สมุดเบาะแส", 40, C_NAVY, font_title))
-		v.add_child(_label("ได้แล้ว %d จาก %d ข้อ · ข้อที่มีดาวคือคำสารภาพสำคัญ" % [story.found.size(), story.data["clues"].size()], 20, C_MUTED))
+		v.add_child(_label(T("สมุดเบาะแส"), 40, C_NAVY, font_title))
+		v.add_child(_label(T("ได้แล้ว %d จาก %d ข้อ · ข้อที่มีดาวคือคำสารภาพสำคัญ") % [story.found.size(), story.data["clues"].size()], 20, C_MUTED))
 		for c in story.data["clues"]:
 			var got: bool = story.flags.has(c["id"])
-			var txt: String = ("★ " if c.get("key", false) else "• ") + (c["th"] if got else "? ? ?")
+			var txt: String = ("★ " if c.get("key", false) else "• ") + (T(c["th"]) if got else "? ? ?")
 			v.add_child(_label(txt, 22, C_INK if got else Color("b5a99c"), font_bold if c.get("key", false) and got else null))
-		v.add_child(_button("ปิด", func(): dim.queue_free(), C_NAVY, 24)))
+		v.add_child(_button(T("ปิด"), func(): dim.queue_free(), C_NAVY, 24)))
 
 
 func _show_conclusion() -> void:
@@ -1370,11 +1446,11 @@ func _show_conclusion() -> void:
 		key.set_script(load("res://scripts/key_icon.gd"))
 		key.custom_minimum_size = Vector2(0, 100)
 		v.add_child(key)
-		v.add_child(_label(s["title"], 36, C_ACCENT, font_title))
+		v.add_child(_label(T(s["title"]), 36, C_ACCENT, font_title))
 		for r in s["reasons"]:
-			v.add_child(_label("• " + r, 24, C_INK))
-		v.add_child(_label("ตอนนี้ทุกคนจะบอกให้คุณกลับไปหา Jack", 20, C_MUTED))
-		var b := _button("ไปต่อ", _close_conclusion.bind(dim), C_ACCENT, 28)
+			v.add_child(_label("• " + T(r), 24, C_INK))
+		v.add_child(_label(T("ตอนนี้ทุกคนจะบอกให้คุณกลับไปหา Jack"), 20, C_MUTED))
+		var b := _button(T("ไปต่อ"), _close_conclusion.bind(dim), C_ACCENT, 28)
 		v.add_child(b)
 		b.call_deferred("grab_focus"))
 
@@ -1386,12 +1462,12 @@ func _show_ending() -> void:
 		key.set_script(load("res://scripts/key_icon.gd"))
 		key.custom_minimum_size = Vector2(0, 140)
 		v.add_child(key)
-		var t := _label("คดีปิดแล้ว!", 56, C_ACCENT, font_title)
+		var t := _label(T("คดีปิดแล้ว!"), 56, C_ACCENT, font_title)
 		t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		v.add_child(t)
-		v.add_child(_label("Jack คืนกุญแจและเงินสดให้ Lina แล้ว คุณคือนักสืบตัวจริง!", 26, C_INK, font_bold))
-		v.add_child(_label("บทสนทนาที่ผ่านมา: %d ฉาก\nเบาะแสที่เก็บได้: %d / %d\nพูดตอบทั้งหมด: %d ครั้ง (ต้องพูดซ้ำ %d ครั้ง)" % [stats["lines"], story.found.size(), total, stats["tries"], stats["retries"]], 24, C_MUTED))
-		var b := _button("เล่นอีกครั้ง", _close_ending.bind(dim), C_ACCENT, 30)
+		v.add_child(_label(T("Jack คืนกุญแจและเงินสดให้ Lina แล้ว คุณคือนักสืบตัวจริง!"), 26, C_INK, font_bold))
+		v.add_child(_label(T("บทสนทนาที่ผ่านมา: %d ฉาก\nเบาะแสที่เก็บได้: %d / %d\nพูดตอบทั้งหมด: %d ครั้ง (ต้องพูดซ้ำ %d ครั้ง)") % [stats["lines"], story.found.size(), total, stats["tries"], stats["retries"]], 24, C_MUTED))
+		var b := _button(T("เล่นอีกครั้ง"), _close_ending.bind(dim), C_ACCENT, 30)
 		v.add_child(b)
 		b.call_deferred("grab_focus"))
 
