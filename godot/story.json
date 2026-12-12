@@ -471,8 +471,12 @@
     "cherry_c3": {
       "speaker": "cherry",
       "mood": "sad",
-      "en": "Yes, it's true. I need money for my rent. I'm sorry I lied. But I really didn't know there was cash in the cabinet!",
-      "th": "ใช่ จริง ฉันต้องใช้เงินจ่ายค่าเช่าห้อง ขอโทษที่โกหกนะ แต่ฉันไม่รู้จริงๆ ว่าในตู้มีเงินสด!",
+      "en": "Yes, it's true. I can't pay my rent this month. I'm sorry I wasn't honest. But I really didn't know there was money in the cabinet!",
+      "parts": [
+        "Yes, it's true. I can't pay my rent this month.",
+        "I'm sorry I wasn't honest. But I really didn't know there was money in the cabinet!"
+      ],
+      "th": "ใช่ จริง เดือนนี้ฉันไม่มีเงินจ่ายค่าเช่าห้อง ขอโทษที่ไม่ได้พูดความจริงนะ แต่ฉันไม่รู้จริงๆ ว่าในตู้มีเงิน!",
       "clues": [
         "c_cherry_confess"
       ]

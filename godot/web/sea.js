@@ -236,15 +236,26 @@
   function cancelListen() { end("idle"); st.heard = ""; st.marks = null; }
 
   // ======================= คลิปวิดีโอ =======================
-  var clips = {}, probing = 0;
+  // ฉากที่ยาวเกิน 10 วินาทีแบ่งเป็นหลายคลิปได้: <id>.mp4 แล้ว <id>_2.mp4, <id>_3.mp4 ... เล่นต่อกัน
+  var clips = {}, parts = {}, probing = 0;
+  function probeOne(name, done) {
+    probing++;
+    fetch(CLIP_BASE + name + ".mp4", { method: "HEAD", cache: "no-cache" })
+      .then(function (r) { return r.ok && !/text\/html/i.test(r.headers.get("content-type") || ""); })
+      .catch(function () { return false; })
+      .then(function (ok) { done(ok); probing--; });
+  }
   function probe(idsJson) {
     JSON.parse(idsJson).forEach(function (id) {
       if (id in clips) return;
-      clips[id] = null; probing++;
-      fetch(CLIP_BASE + id + ".mp4", { method: "HEAD", cache: "no-cache" })
-        .then(function (r) { clips[id] = r.ok && !/text\/html/i.test(r.headers.get("content-type") || ""); })
-        .catch(function () { clips[id] = false; })
-        .then(function () { probing--; });
+      clips[id] = null; parts[id] = [];
+      (function next(n) {
+        var name = n === 1 ? id : id + "_" + n;
+        probeOne(name, function (ok) {
+          if (ok) { parts[id].push(name); if (n < 5) next(n + 1); }
+          if (n === 1) clips[id] = ok;
+        });
+      })(1);
     });
   }
   var vid = null, box = null, vidState = "none";
@@ -253,22 +264,30 @@
     var r = canvas ? canvas.getBoundingClientRect() : { left: 0, top: 0, width: innerWidth, height: innerHeight };
     return "left:" + (r.left + nx * r.width) + "px;top:" + (r.top + ny * r.height) + "px;width:" + (nw * r.width) + "px;height:" + (nh * r.height) + "px;";
   }
+  var queue = [], qi = 0;
+  function startPart() {
+    vid.src = CLIP_BASE + queue[qi] + ".mp4";
+    vidState = "playing";
+    var p = vid.play();
+    if (p && p.catch) p.catch(function () { vidState = "ended"; });
+  }
   function playClip(id, nx, ny, nw, nh) {
     stopClip();
     if (!clips[id]) return false;
+    queue = parts[id] && parts[id].length ? parts[id].slice() : [id];
+    qi = 0;
     box = document.createElement("div");
     box.style.cssText = "position:fixed;z-index:5;overflow:hidden;border-radius:18px;background:#111;pointer-events:none;box-shadow:0 10px 40px rgba(0,0,0,.45);" + rectFor(nx, ny, nw, nh);
     vid = document.createElement("video");
-    vid.src = CLIP_BASE + id + ".mp4";
     vid.playsInline = true; vid.setAttribute("playsinline", "");
     vid.style.cssText = "display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%;";
     box.appendChild(vid);
     document.body.appendChild(box);
-    vidState = "playing";
-    vid.onended = function () { vidState = "ended"; };
+    vid.onended = function () {
+      if (qi + 1 < queue.length) { qi++; startPart(); } else vidState = "ended";
+    };
     vid.onerror = function () { vidState = "ended"; };
-    var p = vid.play();
-    if (p && p.catch) p.catch(function () { vidState = "ended"; });
+    startPart();
     return true;
   }
   function placeClip(nx, ny, nw, nh) {
@@ -280,7 +299,12 @@
     if (box) box.remove();
     vid = null; box = null; vidState = "none";
   }
-  function replayClip() { if (vid) { vid.currentTime = 0; vidState = "playing"; vid.play(); return true; } return false; }
+  function replayClip() {
+    if (!vid) return false;
+    if (qi !== 0) { qi = 0; startPart(); }
+    else { vid.currentTime = 0; vidState = "playing"; vid.play(); }
+    return true;
+  }
 
   window.SEA = {
     hasSR: function () { return !!SR; },

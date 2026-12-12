@@ -68,11 +68,11 @@ function copyBtn(text) {
 fetch("godot/story.json", { cache: "no-cache" }).then((r) => r.json()).then((S) => {
   const C = S.characters, P = S.places, N = S.nodes;
   const imagePrompt = (k) => `${STYLE} Portrait photo, front-facing, from the waist up, looking at the camera, plain light office background: ${C[k].look}. Personality: ${C[k].acting}.`;
-  const videoPrompt = (id) => {
+  const videoPrompt = (id, line) => {
     const n = N[id], c = C[n.speaker];
     return `${STYLE} 10-second video. Use the attached image as the character: ${c.look}. Setting: ${P[c.place]}. ` +
       `Medium close-up, the character talks to the viewer, who is a detective asking questions. Personality: ${c.acting}. Emotion in this line: ${MOOD[n.mood] || MOOD.normal}. ` +
-      `The character says exactly this, in clear, natural American English at a calm, learner-friendly pace, with accurate lip sync: "${n.en}" ` +
+      `The character says exactly this, in clear, natural American English at a calm, learner-friendly pace, with accurate lip sync: "${line || n.en}" ` +
       `Only this sentence, nothing else. No subtitles, no text on screen, no background music, only quiet office room sound.`;
   };
 
@@ -91,32 +91,37 @@ fetch("godot/story.json", { cache: "no-cache" }).then((r) => r.json()).then((S) 
 
   const list = document.getElementById("list");
   let total = 0, done = 0;
-  const prog = () => (document.getElementById("progress").textContent = `มีคลิปแล้ว ${done}/${total} ประโยค`);
+  const prog = () => (document.getElementById("progress").textContent = `มีคลิปแล้ว ${done}/${total} คลิป`);
   ORDER.forEach((k) => {
     const h = document.createElement("h2");
     h.textContent = `🎥 ${C[k].name} · ${C[k].role}`;
     list.appendChild(h);
     Object.keys(N).filter((id) => N[id].speaker === k).forEach((id) => {
-      total++;
       const n = N[id];
-      const p = videoPrompt(id);
-      const words = n.en.split(/\s+/).length;
+      // ประโยคยาวที่แบ่งเป็นหลายคลิป: <id>.mp4, <id>_2.mp4 ... เกมเล่นต่อกันอัตโนมัติ
+      const lines = n.parts || [n.en];
+      lines.forEach((line, i) => {
+      total++;
+      const file = i === 0 ? id : `${id}_${i + 1}`;
+      const p = videoPrompt(id, line);
+      const words = line.split(/\s+/).length;
       const c = document.createElement("div");
       c.className = "card";
-      c.innerHTML = `<div class="row"><span class="file">${id}.mp4</span><span class="status"></span></div>
+      c.innerHTML = `<div class="row"><span class="file">${file}.mp4</span>${lines.length > 1 ? `<span class="who">คลิปที่ ${i + 1}/${lines.length} (เกมเล่นต่อกัน)</span>` : ""}<span class="status"></span></div>
         <div class="en"></div><div class="th"></div>${words > 27 ? '<div class="warn">ประโยคยาว อาจเกิน 10 วินาที ถ้าคลิปตัดก่อนจบ ให้สร้างใหม่ หรือขอให้พูดเร็วขึ้นเล็กน้อย</div>' : ""}
         <details><summary>ดูคำสั่งเต็ม</summary><pre></pre></details>`;
-      c.querySelector(".en").textContent = n.en;
-      c.querySelector(".th").textContent = n.th;
+      c.querySelector(".en").textContent = line;
+      c.querySelector(".th").textContent = i === 0 ? n.th : "";
       c.querySelector("pre").textContent = p;
       c.querySelector(".row").appendChild(copyBtn(p));
       list.appendChild(c);
-      fetch("clips/" + id + ".mp4", { method: "HEAD", cache: "no-cache" }).then((r) => {
+      fetch("clips/" + file + ".mp4", { method: "HEAD", cache: "no-cache" }).then((r) => {
         const st = c.querySelector(".status");
         if (r.ok) { done++; st.textContent = "✅ มีคลิปแล้ว"; st.className = "status ok"; c.classList.add("done"); }
         else { st.textContent = "ยังไม่มีคลิป"; st.className = "status no"; }
         prog();
       }).catch(() => {});
+      });
     });
   });
   prog();
