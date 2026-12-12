@@ -402,6 +402,8 @@ const STORIES := [
 const MISS_CHOICES := [["อัตโนมัติ", -1], ["0 คำ", 0], ["1 คำ", 1], ["2 คำ", 2], ["3 คำ", 3]]
 const TIME_CHOICES := [["10 วิ", 10], ["15 วิ", 15], ["20 วิ", 20], ["30 วิ", 30], ["45 วิ", 45], ["60 วิ", 60]]
 const SETTINGS_PATH := "user://settings.cfg"
+## เปลี่ยนเลขนี้ทุกครั้งที่อัปเดตเกม
+const VERSION := "v1.2.0 (12 ธ.ค. 2026)"
 
 var menu_card: PanelContainer
 var story_card: PanelContainer
@@ -595,6 +597,9 @@ func _build_title() -> void:
 		var pl := _button("คำสั่งสร้างวิดีโอตัวละคร (prompt.html)", func(): _js("SEA.openPage('prompt.html')"), Color("8c7b6b"), 17)
 		pl.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		v.add_child(pl)
+	var ver := _label("เวอร์ชัน " + VERSION, 16, C_MUTED)
+	ver.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(ver)
 	_update_thai()
 
 
