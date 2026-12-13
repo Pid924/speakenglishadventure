@@ -99,11 +99,6 @@
   "de": "Was? Das habe ich nie gesagt. Cherry lügt. Oder vielleicht Steve. Ich glaube, einer von beiden lügt.",
   "nl": "Wat? Dat heb ik nooit gezegd. Cherry liegt. Of misschien Steve. Ik denk dat een van hen liegt."
  },
- "Steve บอกคุณแบบนั้นเหรอ ก็แน่ล่ะ เขาต้องโทษผมอยู่แล้ว ตาลุงนั่นทำงานไม่ได้เรื่อง แล้วยังชอบแกล้งผมตลอดเลย!": {
-  "en": "Steve told you that? Of course he blames me. He's an old guy who can't do his job, and he always plays tricks on me!",
-  "de": "Das hat Steve Ihnen erzählt? Natürlich gibt er mir die Schuld. Er ist ein alter Typ, der seinen Job nicht kann, und er ärgert mich ständig!",
-  "nl": "Heeft Steve dat gezegd? Natuurlijk geeft hij mij de schuld. Hij is een oude vent die zijn werk niet kan, en hij pest me altijd!"
- },
  "ว่าไง เจอกุญแจหรือยัง": {
   "en": "Hey. Did you find the key yet?",
   "de": "Hey. Haben Sie den Schlüssel schon gefunden?",
@@ -783,5 +778,10 @@
   "en": "",
   "de": "Die Figuren sprechen Englisch. Menüs, Hinweise und Übersetzungen erscheinen in der oben gewählten Sprache.",
   "nl": "De personages spreken Engels. Menu's, hints en vertalingen gebruiken de taal die je hierboven kiest."
+ },
+ "Steve บอกคุณแบบนั้นเหรอ ก็แน่ล่ะ เขาต้องโทษผมอยู่แล้ว เขาทำงานช้ามาก แล้วยังชอบแกล้งผมตลอดเลย!": {
+  "en": "Steve told you that? Of course he blames me. He's so slow at his job, and he always plays tricks on me!",
+  "de": "Das hat Steve Ihnen erzählt? Natürlich gibt er mir die Schuld. Er arbeitet so langsam, und er ärgert mich ständig!",
+  "nl": "Heeft Steve dat gezegd? Natuurlijk geeft hij mij de schuld. Hij werkt zo traag, en hij pest me altijd!"
  }
 }

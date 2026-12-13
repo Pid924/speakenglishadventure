@@ -32,7 +32,7 @@
       "role": "พนักงานขาย หนุ่มไฟแรง",
       "place": "jack",
       "look": "a slim young man in his late 20s, neat dark hair with a modern quiff, clean-shaven, a fitted black shirt, slightly arrogant smile, ambitious salesman",
-      "acting": "young, confident and a little arrogant; he looks down on the older accountant Steve and talks smoothly when he lies"
+      "acting": "young, confident and a little arrogant; he doesn't respect Steve's work and talks smoothly when he lies"
     }
   },
   "places": {
@@ -509,8 +509,8 @@
     "jack_212b": {
       "speaker": "jack",
       "mood": "angry",
-      "en": "Steve told you that? Of course he blames me. He's an old guy who can't do his job, and he always plays tricks on me!",
-      "th": "Steve บอกคุณแบบนั้นเหรอ ก็แน่ล่ะ เขาต้องโทษผมอยู่แล้ว ตาลุงนั่นทำงานไม่ได้เรื่อง แล้วยังชอบแกล้งผมตลอดเลย!",
+      "en": "Steve told you that? Of course he blames me. He's so slow at his job, and he always plays tricks on me!",
+      "th": "Steve บอกคุณแบบนั้นเหรอ ก็แน่ล่ะ เขาต้องโทษผมอยู่แล้ว เขาทำงานช้ามาก แล้วยังชอบแกล้งผมตลอดเลย!",
       "flags": [
         "jack_met"
       ],
