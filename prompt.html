@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>คำสั่งสร้างวิดีโอ · Who Took the Key?</title>
+<title>คำสั่งสร้างวิดีโอ · Speak English Adventure</title>
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet" />
 <style>
   body { font-family: "Sarabun", sans-serif; max-width: 880px; margin: 0 auto; padding: 16px; background: #f6f3ee; color: #2b2118; }
@@ -25,22 +25,38 @@
   .status { font-size: 13px; font-weight: 700; }
   .ok { color: #2b8a3e; } .no { color: #c92a2a; }
   .progress { font-weight: 700; font-size: 18px; }
+  details.story { margin-top: 24px; }
+  details.story > summary { font-size: 22px; font-weight: 700; color: #fff; background: #1d2b4f; border-radius: 14px; padding: 10px 16px; margin: 0; list-style: none; }
+  details.story > summary::before { content: "▶ "; }
+  details.story[open] > summary::before { content: "▼ "; }
+  details.story > summary .sub { font-size: 14px; font-weight: 400; color: #f2c14e; margin-left: 8px; }
   details summary { cursor: pointer; color: #7a6a5c; font-size: 14px; margin-top: 6px; }
 </style>
 </head>
 <body>
 <h1>🎬 คำสั่งสร้างวิดีโอตัวละคร</h1>
-<p>เกม <a href="./">Who Took the Key?</a> · หน้านี้สร้างคำสั่ง (prompt) ให้ทุกประโยคที่ตัวละครพูด ใช้กับ Gemini (สร้างรูปภาพ และสร้างวิดีโอ) ได้เลย</p>
+<p>เกม <a href="./">Speak English Adventure</a> · หน้านี้มีคำสั่ง (prompt) ให้ทุกประโยคที่ตัวละครพูด ใช้กับ Gemini ได้เลย กดหัวข้อเรื่องเพื่อย่อ/ขยาย</p>
 <ol class="steps">
-  <li><b>สร้างรูปตัวละครก่อน</b> (ครั้งเดียวต่อตัวละคร): คัดลอกคำสั่งในหัวข้อ "รูปตัวละคร" ไปวางใน Gemini แล้วเก็บรูปที่ชอบไว้ ใช้รูปเดิมทุกครั้ง หน้าตาจะได้ไม่เปลี่ยน</li>
+  <li><b>สร้างรูปตัวละครก่อน</b> (เฉพาะเรื่องที่ 1, ครั้งเดียวต่อตัวละคร): คัดลอกคำสั่งในหัวข้อ "รูปตัวละคร" ไปวางใน Gemini แล้วเก็บรูปที่ชอบไว้ ใช้รูปเดิมทุกครั้ง หน้าตาจะได้ไม่เปลี่ยน</li>
   <li><b>สร้างวิดีโอทีละประโยค:</b> ใน Gemini เลือกสร้างวิดีโอ แนบรูปของตัวละครนั้น แล้ววางคำสั่งของประโยคนั้น</li>
   <li><b>ดาวน์โหลดวิดีโอ</b> แล้วตั้งชื่อไฟล์ให้ตรงกับชื่อสีส้ม เช่น <span class="file">lina_intro.mp4</span></li>
   <li><b>อัปโหลดขึ้น GitHub:</b> เปิด <a href="https://github.com/Pid924/speakenglishadventure/upload/main/clips" target="_blank">หน้าอัปโหลดโฟลเดอร์ clips</a> ลากไฟล์ลงไป (ได้ทีละหลายไฟล์) แล้วกด <b>Commit changes</b></li>
   <li>รอ 1-2 นาที เกมจะเล่นคลิปนั้นแทนตัวละครวาดเองอัตโนมัติ และหน้านี้จะขึ้น ✅ ให้ประโยคที่มีคลิปแล้ว ประโยคที่ยังไม่มีคลิป เกมจะใช้ตัวละครวาดกับเสียงสังเคราะห์เหมือนเดิม</li>
 </ol>
+
+<details class="story" id="story-key">
+<summary>เรื่องที่ 1 · Who Took the Key?<span class="sub" id="sum-key"></span></summary>
 <p class="progress" id="progress">กำลังโหลด...</p>
 <div id="chars"></div>
 <div id="list"></div>
+</details>
+
+<details class="story" id="story-lily" open>
+<summary>เรื่องที่ 2 · The Night Lily Vanished<span class="sub" id="sum-lily"></span></summary>
+<p>คืนที่ลิลลี่หายตัวไป · 27 คลิป · ไม่ต้องแนบรูป คัดลอกคำสั่งไปวางใน Gemini ได้เลย (ทุกคำสั่งบรรยายหน้าตาและเสียงตัวละครครบในตัว) ตั้งชื่อไฟล์ตามชื่อสีส้ม แล้วอัปโหลดเข้าโฟลเดอร์ clips เหมือนเรื่องแรก</p>
+<p class="progress" id="progress-lily">กำลังโหลด...</p>
+<div id="list-lily"></div>
+</details>
 
 <script>
 const MOOD = {
@@ -91,7 +107,10 @@ fetch("godot/story.json", { cache: "no-cache" }).then((r) => r.json()).then((S) 
 
   const list = document.getElementById("list");
   let total = 0, done = 0;
-  const prog = () => (document.getElementById("progress").textContent = `มีคลิปแล้ว ${done}/${total} คลิป`);
+  const prog = () => {
+    document.getElementById("progress").textContent = `มีคลิปแล้ว ${done}/${total} คลิป`;
+    document.getElementById("sum-key").textContent = `คลิป ${done}/${total}`;
+  };
   ORDER.forEach((k) => {
     const h = document.createElement("h2");
     h.textContent = `🎥 ${C[k].name} · ${C[k].role}`;
@@ -123,6 +142,45 @@ fetch("godot/story.json", { cache: "no-cache" }).then((r) => r.json()).then((S) 
       }).catch(() => {});
       });
     });
+  });
+  prog();
+});
+
+// ย่อ/ขยายแต่ละเรื่อง จำค่าไว้ในเครื่อง
+document.querySelectorAll("details.story").forEach((d) => {
+  const k = "open-" + d.id, v = localStorage.getItem(k);
+  if (v !== null) d.open = v === "1";
+  d.addEventListener("toggle", () => localStorage.setItem(k, d.open ? "1" : "0"));
+});
+
+// เรื่องที่ 2: คำสั่งเขียนไว้ครบใน lily_prompts.json
+fetch("lily_prompts.json", { cache: "no-cache" }).then((r) => r.json()).then((L) => {
+  const list = document.getElementById("list-lily");
+  let done = 0;
+  const prog = () => {
+    document.getElementById("progress-lily").textContent = `มีคลิปแล้ว ${done}/${L.length} คลิป`;
+    document.getElementById("sum-lily").textContent = `คลิป ${done}/${L.length}`;
+  };
+  L.forEach((x) => {
+    const file = "lily_" + x.n;
+    const c = document.createElement("div");
+    c.className = "card";
+    c.innerHTML = `<div class="row"><span class="file">${file}.mp4</span><b></b><span class="who"></span><span class="status"></span></div>
+      <div class="en"></div><div class="th"></div>
+      <details><summary>ดูคำสั่งเต็ม</summary><pre></pre></details>`;
+    c.querySelector("b").textContent = `คลิป ${x.n} ${x.t}`;
+    c.querySelector(".who").textContent = `ผู้พูด: ${x.who}`;
+    c.querySelector(".en").textContent = x.en;
+    c.querySelector(".th").textContent = x.th;
+    c.querySelector("pre").textContent = x.p;
+    c.querySelector(".row").appendChild(copyBtn(x.p));
+    list.appendChild(c);
+    fetch("clips/" + file + ".mp4", { method: "HEAD", cache: "no-cache" }).then((r) => {
+      const st = c.querySelector(".status");
+      if (r.ok) { done++; st.textContent = "✅ มีคลิปแล้ว"; st.className = "status ok"; c.classList.add("done"); }
+      else { st.textContent = "ยังไม่มีคลิป"; st.className = "status no"; }
+      prog();
+    }).catch(() => {});
   });
   prog();
 });
