@@ -16,6 +16,7 @@ func load_story(path := "res://story.json") -> void:
 	var f := FileAccess.open(path, FileAccess.READ)
 	data = JSON.parse_string(f.get_as_text())
 	nodes = data["nodes"]
+	reset()
 
 
 func reset() -> void:
@@ -63,6 +64,8 @@ func apply(id: String) -> Array:
 
 
 func solved() -> bool:
+	if not data.has("solve"):
+		return false
 	return ok(data["solve"]["need"])
 
 

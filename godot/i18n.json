@@ -783,5 +783,585 @@
   "en": "Steve told you that? Of course he blames me. He's so slow at his job, and he always plays tricks on me!",
   "de": "Das hat Steve Ihnen erzählt? Natürlich gibt er mir die Schuld. Er arbeitet so langsam, und er ärgert mich ständig!",
   "nl": "Heeft Steve dat gezegd? Natuurlijk geeft hij mij de schuld. Hij werkt zo traag, en hij pest me altijd!"
+ },
+ "เจ้าของบ้านพักริมทะเลสาบ อายุ 65": {
+  "en": "Owner of the lakeside guesthouse, 65",
+  "de": "Besitzer des Gästehauses am See, 65",
+  "nl": "Eigenaar van het gastenverblijf aan het meer, 65"
+ },
+ "แม่บ้านประจำบ้านพัก อายุ 35": {
+  "en": "Housekeeper at the guesthouse, 35",
+  "de": "Haushälterin im Gästehaus, 35",
+  "nl": "Huishoudster in het gastenverblijf, 35"
+ },
+ "แฟนหนุ่มของลิลลี่ อายุ 25": {
+  "en": "Lily's boyfriend, 25",
+  "de": "Lilys Freund, 25",
+  "nl": "Lily's vriend, 25"
+ },
+ "ห้อง 4: กระเป๋ากับมือถือของลิลลี่ยังอยู่ แต่ตัวเธอหายไป": {
+  "en": "Room 4: Lily's bag and phone are still there, but she is gone",
+  "de": "Zimmer 4: Lilys Tasche und Handy sind noch da, aber sie ist weg",
+  "nl": "Kamer 4: Lily's tas en telefoon liggen er nog, maar zij is weg"
+ },
+ "เตียงแทบไม่ได้นอน ลิลลี่เอาของติดตัวไปนิดหน่อย": {
+  "en": "The bed was barely slept in; Lily took a few things with her",
+  "de": "Im Bett wurde kaum geschlafen; Lily hat ein paar Sachen mitgenommen",
+  "nl": "Er is nauwelijks in het bed geslapen; Lily nam een paar dingen mee"
+ },
+ "คลาร่า: ห้าทุ่มเมื่อคืน เห็นลุงมาร์ตินถือไฟฉายออกไปหลังบ้าน": {
+  "en": "Clara: at 11 p.m. she saw Uncle Martin go out the back with a flashlight",
+  "de": "Clara: um 23 Uhr sah sie Onkel Martin mit einer Taschenlampe hinten hinausgehen",
+  "nl": "Clara: om 23 uur zag ze oom Martin met een zaklamp achterom naar buiten gaan"
+ },
+ "แดเนียลตามจีพีเอสมือถือของลิลลี่มาถึงที่นี่": {
+  "en": "Daniel followed Lily's phone GPS here",
+  "de": "Daniel ist Lilys Handy-GPS hierher gefolgt",
+  "nl": "Daniel volgde de gps van Lily's telefoon hierheen"
+ },
+ "มือถือลิลลี่มีสายไม่ได้รับจากแดเนียลเกือบ 50 สาย": {
+  "en": "Lily's phone has almost 50 missed calls from Daniel",
+  "de": "Lilys Handy zeigt fast 50 verpasste Anrufe von Daniel",
+  "nl": "Lily's telefoon heeft bijna 50 gemiste oproepen van Daniel"
+ },
+ "ลุงมาร์ติน: โรงเก็บเรือไม่ได้ใช้นานแล้ว ล็อกไว้ตลอด": {
+  "en": "Uncle Martin: the boathouse hasn't been used in years and is always locked",
+  "de": "Onkel Martin: das Bootshaus wird seit Jahren nicht benutzt und ist immer abgeschlossen",
+  "nl": "Oom Martin: het boothuis wordt al jaren niet gebruikt en zit altijd op slot"
+ },
+ "ลุงมาร์ติน: เมื่อคืนแค่ออกไปเช็กเชือกผูกเรือ": {
+  "en": "Uncle Martin: last night he only went to check the boat ropes",
+  "de": "Onkel Martin: gestern Nacht hat er nur die Bootsseile geprüft",
+  "nl": "Oom Martin: gisteravond controleerde hij alleen de bootlijnen"
+ },
+ "คลาร่า: ลิลลี่ร้องไห้ที่ระเบียง อยากหนีไปไกลๆ สักพัก": {
+  "en": "Clara: Lily cried on the porch and wanted to get far away for a while",
+  "de": "Clara: Lily weinte auf der Veranda und wollte eine Weile weit weg",
+  "nl": "Clara: Lily huilde op de veranda en wilde een tijdje ver weg"
+ },
+ "ลุงมาร์ตินชงชาร้อนให้ลิลลี่เมื่อคืน": {
+  "en": "Uncle Martin made Lily hot tea last night",
+  "de": "Onkel Martin hat Lily gestern Nacht heißen Tee gemacht",
+  "nl": "Oom Martin zette gisteravond hete thee voor Lily"
+ },
+ "ลุงมาร์ตินอ้างว่าหากุญแจโรงเก็บเรือไม่เจอ": {
+  "en": "Uncle Martin claims he can't find the boathouse key",
+  "de": "Onkel Martin behauptet, den Bootshausschlüssel nicht zu finden",
+  "nl": "Oom Martin zegt dat hij de sleutel van het boothuis niet kan vinden"
+ },
+ "รองเท้าบูทเปื้อนโคลนสองคู่ ลุงบอกว่าคู่เล็กเป็นของคลาร่า": {
+  "en": "Two pairs of muddy boots; Martin says the small pair is Clara's",
+  "de": "Zwei Paar schlammige Stiefel; Martin sagt, das kleine Paar gehört Clara",
+  "nl": "Twee paar modderige laarzen; Martin zegt dat het kleine paar van Clara is"
+ },
+ "อาหารเช้าหายไปหนึ่งชุด พร้อมผ้าห่มในตู้": {
+  "en": "One breakfast set and a blanket from the cupboard are missing",
+  "de": "Ein Frühstücksgedeck und eine Decke aus dem Schrank fehlen",
+  "nl": "Eén ontbijtset en een deken uit de kast zijn verdwenen"
+ },
+ "แดเนียล: ลิลลี่จะขอเลิกกับเขา": {
+  "en": "Daniel: Lily wants to break up with him",
+  "de": "Daniel: Lily will mit ihm Schluss machen",
+  "nl": "Daniel: Lily wil het met hem uitmaken"
+ },
+ "กุญแจโรงเก็บเรืออยู่กับลุงมาร์ตินมาตลอด": {
+  "en": "Uncle Martin had the boathouse key all along",
+  "de": "Onkel Martin hatte den Bootshausschlüssel die ganze Zeit",
+  "nl": "Oom Martin had de sleutel van het boothuis al die tijd"
+ },
+ "คลาร่า: รองเท้าคู่เล็กเป็นไซส์ของลิลลี่ ไม่ใช่ของเธอ": {
+  "en": "Clara: the small boots are Lily's size, not hers",
+  "de": "Clara: die kleinen Stiefel haben Lilys Größe, nicht ihre",
+  "nl": "Clara: de kleine laarzen zijn Lily's maat, niet de hare"
+ },
+ "ลุงมาร์ตินยอมรับ: ซ่อนลิลลี่ไว้ตามที่เธอขอ จนกว่าแดเนียลจะกลับ": {
+  "en": "Uncle Martin admits: he hid Lily, as she asked, until Daniel leaves",
+  "de": "Onkel Martin gibt zu: er versteckt Lily auf ihren Wunsch, bis Daniel abreist",
+  "nl": "Oom Martin geeft toe: hij verstopt Lily op haar verzoek tot Daniel vertrekt"
+ },
+ "มีรอยเท้าใหม่บนทางไปโรงเก็บเรือ": {
+  "en": "Fresh footprints on the path to the boathouse",
+  "de": "Frische Fußspuren auf dem Weg zum Bootshaus",
+  "nl": "Verse voetafdrukken op het pad naar het boothuis"
+ },
+ "แผนของลุง: ส่งลิลลี่ขึ้นรถไฟรอบเที่ยงไปบ้านญาติ": {
+  "en": "Martin's plan: put Lily on the noon train to her relatives",
+  "de": "Martins Plan: Lily mit dem Mittagszug zu ihren Verwandten schicken",
+  "nl": "Martins plan: Lily met de trein van twaalf uur naar haar familie sturen"
+ },
+ "ลิลลี่ปลอดภัย นั่งจิบชาอยู่ในโรงเก็บเรือ": {
+  "en": "Lily is safe, sipping tea inside the boathouse",
+  "de": "Lily ist in Sicherheit und trinkt Tee im Bootshaus",
+  "nl": "Lily is veilig en drinkt thee in het boothuis"
+ },
+ "เมื่อเช้าคลาร่าเคาะห้องหมายเลข 4 แต่ไม่มีใครตอบ พอเปิดเข้าไป ลิลลี่หายไปแล้ว เหลือแค่กระเป๋ากับมือถือวางอยู่บนโต๊ะ...": {
+  "en": "Clara knocked on Room 4 this morning, but no one answered. When we opened it, Lily was gone. Only her bag and phone were left.",
+  "de": "Clara hat heute Morgen an Zimmer 4 geklopft, aber niemand hat geantwortet. Als wir es öffneten, war Lily weg. Nur ihre Tasche und ihr Handy waren noch da.",
+  "nl": "Clara klopte vanochtend op kamer 4, maar niemand deed open. Toen we hem openden, was Lily weg. Alleen haar tas en telefoon lagen er nog."
+ },
+ "ขอขึ้นไปดูห้องหมายเลข 4 หน่อยได้ไหม": {
+  "en": "Can I go up and see Room 4?",
+  "de": "Kann ich hochgehen und Zimmer 4 ansehen?",
+  "nl": "Mag ik naar boven om kamer 4 te bekijken?"
+ },
+ "ผมขอคุยกับคลาร่าหน่อย": {
+  "en": "I'd like to talk to Clara.",
+  "de": "Ich möchte mit Clara sprechen.",
+  "nl": "Ik wil graag met Clara praten."
+ },
+ "เล่าเรื่องแดเนียลให้ฟังหน่อย เขาเพิ่งมาถึงใช่ไหม": {
+  "en": "Tell me about Daniel. He just arrived, right?",
+  "de": "Erzählen Sie mir von Daniel. Er ist gerade angekommen, oder?",
+  "nl": "Vertel eens over Daniel. Hij is net aangekomen, toch?"
+ },
+ "เตียงแทบไม่ได้นอนเลยครับ เหมือนเธอเก็บของสำคัญติดตัวไปนิดหน่อย แล้วทิ้งมือถือไว้ตรงนี้": {
+  "en": "The bed was barely slept in. She took a few things with her... and left her phone right here.",
+  "de": "Im Bett wurde kaum geschlafen. Sie hat ein paar Sachen mitgenommen ... und ihr Handy hier liegen lassen.",
+  "nl": "Er is nauwelijks in het bed geslapen. Ze heeft een paar dingen meegenomen ... en haar telefoon hier laten liggen."
+ },
+ "ขอดูมือถือของลิลลี่หน่อย": {
+  "en": "Let me check Lily's phone.",
+  "de": "Lassen Sie mich Lilys Handy ansehen.",
+  "nl": "Laat me Lily's telefoon bekijken."
+ },
+ "โรงเก็บเรือนอกหน้าต่างนั่นคืออะไร": {
+  "en": "What's that boathouse outside the window?",
+  "de": "Was ist das für ein Bootshaus draußen vor dem Fenster?",
+  "nl": "Wat is dat boothuis buiten het raam?"
+ },
+ "กลับลงไปถามคลาร่ากันเถอะ": {
+  "en": "Let's go back and ask Clara.",
+  "de": "Gehen wir zurück und fragen Clara.",
+  "nl": "Laten we teruggaan en het Clara vragen."
+ },
+ "เมื่อคืนตอนห้าทุ่ม หนูได้ยินเสียงคนเดินลงบันไดเบาๆ ค่ะ แต่พอชะโงกดูก็เห็นแค่ลุงมาร์ตินถือไฟฉายเดินออกไปทางหลังบ้าน": {
+  "en": "Around eleven last night, I heard someone walking quietly down the stairs. But I only saw Uncle Martin going out the back with a flashlight.",
+  "de": "Gegen elf Uhr gestern Nacht hörte ich jemanden leise die Treppe hinuntergehen. Aber ich sah nur Onkel Martin mit einer Taschenlampe hinten hinausgehen.",
+  "nl": "Gisteravond rond elf uur hoorde ik iemand zachtjes de trap af lopen. Maar ik zag alleen oom Martin met een zaklamp achterom naar buiten gaan."
+ },
+ "ลุงมาร์ติน เมื่อคืนลุงถือไฟฉายไปทำอะไร": {
+  "en": "Uncle Martin, why did you have a flashlight last night?",
+  "de": "Onkel Martin, warum hatten Sie gestern Nacht eine Taschenlampe?",
+  "nl": "Oom Martin, waarom had u gisteravond een zaklamp?"
+ },
+ "เมื่อวานลิลลี่มีท่าทางแปลกๆ ไหม": {
+  "en": "Did Lily act strangely yesterday?",
+  "de": "Hat sich Lily gestern seltsam verhalten?",
+  "nl": "Deed Lily gisteren vreemd?"
+ },
+ "ผมจะไปคุยกับแดเนียลที่ระเบียง": {
+  "en": "I'll go and talk to Daniel on the porch.",
+  "de": "Ich gehe zu Daniel auf die Veranda.",
+  "nl": "Ik ga met Daniel op de veranda praten."
+ },
+ "ผมตามจีพีเอสมือถือเธอมาถึงที่นี่! ลุงเจ้าของบ้านนี่ต้องรู้อะไรแน่ๆ แต่เขาไม่ยอมให้ผมขึ้นไปดูห้องเธอเลย!": {
+  "en": "I followed her phone's GPS here! That old man knows something, but he won't let me see her room!",
+  "de": "Ich bin dem GPS ihres Handys hierher gefolgt! Der alte Mann weiß etwas, aber er lässt mich nicht in ihr Zimmer!",
+  "nl": "Ik ben de gps van haar telefoon hierheen gevolgd! Die oude man weet iets, maar hij laat me haar kamer niet zien!"
+ },
+ "ทำไมคุณต้องตามจีพีเอสมือถือแฟนตัวเอง": {
+  "en": "Why did you track your girlfriend's phone?",
+  "de": "Warum haben Sie das Handy Ihrer Freundin geortet?",
+  "nl": "Waarom heb je de telefoon van je vriendin gevolgd?"
+ },
+ "ลุงมาร์ติน ทำไมไม่ให้แดเนียลขึ้นไปดูห้องเธอ": {
+  "en": "Uncle Martin, why won't you let Daniel see her room?",
+  "de": "Onkel Martin, warum lassen Sie Daniel nicht in ihr Zimmer?",
+  "nl": "Oom Martin, waarom laat u Daniel haar kamer niet zien?"
+ },
+ "ผมขอไปดูห้องหมายเลข 4 ก่อน": {
+  "en": "First, I want to see Room 4.",
+  "de": "Zuerst möchte ich Zimmer 4 sehen.",
+  "nl": "Eerst wil ik kamer 4 zien."
+ },
+ "มีสายที่ไม่ได้รับจากชื่อ 'แดเนียล' เกือบห้าสิบสายตั้งแต่เมื่อเย็น... ดูเหมือนเธอไม่อยากคุยกับเขานะ": {
+  "en": "Almost fifty missed calls from Daniel since last evening... It looks like she didn't want to talk to him.",
+  "de": "Fast fünfzig verpasste Anrufe von Daniel seit gestern Abend ... Es sieht so aus, als wollte sie nicht mit ihm reden.",
+  "nl": "Bijna vijftig gemiste oproepen van Daniel sinds gisteravond ... Het lijkt erop dat ze niet met hem wilde praten."
+ },
+ "แดเนียล ทำไมคุณโทรหาเธอตั้งห้าสิบสาย": {
+  "en": "Daniel, why did you call her fifty times?",
+  "de": "Daniel, warum haben Sie sie fünfzigmal angerufen?",
+  "nl": "Daniel, waarom heb je haar vijftig keer gebeld?"
+ },
+ "เมื่อคืนลุงได้คุยกับลิลลี่ไหม": {
+  "en": "Did you talk to Lily last night?",
+  "de": "Haben Sie gestern Nacht mit Lily gesprochen?",
+  "nl": "Hebt u gisteravond met Lily gepraat?"
+ },
+ "ขอมองออกไปนอกหน้าต่างหน่อย": {
+  "en": "Let me look out the window.",
+  "de": "Lassen Sie mich aus dem Fenster schauen.",
+  "nl": "Laat me even uit het raam kijken."
+ },
+ "อ๋อ นั่นโรงเก็บเรือเก่าของผมเองครับ ไม่ได้ใช้งานมานานแล้ว ล็อกกุญแจไว้ตลอด": {
+  "en": "Oh, that's my old boathouse. I haven't used it in years. It's always locked.",
+  "de": "Ach, das ist mein altes Bootshaus. Ich benutze es seit Jahren nicht mehr. Es ist immer abgeschlossen.",
+  "nl": "O, dat is mijn oude boothuis. Ik gebruik het al jaren niet meer. Het zit altijd op slot."
+ },
+ "เมื่อคืนลุงถือไฟฉายไปแถวนั้นทำไม": {
+  "en": "Why were you out there with a flashlight last night?",
+  "de": "Warum waren Sie gestern Nacht mit einer Taschenlampe dort draußen?",
+  "nl": "Waarom was u daar gisteravond met een zaklamp?"
+ },
+ "ขอกุญแจโรงเก็บเรือหน่อยได้ไหม": {
+  "en": "Can I have the boathouse key, please?",
+  "de": "Kann ich bitte den Bootshausschlüssel haben?",
+  "nl": "Mag ik de sleutel van het boothuis, alstublieft?"
+ },
+ "ผมจะกลับไปถามคลาร่า": {
+  "en": "I'll go back and ask Clara.",
+  "de": "Ich gehe zurück und frage Clara.",
+  "nl": "Ik ga terug om het Clara te vragen."
+ },
+ "เมื่อคืนฝนทำท่าจะตก ผมแค่เดินไปเช็กเชือกผูกเรือหลังบ้านเฉยๆ ไม่ได้เจอใครทั้งนั้น": {
+  "en": "It looked like rain last night. I just went out back to check the boat ropes. I didn't see anyone.",
+  "de": "Gestern Nacht sah es nach Regen aus. Ich bin nur nach hinten gegangen, um die Bootsseile zu prüfen. Ich habe niemanden gesehen.",
+  "nl": "Gisteravond leek het te gaan regenen. Ik ging alleen even achterom om de bootlijnen te controleren. Ik heb niemand gezien."
+ },
+ "รองเท้าบูทเปื้อนโคลนข้างประตูนี่ของใคร": {
+  "en": "Whose muddy boots are these by the door?",
+  "de": "Wem gehören die schlammigen Stiefel an der Tür?",
+  "nl": "Van wie zijn die modderige laarzen bij de deur?"
+ },
+ "คลาร่า เรื่องอาหารเช้าเมื่อเช้าเป็นยังไง": {
+  "en": "Clara, what about breakfast this morning?",
+  "de": "Clara, was war heute Morgen mit dem Frühstück?",
+  "nl": "Clara, hoe zat het met het ontbijt vanochtend?"
+ },
+ "เมื่อวานตอนเย็นหนูเห็นคุณลิลลี่นั่งร้องไห้อยู่ที่ระเบียงค่ะ เธอบอกว่าอยากหนีไปให้ไกลๆ สักพัก": {
+  "en": "Yesterday evening, I saw Lily crying on the porch. She said she wanted to get far away for a while.",
+  "de": "Gestern Abend sah ich Lily auf der Veranda weinen. Sie sagte, sie wolle für eine Weile weit weg.",
+  "nl": "Gisteravond zag ik Lily huilen op de veranda. Ze zei dat ze een tijdje ver weg wilde."
+ },
+ "ตอนนั้นลุงมาร์ตินอยู่กับเธอด้วยไหม": {
+  "en": "Was Uncle Martin there with her?",
+  "de": "War Onkel Martin bei ihr?",
+  "nl": "Was oom Martin bij haar?"
+ },
+ "ทำไมคุณถึงเตรียมอาหารเช้าเกินมา": {
+  "en": "Why did you make extra breakfast?",
+  "de": "Warum haben Sie extra Frühstück gemacht?",
+  "nl": "Waarom heb je extra ontbijt gemaakt?"
+ },
+ "ผมต้องไปคุยกับแดเนียล": {
+  "en": "I need to talk to Daniel.",
+  "de": "Ich muss mit Daniel sprechen.",
+  "nl": "Ik moet met Daniel praten."
+ },
+ "ก็เธอหนีออกมาโดยไม่บอกผมก่อนนี่! ผมแค่เป็นห่วง ถ้าเธอไม่ได้อยู่ที่นี่แล้วเธอจะไปไหนได้!": {
+  "en": "She ran off without telling me! I'm just worried. If she's not here, where else could she be?",
+  "de": "Sie ist abgehauen, ohne es mir zu sagen! Ich mache mir nur Sorgen. Wenn sie nicht hier ist, wo könnte sie sonst sein?",
+  "nl": "Ze is weggelopen zonder het mij te vertellen! Ik maak me gewoon zorgen. Als ze hier niet is, waar kan ze dan zijn?"
+ },
+ "คุณกับลิลลี่ทะเลาะกันเรื่องอะไร": {
+  "en": "What did you and Lily argue about?",
+  "de": "Worüber haben Sie und Lily gestritten?",
+  "nl": "Waarover hadden jij en Lily ruzie?"
+ },
+ "ลุงมาร์ติน ทำไมลุงไม่ชอบแดเนียล": {
+  "en": "Uncle Martin, why don't you like Daniel?",
+  "de": "Onkel Martin, warum mögen Sie Daniel nicht?",
+  "nl": "Oom Martin, waarom mag u Daniel niet?"
+ },
+ "ขอกลับไปดูรองเท้าเปื้อนโคลนอีกที": {
+  "en": "Let me check those muddy boots again.",
+  "de": "Lassen Sie mich die schlammigen Stiefel noch mal ansehen.",
+  "nl": "Laat me die modderige laarzen nog eens bekijken."
+ },
+ "คนแปลกหน้าบุกมาตะโกนโวยวายแต่เช้า จะให้ผมเปิดห้องแขกให้เขาเข้าไปรื้อของได้ยังไงล่ะคุณนักสืบ": {
+  "en": "A stranger shows up shouting early in the morning. How can I let him into a guest's room, Detective?",
+  "de": "Ein Fremder taucht frühmorgens schreiend auf. Wie kann ich ihn in das Zimmer eines Gastes lassen, Detektiv?",
+  "nl": "Er komt 's ochtends vroeg een vreemde schreeuwend binnen. Hoe kan ik hem in de kamer van een gast laten, rechercheur?"
+ },
+ "ถาดอาหารเช้าหายไปไหน": {
+  "en": "What happened to the breakfast tray?",
+  "de": "Was ist mit dem Frühstückstablett passiert?",
+  "nl": "Wat is er met het ontbijtdienblad gebeurd?"
+ },
+ "ผมแค่ชงชาร้อนให้เธอถ้วยหนึ่งตอนเธอเดินลงมา... เธอดูเหนื่อยมาก ผมเลยบอกให้เธอขึ้นไปพัก": {
+  "en": "I just made her a cup of hot tea when she came downstairs. She looked so tired, so I told her to go and rest.",
+  "de": "Ich habe ihr nur eine Tasse heißen Tee gemacht, als sie herunterkam. Sie sah so müde aus, also sagte ich ihr, sie solle sich ausruhen.",
+  "nl": "Ik heb alleen een kop hete thee voor haar gezet toen ze naar beneden kwam. Ze zag er zo moe uit, dus ik zei dat ze moest gaan rusten."
+ },
+ "ผ้าห่มในตู้หายไปไหน": {
+  "en": "Where is the blanket from the cupboard?",
+  "de": "Wo ist die Decke aus dem Schrank?",
+  "nl": "Waar is de deken uit de kast?"
+ },
+ "เอ่อ... กุญแจโรงเก็บเรือเหรอครับ สงสัยผมจะวางลืมไว้ที่ไหนสักแห่ง ไว้ผมหาเจอก่อนนะ": {
+  "en": "Uh... the boathouse key? I must have left it somewhere. Let me find it first.",
+  "de": "Äh ... der Bootshausschlüssel? Ich muss ihn irgendwo liegen gelassen haben. Lassen Sie mich ihn erst suchen.",
+  "nl": "Eh ... de sleutel van het boothuis? Die heb ik vast ergens laten liggen. Laat me hem eerst zoeken."
+ },
+ "ในกระเป๋าเสื้อคาร์ดิแกนของลุงมีอะไร": {
+  "en": "What's in your cardigan pocket?",
+  "de": "Was ist in Ihrer Strickjackentasche?",
+  "nl": "Wat zit er in de zak van uw vest?"
+ },
+ "มีคนเอาผ้าห่มไปจากตู้หรือเปล่า": {
+  "en": "Did someone take a blanket from the cupboard?",
+  "de": "Hat jemand eine Decke aus dem Schrank genommen?",
+  "nl": "Heeft iemand een deken uit de kast gepakt?"
+ },
+ "รองเท้าเปื้อนโคลนพวกนี้ของใคร": {
+  "en": "Whose muddy boots are these?",
+  "de": "Wem gehören diese schlammigen Stiefel?",
+  "nl": "Van wie zijn deze modderige laarzen?"
+ },
+ "อ๋อ คู่เล็กนั่นของคลาร่าครับ เมื่อวานเธอออกไปเก็บดอกไม้หลังบ้าน": {
+  "en": "Oh, the small pair is Clara's. She went out back to pick flowers yesterday.",
+  "de": "Ach, das kleine Paar gehört Clara. Sie war gestern hinten Blumen pflücken.",
+  "nl": "O, dat kleine paar is van Clara. Ze ging gisteren achter bloemen plukken."
+ },
+ "คลาร่า รองเท้าคู่นี้ของคุณจริงเหรอ": {
+  "en": "Clara, are these boots really yours?",
+  "de": "Clara, gehören diese Stiefel wirklich Ihnen?",
+  "nl": "Clara, zijn deze laarzen echt van jou?"
+ },
+ "แปลกจังค่ะ เมื่อเช้าหนูจัดขนมปังกับชาร้อนไว้สองชุด แต่ตอนนี้หายไปชุดหนึ่งพร้อมผ้าห่มในตู้ด้วย": {
+  "en": "That's strange. This morning I set out bread and hot tea for two. Now one set is gone, and a blanket from the cupboard too.",
+  "de": "Das ist seltsam. Heute Morgen habe ich Brot und heißen Tee für zwei hingestellt. Jetzt fehlt ein Gedeck, und eine Decke aus dem Schrank auch.",
+  "nl": "Dat is vreemd. Vanochtend heb ik brood en hete thee voor twee klaargezet. Nu is één set weg, en een deken uit de kast ook."
+ },
+ "ลุงมาร์ติน ลุงเอาอาหารกับผ้าห่มไปให้ใคร": {
+  "en": "Uncle Martin, who did you take the food and blanket to?",
+  "de": "Onkel Martin, wem haben Sie das Essen und die Decke gebracht?",
+  "nl": "Oom Martin, naar wie hebt u het eten en de deken gebracht?"
+ },
+ "กุญแจโรงเก็บเรืออยู่ในกระเป๋าเสื้อลุงใช่ไหม": {
+  "en": "Is the boathouse key in your pocket?",
+  "de": "Ist der Bootshausschlüssel in Ihrer Tasche?",
+  "nl": "Zit de sleutel van het boothuis in uw zak?"
+ },
+ "คลาร่า รองเท้าเปื้อนโคลนคู่นั้นของคุณเหรอ": {
+  "en": "Clara, are those muddy boots yours?",
+  "de": "Clara, sind das Ihre schlammigen Stiefel?",
+  "nl": "Clara, zijn die modderige laarzen van jou?"
+ },
+ "ก็เธอจะขอเลิกกับผม! ผมแค่ต้องการคุยให้รู้เรื่อง ผมไม่ยอมให้เธอหายไปแบบนี้หรอก!": {
+  "en": "She wants to break up with me! I just want to talk it out. I won't let her disappear like this!",
+  "de": "Sie will mit mir Schluss machen! Ich will doch nur darüber reden. Ich lasse nicht zu, dass sie einfach so verschwindet!",
+  "nl": "Ze wil het uitmaken! Ik wil er gewoon over praten. Ik laat haar niet zomaar verdwijnen!"
+ },
+ "รออยู่ข้างนอกก่อนนะ ผมจะไปคุยกับลุงมาร์ติน": {
+  "en": "Please wait outside. I'll talk to Uncle Martin.",
+  "de": "Bitte warten Sie draußen. Ich rede mit Onkel Martin.",
+  "nl": "Wacht alsjeblieft buiten. Ik ga met oom Martin praten."
+ },
+ "ลิลลี่อาจจะยังอยู่แถวๆ บ้านพักนี่แหละ": {
+  "en": "Lily might still be somewhere near the guesthouse.",
+  "de": "Lily könnte noch irgendwo beim Gästehaus sein.",
+  "nl": "Lily is misschien nog ergens bij het gastenverblijf."
+ },
+ "ผม... ผมแค่เอาไปซักครับ คุณนักสืบอย่าเพิ่งคิดไปไกลเลย": {
+  "en": "I... I just took it to wash. Please don't jump to conclusions, Detective.",
+  "de": "Ich ... ich habe sie nur zum Waschen gebracht. Bitte ziehen Sie keine voreiligen Schlüsse, Detektiv.",
+  "nl": "Ik ... ik heb hem alleen meegenomen om te wassen. Trek alsjeblieft geen overhaaste conclusies, rechercheur."
+ },
+ "ช่วยให้ผมดูของในกระเป๋าเสื้อหน่อย": {
+  "en": "Please show me what's in your pocket.",
+  "de": "Bitte zeigen Sie mir, was in Ihrer Tasche ist.",
+  "nl": "Laat me alstublieft zien wat er in uw zak zit."
+ },
+ "ผมรู้แล้วว่าแดเนียลตามรังควานลิลลี่": {
+  "en": "I know Daniel has been bothering Lily.",
+  "de": "Ich weiß, dass Daniel Lily belästigt hat.",
+  "nl": "Ik weet dat Daniel Lily lastigvalt."
+ },
+ "เดินไปที่โรงเก็บเรือกันเถอะ": {
+  "en": "Let's walk down to the boathouse.",
+  "de": "Gehen wir hinunter zum Bootshaus.",
+  "nl": "Laten we naar het boothuis lopen."
+ },
+ "โอเค... กุญแจอยู่กับผมเอง แต่ผมขอร้องเถอะ อย่าเพิ่งให้ไอ้หนุ่มนั่นรู้เรื่องนี้เลย": {
+  "en": "Okay... I have the key. But please, don't let that young man know about this yet.",
+  "de": "Okay ... ich habe den Schlüssel. Aber bitte, lassen Sie den jungen Mann noch nichts davon wissen.",
+  "nl": "Oké ... ik heb de sleutel. Maar alsjeblieft, laat die jongeman hier nog niets van weten."
+ },
+ "ผมสัญญาว่าจะฟังลุงก่อน": {
+  "en": "I promise I'll listen to you first.",
+  "de": "Ich verspreche, Ihnen zuerst zuzuhören.",
+  "nl": "Ik beloof dat ik eerst naar u luister."
+ },
+ "พาผมไปที่โรงเก็บเรือเดี๋ยวนี้เลย": {
+  "en": "Please take me to the boathouse now.",
+  "de": "Bitte bringen Sie mich jetzt zum Bootshaus.",
+  "nl": "Breng me nu alstublieft naar het boothuis."
+ },
+ "รองเท้าคู่นั้นไม่ใช่ของหนูค่ะ... นั่นมันไซส์ของคุณลิลลี่ชัดๆ": {
+  "en": "Those boots aren't mine... That's clearly Lily's size.",
+  "de": "Diese Stiefel gehören nicht mir ... Das ist eindeutig Lilys Größe.",
+  "nl": "Die laarzen zijn niet van mij ... Dat is duidelijk Lily's maat."
+ },
+ "ลุงมาร์ติน ช่วยบอกความจริงกับผมเถอะ": {
+  "en": "Uncle Martin, please tell me the truth.",
+  "de": "Onkel Martin, bitte sagen Sie mir die Wahrheit.",
+  "nl": "Oom Martin, vertel me alstublieft de waarheid."
+ },
+ "พาผมไปที่โรงเก็บเรือตอนนี้เลย": {
+  "en": "Please take me to the boathouse right now.",
+  "de": "Bitte bringen Sie mich sofort zum Bootshaus.",
+  "nl": "Breng me alstublieft meteen naar het boothuis."
+ },
+ "เมื่อคืนเธอตัวสั่นไปหมด เธอขอให้ผมช่วยซ่อนเธอไว้จนกว่าแดเนียลจะกลับไป... เธอทิ้งมือถือไว้ในห้องเพื่อไม่ให้เขาตามเจอ": {
+  "en": "Last night she was shaking. She asked me to hide her until Daniel leaves. She left her phone so he couldn't track her.",
+  "de": "Gestern Nacht hat sie gezittert. Sie bat mich, sie zu verstecken, bis Daniel abreist. Sie ließ ihr Handy hier, damit er sie nicht orten kann.",
+  "nl": "Gisteravond stond ze te trillen. Ze vroeg me haar te verstoppen tot Daniel vertrekt. Ze liet haar telefoon hier zodat hij haar niet kon volgen."
+ },
+ "ช่วยพาผมไปดูให้แน่ใจว่าลิลลี่ปลอดภัย": {
+  "en": "Please show me that Lily is safe.",
+  "de": "Bitte zeigen Sie mir, dass Lily in Sicherheit ist.",
+  "nl": "Laat me alstublieft zien dat Lily veilig is."
+ },
+ "บางทีเราควรบอกความจริงกับแดเนียลไปเลย": {
+  "en": "Maybe we should just tell Daniel the truth.",
+  "de": "Vielleicht sollten wir Daniel einfach die Wahrheit sagen.",
+  "nl": "Misschien moeten we Daniel gewoon de waarheid vertellen."
+ },
+ "แล้วตอนนี้ลุงวางแผนจะทำยังไงต่อ": {
+  "en": "What's your plan now?",
+  "de": "Was ist jetzt Ihr Plan?",
+  "nl": "Wat is nu uw plan?"
+ },
+ "เดี๋ยวนะ... ทำไมทางเดินไปโรงเก็บเรือถึงมีรอยเท้าใหม่ๆ! ลิลลี่อยู่ในนั้นใช่ไหม!": {
+  "en": "Wait... why are there fresh footprints on the path to the boathouse? Lily's in there, isn't she?",
+  "de": "Moment ... warum sind auf dem Weg zum Bootshaus frische Fußspuren? Lily ist da drin, oder?",
+  "nl": "Wacht ... waarom staan er verse voetafdrukken op het pad naar het boothuis? Lily is daarbinnen, hè?"
+ },
+ "เดี๋ยวก่อนแดเนียล ขอผมคุยกับลุงมาร์ตินก่อน": {
+  "en": "Wait, Daniel. Let me talk to Uncle Martin first.",
+  "de": "Warten Sie, Daniel. Lassen Sie mich zuerst mit Onkel Martin reden.",
+  "nl": "Wacht, Daniel. Laat mij eerst met oom Martin praten."
+ },
+ "ก็ได้แดเนียล ไปที่โรงเก็บเรือกัน": {
+  "en": "Okay, Daniel. Let's go to the boathouse.",
+  "de": "Okay, Daniel. Gehen wir zum Bootshaus.",
+  "nl": "Oké, Daniel. Laten we naar het boothuis gaan."
+ },
+ "เธอปลอดภัยดีครับคุณนักสืบ แค่ต้องการเวลาพักใจ... ผมจะไขประตูให้ดู แต่คุณต้องตัดสินใจนะว่าจะจัดการเรื่องนี้ยังไง": {
+  "en": "She's safe, Detective. She just needs time to rest. I'll unlock the door, but you must decide how to handle this.",
+  "de": "Sie ist in Sicherheit, Detektiv. Sie braucht nur Zeit, um sich auszuruhen. Ich schließe die Tür auf, aber Sie müssen entscheiden, wie es weitergeht.",
+  "nl": "Ze is veilig, rechercheur. Ze heeft alleen tijd nodig om uit te rusten. Ik doe de deur open, maar jij moet beslissen hoe we dit aanpakken."
+ },
+ "เปิดประตูเถอะ ผมต้องเห็นว่าเธอปลอดภัย": {
+  "en": "Please open the door. I need to see she's safe.",
+  "de": "Bitte öffnen Sie die Tür. Ich muss sehen, dass sie sicher ist.",
+  "nl": "Doe alstublieft de deur open. Ik moet zien dat ze veilig is."
+ },
+ "ก่อนเปิดประตู ลุงมีแผนยังไง": {
+  "en": "What's your plan before we open the door?",
+  "de": "Was ist Ihr Plan, bevor wir die Tür öffnen?",
+  "nl": "Wat is uw plan voordat we de deur openen?"
+ },
+ "ผมตั้งใจว่าจะส่งเธอขึ้นรถไฟรอบเที่ยงไปบ้านญาติของเธอ พอแดเนียลกลับไปทุกอย่างก็จะจบลงด้วยดี": {
+  "en": "I plan to put her on the noon train to her relatives. Once Daniel leaves, everything will end well.",
+  "de": "Ich will sie mit dem Mittagszug zu ihren Verwandten schicken. Sobald Daniel weg ist, geht alles gut aus.",
+  "nl": "Ik wil haar met de trein van twaalf uur naar haar familie sturen. Zodra Daniel weg is, komt alles goed."
+ },
+ "เปิดประตูไปดูลิลลี่กันเถอะ": {
+  "en": "Let's open the door and check on Lily.",
+  "de": "Öffnen wir die Tür und sehen nach Lily.",
+  "nl": "Laten we de deur openen en bij Lily kijken."
+ },
+ "หยุดอยู่ตรงนั้นเลยนะพ่อหนุ่ม! ถ้าเธออยากคุยกับคุณ เธอคงไม่ออกมาซ่อนตัวแบบนี้หรอก!": {
+  "en": "Stop right there, young man! If she wanted to talk to you, she wouldn't be hiding like this!",
+  "de": "Halt, junger Mann! Wenn sie mit Ihnen reden wollte, würde sie sich nicht so verstecken!",
+  "nl": "Blijf daar staan, jongeman! Als ze met je wilde praten, zou ze zich niet zo verstoppen!"
+ },
+ "แดเนียล ใจเย็นๆ คุณต้องเคารพการตัดสินใจของลิลลี่": {
+  "en": "Daniel, calm down. You must respect Lily's choice.",
+  "de": "Daniel, beruhigen Sie sich. Sie müssen Lilys Entscheidung respektieren.",
+  "nl": "Daniel, rustig aan. Je moet Lily's keuze respecteren."
+ },
+ "เปิดประตูให้ทั้งสองคนคุยกันต่อหน้าผมเถอะ": {
+  "en": "Let's open the door so you two can talk with me here.",
+  "de": "Öffnen wir die Tür, damit Sie beide hier mit mir reden können.",
+  "nl": "Laten we de deur openen, dan kunnen jullie hier met mij erbij praten."
+ },
+ "เห็นไหมครับ เธอนั่งจิบชาร้อนอยู่ข้างในอย่างปลอดภัย... ตอนนี้ขึ้นอยู่กับคุณนักสืบแล้วครับว่าจะปิดคดียังไง": {
+  "en": "You see? She's sitting inside, sipping hot tea, safe and sound. Now it's up to you how to close this case.",
+  "de": "Sehen Sie? Sie sitzt drinnen, trinkt heißen Tee, gesund und munter. Jetzt liegt es an Ihnen, wie Sie diesen Fall abschließen.",
+  "nl": "Zie je? Ze zit binnen, drinkt hete thee, veilig en wel. Nu is het aan jou hoe je deze zaak afsluit."
+ },
+ "ให้แดเนียลกลับบ้านไป แล้วช่วยกันส่งลิลลี่ขึ้นรถไฟ": {
+  "en": "Daniel should go home. Let's help Lily get to the train.",
+  "de": "Daniel sollte nach Hause fahren. Helfen wir Lily zum Zug.",
+  "nl": "Daniel moet naar huis gaan. Laten we Lily naar de trein helpen."
+ },
+ "เรียกแดเนียลมาคุยเคลียร์กันตรงนี้ด้วยกัน": {
+  "en": "Let's call Daniel and talk this out together.",
+  "de": "Rufen wir Daniel und klären das gemeinsam.",
+  "nl": "Laten we Daniel roepen en het samen uitpraten."
+ },
+ "ผมจะปิดคดีว่าไม่พบเหตุร้าย และเก็บเรื่องนี้เป็นความลับ": {
+  "en": "I'll close the case. Nothing bad happened, and it stays a secret.",
+  "de": "Ich schließe den Fall. Nichts Schlimmes ist passiert, und es bleibt ein Geheimnis.",
+  "nl": "Ik sluit de zaak. Er is niets ergs gebeurd, en het blijft een geheim."
+ },
+ "แดเนียลยอมขับรถกลับไปแล้วครับ ส่วนลิลลี่ก็ขึ้นรถไฟไปอย่างปลอดภัย... ขอบคุณมากนะคุณนักสืบที่เข้าใจ": {
+  "en": "Daniel has driven home, and Lily got on the train safely. Thank you for understanding, Detective.",
+  "de": "Daniel ist nach Hause gefahren, und Lily ist sicher in den Zug gestiegen. Danke für Ihr Verständnis, Detektiv.",
+  "nl": "Daniel is naar huis gereden, en Lily is veilig in de trein gestapt. Bedankt voor je begrip, rechercheur."
+ },
+ "ฉากจบที่ 1: เริ่มต้นใหม่": {
+  "en": "Ending 1: A fresh start",
+  "de": "Ende 1: Ein Neuanfang",
+  "nl": "Einde 1: Een nieuw begin"
+ },
+ "ลิลลี่ขึ้นรถไฟไปบ้านญาติอย่างปลอดภัย ส่วนแดเนียลยอมขับรถกลับบ้าน คุณช่วยให้เธอได้เริ่มต้นใหม่": {
+  "en": "Lily safely took the train to her relatives, and Daniel drove home. You helped her make a fresh start.",
+  "de": "Lily ist sicher mit dem Zug zu ihren Verwandten gefahren, und Daniel ist nach Hause gefahren. Du hast ihr zu einem Neuanfang verholfen.",
+  "nl": "Lily is veilig met de trein naar haar familie gegaan, en Daniel is naar huis gereden. Jij hielp haar aan een nieuw begin."
+ },
+ "ผมเข้าใจแล้ว... ผมจะไม่ตามตื๊อเธออีก ขอโทษด้วยนะลุงที่เสียมารยาทเมื่อเช้า": {
+  "en": "I understand now. I won't chase her anymore. Sorry for being rude this morning, sir.",
+  "de": "Jetzt verstehe ich es. Ich werde ihr nicht mehr nachlaufen. Entschuldigen Sie, dass ich heute Morgen so unhöflich war.",
+  "nl": "Nu begrijp ik het. Ik ga haar niet meer achterna. Sorry dat ik vanochtend zo onbeleefd was, meneer."
+ },
+ "ฉากจบที่ 2: เคลียร์ใจต่อหน้า": {
+  "en": "Ending 2: Talking it out",
+  "de": "Ende 2: Eine offene Aussprache",
+  "nl": "Einde 2: Het uitpraten"
+ },
+ "ลิลลี่กับแดเนียลได้คุยกันต่อหน้าคุณ แดเนียลยอมรับการตัดสินใจของเธอ และขอโทษลุงมาร์ติน": {
+  "en": "Lily and Daniel talked in front of you. Daniel accepted her decision and apologized to Uncle Martin.",
+  "de": "Lily und Daniel haben vor dir miteinander gesprochen. Daniel hat ihre Entscheidung akzeptiert und sich bei Onkel Martin entschuldigt.",
+  "nl": "Lily en Daniel praatten met jou erbij. Daniel accepteerde haar besluit en bood oom Martin zijn excuses aan."
+ },
+ "บางครั้งความจริงที่ดีที่สุด ก็คือการปล่อยให้คนที่อยากพักได้อยู่เงียบๆ สักพัก... ไว้แวะมาดื่มชาที่นี่อีกนะครับ": {
+  "en": "Sometimes the best truth is letting someone rest quietly for a while. Come back for tea anytime.",
+  "de": "Manchmal ist die beste Wahrheit, jemanden eine Weile in Ruhe ausruhen zu lassen. Kommen Sie jederzeit auf einen Tee vorbei.",
+  "nl": "Soms is de beste waarheid iemand een tijdje rustig te laten uitrusten. Kom gerust nog eens langs voor een kop thee."
+ },
+ "ฉากจบที่ 3: ความลับริมทะเลสาบ": {
+  "en": "Ending 3: The lakeside secret",
+  "de": "Ende 3: Das Geheimnis am See",
+  "nl": "Einde 3: Het geheim aan het meer"
+ },
+ "คุณปิดคดีว่าไม่พบเหตุร้าย ลิลลี่ได้พักใจเงียบๆ ที่ริมทะเลสาบ และความลับนี้อยู่กับคุณและลุงมาร์ติน": {
+  "en": "You closed the case: nothing bad happened. Lily can rest quietly by the lake, and the secret stays with you and Uncle Martin.",
+  "de": "Du hast den Fall abgeschlossen: Nichts Schlimmes ist passiert. Lily kann sich am See in Ruhe erholen, und das Geheimnis bleibt bei dir und Onkel Martin.",
+  "nl": "Je hebt de zaak gesloten: er is niets ergs gebeurd. Lily kan rustig uitrusten aan het meer, en het geheim blijft bij jou en oom Martin."
+ },
+ "คืนที่ลิลลี่หายตัวไป": {
+  "en": "The night Lily vanished",
+  "de": "Die Nacht, in der Lily verschwand",
+  "nl": "De nacht dat Lily verdween"
+ },
+ "เกมตามหาคนหาย ฝึกพูดภาษาอังกฤษ": {
+  "en": "A missing-person mystery to practise speaking English",
+  "de": "Ein Vermisstenfall zum Englischsprechen",
+  "nl": "Een vermissingszaak om Engels te oefenen"
+ },
+ "ตามหาคนหาย · บ้านพักริมทะเลสาบ · 3 ฉากจบ": {
+  "en": "Missing person · Lakeside guesthouse · 3 endings",
+  "de": "Vermisstenfall · Gästehaus am See · 3 Enden",
+  "nl": "Vermissing · Gastenverblijf aan het meer · 3 eindes"
+ },
+ "ลิลลี่ นักศึกษาวัย 22 หายตัวไปจากบ้านพักริมทะเลสาบตอนเช้า ทั้งที่กระเป๋ากับมือถือยังอยู่ในห้อง คุยกับลุงมาร์ติน คลาร่า และแดเนียล เก็บเบาะแส แล้วตัดสินใจว่าจะปิดคดีแบบไหน": {
+  "en": "Lily, a 22-year-old student, has vanished from a lakeside guesthouse, but her bag and phone are still in her room. Talk to Uncle Martin, Clara and Daniel, collect clues, and decide how to close the case.",
+  "de": "Lily, eine 22-jährige Studentin, ist aus einem Gästehaus am See verschwunden, aber Tasche und Handy liegen noch in ihrem Zimmer. Sprich mit Onkel Martin, Clara und Daniel, sammle Hinweise und entscheide, wie du den Fall abschließt.",
+  "nl": "Lily, een studente van 22, is verdwenen uit een gastenverblijf aan het meer, maar haar tas en telefoon liggen nog in haar kamer. Praat met oom Martin, Clara en Daniel, verzamel aanwijzingen en beslis hoe je de zaak afsluit."
  }
 }

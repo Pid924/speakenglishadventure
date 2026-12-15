@@ -87,7 +87,8 @@ func _ready() -> void:
 	web = OS.has_feature("web")
 	if web:
 		has_sr = bool(_js("SEA.hasSR()"))
-	story.load_story()
+	cur_story = STORIES[0]
+	story.load_story(cur_story["file"])
 	font_body = load("res://fonts/Sarabun-Regular.ttf")
 	font_bold = load("res://fonts/Sarabun-Bold.ttf")
 	font_title = load("res://fonts/Kanit-Bold.ttf")
@@ -102,6 +103,10 @@ func _ready() -> void:
 	panel.minimum_size_changed.connect(_queue_layout)
 	bubble.minimum_size_changed.connect(_queue_layout)
 	_on_resize()
+	_probe_clips()
+
+
+func _probe_clips() -> void:
 	if web:
 		var ids: Array = []
 		for id in story.nodes:
@@ -398,10 +403,16 @@ func _build_game() -> void:
 
 
 const STORIES := [
-	{"id": "key", "title": "Who Took the Key?", "th": "กุญแจตู้เอกสารหาย",
+	{"id": "key", "title": "Who Took the Key?", "th": "กุญแจตู้เอกสารหาย", "file": "res://story.json", "icon": "key",
+		"sub": "เกมนักสืบ ฝึกพูดภาษาอังกฤษ", "end": "Jack คืนกุญแจและเงินสดให้ Lina แล้ว คุณคือนักสืบตัวจริง!",
 		"desc": "กุญแจตู้เอกสารของ Lina หายไป! เธอสงสัย Steve, Cherry และ Jack ลองคุยกับทุกคน เก็บเบาะแส และจับให้ได้ว่าใครโกหก เพราะทุกคนอาจไม่ได้พูดความจริง",
 		"tag": "เกมนักสืบ · ออฟฟิศ · 4 ตัวละคร"},
+	{"id": "lily", "title": "The Night Lily Vanished", "th": "คืนที่ลิลลี่หายตัวไป", "file": "res://lily.json", "icon": "lily",
+		"sub": "เกมตามหาคนหาย ฝึกพูดภาษาอังกฤษ", "end": "",
+		"desc": "ลิลลี่ นักศึกษาวัย 22 หายตัวไปจากบ้านพักริมทะเลสาบตอนเช้า ทั้งที่กระเป๋ากับมือถือยังอยู่ในห้อง คุยกับลุงมาร์ติน คลาร่า และแดเนียล เก็บเบาะแส แล้วตัดสินใจว่าจะปิดคดีแบบไหน",
+		"tag": "ตามหาคนหาย · บ้านพักริมทะเลสาบ · 3 ฉากจบ"},
 ]
+var cur_story: Dictionary = {}
 const MISS_CHOICES := [["อัตโนมัติ", -1], ["0 คำ", 0], ["1 คำ", 1], ["2 คำ", 2], ["3 คำ", 3]]
 const TIME_CHOICES := [["10 วิ", 10], ["15 วิ", 15], ["20 วิ", 20], ["30 วิ", 30], ["45 วิ", 45], ["60 วิ", 60]]
 const SETTINGS_PATH := "user://settings.cfg"
@@ -428,7 +439,7 @@ func _load_i18n() -> void:
 		if d is Dictionary:
 			i18n = d
 ## เปลี่ยนเลขนี้ทุกครั้งที่อัปเดตเกม
-const VERSION := "v1.3.1 · 2026-12-13"
+const VERSION := "v1.4.0 · 2026-12-15"
 
 var menu_card: PanelContainer
 var story_card: PanelContainer
@@ -676,6 +687,7 @@ func _story_tile(s: Dictionary) -> Button:
 	b.add_child(hb)
 	var key := Control.new()
 	key.set_script(load("res://scripts/key_icon.gd"))
+	key.kind = s["icon"]
 	key.custom_minimum_size = Vector2(70, 70)
 	key.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hb.add_child(key)
@@ -707,14 +719,19 @@ func _open_story(s: Dictionary) -> void:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 12)
 	story_card.add_child(v)
+	if s["id"] != cur_story.get("id", ""):
+		cur_story = s
+		story.load_story(s["file"])
+		_probe_clips()
 	var key := Control.new()
 	key.set_script(load("res://scripts/key_icon.gd"))
+	key.kind = s["icon"]
 	key.custom_minimum_size = Vector2(0, 80)
 	v.add_child(key)
 	var t := _label(s["title"], 50, C_NAVY, font_title)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(t)
-	var st := _label(T("เกมนักสืบ ฝึกพูดภาษาอังกฤษ"), 26, C_ACCENT, font_bold)
+	var st := _label(T(s["sub"]), 26, C_ACCENT, font_bold)
 	st.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(st)
 	v.add_child(_label(T(s["desc"]), 22, C_INK))
@@ -764,7 +781,7 @@ func _layout() -> void:
 	var bar_h := 64.0
 	var tt := top_bar.find_child("TopTitle", true, false)
 	if tt:
-		tt.text = "Who Took the Key?" if not portrait else ""
+		tt.text = cur_story.get("title", "") if not portrait else ""
 	top_bar.position = Vector2.ZERO
 	top_bar.size = Vector2(vs.x, bar_h)
 	var pr: Rect2
@@ -877,8 +894,9 @@ func _show_node(id: String) -> void:
 	var sp: String = n["speaker"]
 	cur_speaker = sp
 	var ch := story.character(sp)
-	bg.set_place(ch["place"])
-	fg.set_place(ch["place"])
+	var place: String = n.get("place", ch["place"])
+	bg.set_place(place)
+	fg.set_place(place)
 	person.set_who(sp)
 	person.mood = n.get("mood", "normal")
 	var fresh := story.apply(id)
@@ -1444,6 +1462,7 @@ func _show_conclusion() -> void:
 	_overlay(func(v: VBoxContainer, dim: Control):
 		var key := Control.new()
 		key.set_script(load("res://scripts/key_icon.gd"))
+		key.kind = cur_story["icon"]
 		key.custom_minimum_size = Vector2(0, 100)
 		v.add_child(key)
 		v.add_child(_label(T(s["title"]), 36, C_ACCENT, font_title))
@@ -1460,12 +1479,18 @@ func _show_ending() -> void:
 	_overlay(func(v: VBoxContainer, dim: Control):
 		var key := Control.new()
 		key.set_script(load("res://scripts/key_icon.gd"))
+		key.kind = cur_story["icon"]
 		key.custom_minimum_size = Vector2(0, 140)
 		v.add_child(key)
 		var t := _label(T("คดีปิดแล้ว!"), 56, C_ACCENT, font_title)
 		t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		v.add_child(t)
-		v.add_child(_label(T("Jack คืนกุญแจและเงินสดให้ Lina แล้ว คุณคือนักสืบตัวจริง!"), 26, C_INK, font_bold))
+		var en: Dictionary = story.node(cur_id)
+		if en.has("end_title"):
+			var et := _label(T(en["end_title"]), 30, C_NAVY, font_title)
+			et.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			v.add_child(et)
+		v.add_child(_label(T(en.get("end_text", cur_story["end"])), 26, C_INK, font_bold))
 		v.add_child(_label(T("บทสนทนาที่ผ่านมา: %d ฉาก\nเบาะแสที่เก็บได้: %d / %d\nพูดตอบทั้งหมด: %d ครั้ง (ต้องพูดซ้ำ %d ครั้ง)") % [stats["lines"], story.found.size(), total, stats["tries"], stats["retries"]], 24, C_MUTED))
 		var b := _button(T("เล่นอีกครั้ง"), _close_ending.bind(dim), C_ACCENT, 30)
 		v.add_child(b)

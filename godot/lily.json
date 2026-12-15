@@ -1,0 +1,766 @@
+{
+ "title": "The Night Lily Vanished",
+ "start": "lily_01",
+ "characters": {
+  "martin": {
+   "name": "Uncle Martin",
+   "gender": "m",
+   "role": "เจ้าของบ้านพักริมทะเลสาบ อายุ 65",
+   "place": "lobby"
+  },
+  "clara": {
+   "name": "Clara",
+   "gender": "f",
+   "role": "แม่บ้านประจำบ้านพัก อายุ 35",
+   "place": "kitchen"
+  },
+  "daniel": {
+   "name": "Daniel",
+   "gender": "m",
+   "role": "แฟนหนุ่มของลิลลี่ อายุ 25",
+   "place": "porch"
+  }
+ },
+ "clues": [
+  {
+   "id": "c_l_bag",
+   "th": "ห้อง 4: กระเป๋ากับมือถือของลิลลี่ยังอยู่ แต่ตัวเธอหายไป"
+  },
+  {
+   "id": "c_l_bed",
+   "th": "เตียงแทบไม่ได้นอน ลิลลี่เอาของติดตัวไปนิดหน่อย"
+  },
+  {
+   "id": "c_l_flash",
+   "th": "คลาร่า: ห้าทุ่มเมื่อคืน เห็นลุงมาร์ตินถือไฟฉายออกไปหลังบ้าน"
+  },
+  {
+   "id": "c_l_gps",
+   "th": "แดเนียลตามจีพีเอสมือถือของลิลลี่มาถึงที่นี่"
+  },
+  {
+   "id": "c_l_calls",
+   "th": "มือถือลิลลี่มีสายไม่ได้รับจากแดเนียลเกือบ 50 สาย"
+  },
+  {
+   "id": "c_l_boathouse",
+   "th": "ลุงมาร์ติน: โรงเก็บเรือไม่ได้ใช้นานแล้ว ล็อกไว้ตลอด"
+  },
+  {
+   "id": "c_l_rope",
+   "th": "ลุงมาร์ติน: เมื่อคืนแค่ออกไปเช็กเชือกผูกเรือ"
+  },
+  {
+   "id": "c_l_cry",
+   "th": "คลาร่า: ลิลลี่ร้องไห้ที่ระเบียง อยากหนีไปไกลๆ สักพัก"
+  },
+  {
+   "id": "c_l_tea",
+   "th": "ลุงมาร์ตินชงชาร้อนให้ลิลลี่เมื่อคืน"
+  },
+  {
+   "id": "c_l_keylost",
+   "th": "ลุงมาร์ตินอ้างว่าหากุญแจโรงเก็บเรือไม่เจอ"
+  },
+  {
+   "id": "c_l_boots",
+   "th": "รองเท้าบูทเปื้อนโคลนสองคู่ ลุงบอกว่าคู่เล็กเป็นของคลาร่า"
+  },
+  {
+   "id": "c_l_tray",
+   "th": "อาหารเช้าหายไปหนึ่งชุด พร้อมผ้าห่มในตู้"
+  },
+  {
+   "id": "c_l_breakup",
+   "th": "แดเนียล: ลิลลี่จะขอเลิกกับเขา"
+  },
+  {
+   "id": "c_l_key",
+   "th": "กุญแจโรงเก็บเรืออยู่กับลุงมาร์ตินมาตลอด",
+   "key": true
+  },
+  {
+   "id": "c_l_bootslily",
+   "th": "คลาร่า: รองเท้าคู่เล็กเป็นไซส์ของลิลลี่ ไม่ใช่ของเธอ",
+   "key": true
+  },
+  {
+   "id": "c_l_truth",
+   "th": "ลุงมาร์ตินยอมรับ: ซ่อนลิลลี่ไว้ตามที่เธอขอ จนกว่าแดเนียลจะกลับ",
+   "key": true
+  },
+  {
+   "id": "c_l_steps",
+   "th": "มีรอยเท้าใหม่บนทางไปโรงเก็บเรือ"
+  },
+  {
+   "id": "c_l_train",
+   "th": "แผนของลุง: ส่งลิลลี่ขึ้นรถไฟรอบเที่ยงไปบ้านญาติ"
+  },
+  {
+   "id": "c_l_safe",
+   "th": "ลิลลี่ปลอดภัย นั่งจิบชาอยู่ในโรงเก็บเรือ",
+   "key": true
+  }
+ ],
+ "nodes": {
+  "lily_01": {
+   "speaker": "martin",
+   "mood": "worried",
+   "place": "lobby",
+   "en": "Clara knocked on Room 4 this morning, but no one answered. When we opened it, Lily was gone. Only her bag and phone were left.",
+   "th": "เมื่อเช้าคลาร่าเคาะห้องหมายเลข 4 แต่ไม่มีใครตอบ พอเปิดเข้าไป ลิลลี่หายไปแล้ว เหลือแค่กระเป๋ากับมือถือวางอยู่บนโต๊ะ...",
+   "lock": true,
+   "clues": [
+    "c_l_bag"
+   ],
+   "options": [
+    {
+     "en": "Can I go up and see Room 4?",
+     "th": "ขอขึ้นไปดูห้องหมายเลข 4 หน่อยได้ไหม",
+     "next": "lily_02"
+    },
+    {
+     "en": "I'd like to talk to Clara.",
+     "th": "ผมขอคุยกับคลาร่าหน่อย",
+     "next": "lily_03"
+    },
+    {
+     "en": "Tell me about Daniel. He just arrived, right?",
+     "th": "เล่าเรื่องแดเนียลให้ฟังหน่อย เขาเพิ่งมาถึงใช่ไหม",
+     "next": "lily_04"
+    }
+   ]
+  },
+  "lily_02": {
+   "speaker": "martin",
+   "mood": "normal",
+   "place": "room",
+   "en": "The bed was barely slept in. She took a few things with her... and left her phone right here.",
+   "th": "เตียงแทบไม่ได้นอนเลยครับ เหมือนเธอเก็บของสำคัญติดตัวไปนิดหน่อย แล้วทิ้งมือถือไว้ตรงนี้",
+   "lock": true,
+   "clues": [
+    "c_l_bed"
+   ],
+   "options": [
+    {
+     "en": "Let me check Lily's phone.",
+     "th": "ขอดูมือถือของลิลลี่หน่อย",
+     "next": "lily_05"
+    },
+    {
+     "en": "What's that boathouse outside the window?",
+     "th": "โรงเก็บเรือนอกหน้าต่างนั่นคืออะไร",
+     "next": "lily_06"
+    },
+    {
+     "en": "Let's go back and ask Clara.",
+     "th": "กลับลงไปถามคลาร่ากันเถอะ",
+     "next": "lily_03"
+    }
+   ]
+  },
+  "lily_03": {
+   "speaker": "clara",
+   "mood": "worried",
+   "place": "kitchen",
+   "en": "Around eleven last night, I heard someone walking quietly down the stairs. But I only saw Uncle Martin going out the back with a flashlight.",
+   "th": "เมื่อคืนตอนห้าทุ่ม หนูได้ยินเสียงคนเดินลงบันไดเบาๆ ค่ะ แต่พอชะโงกดูก็เห็นแค่ลุงมาร์ตินถือไฟฉายเดินออกไปทางหลังบ้าน",
+   "lock": true,
+   "clues": [
+    "c_l_flash"
+   ],
+   "options": [
+    {
+     "en": "Uncle Martin, why did you have a flashlight last night?",
+     "th": "ลุงมาร์ติน เมื่อคืนลุงถือไฟฉายไปทำอะไร",
+     "next": "lily_07"
+    },
+    {
+     "en": "Did Lily act strangely yesterday?",
+     "th": "เมื่อวานลิลลี่มีท่าทางแปลกๆ ไหม",
+     "next": "lily_08"
+    },
+    {
+     "en": "I'll go and talk to Daniel on the porch.",
+     "th": "ผมจะไปคุยกับแดเนียลที่ระเบียง",
+     "next": "lily_04"
+    }
+   ]
+  },
+  "lily_04": {
+   "speaker": "daniel",
+   "mood": "angry",
+   "place": "porch",
+   "en": "I followed her phone's GPS here! That old man knows something, but he won't let me see her room!",
+   "th": "ผมตามจีพีเอสมือถือเธอมาถึงที่นี่! ลุงเจ้าของบ้านนี่ต้องรู้อะไรแน่ๆ แต่เขาไม่ยอมให้ผมขึ้นไปดูห้องเธอเลย!",
+   "lock": true,
+   "clues": [
+    "c_l_gps"
+   ],
+   "options": [
+    {
+     "en": "Why did you track your girlfriend's phone?",
+     "th": "ทำไมคุณต้องตามจีพีเอสมือถือแฟนตัวเอง",
+     "next": "lily_09"
+    },
+    {
+     "en": "Uncle Martin, why won't you let Daniel see her room?",
+     "th": "ลุงมาร์ติน ทำไมไม่ให้แดเนียลขึ้นไปดูห้องเธอ",
+     "next": "lily_10"
+    },
+    {
+     "en": "First, I want to see Room 4.",
+     "th": "ผมขอไปดูห้องหมายเลข 4 ก่อน",
+     "next": "lily_02"
+    }
+   ]
+  },
+  "lily_05": {
+   "speaker": "martin",
+   "mood": "worried",
+   "place": "room",
+   "en": "Almost fifty missed calls from Daniel since last evening... It looks like she didn't want to talk to him.",
+   "th": "มีสายที่ไม่ได้รับจากชื่อ 'แดเนียล' เกือบห้าสิบสายตั้งแต่เมื่อเย็น... ดูเหมือนเธอไม่อยากคุยกับเขานะ",
+   "lock": true,
+   "clues": [
+    "c_l_calls"
+   ],
+   "options": [
+    {
+     "en": "Daniel, why did you call her fifty times?",
+     "th": "แดเนียล ทำไมคุณโทรหาเธอตั้งห้าสิบสาย",
+     "next": "lily_09"
+    },
+    {
+     "en": "Did you talk to Lily last night?",
+     "th": "เมื่อคืนลุงได้คุยกับลิลลี่ไหม",
+     "next": "lily_11"
+    },
+    {
+     "en": "Let me look out the window.",
+     "th": "ขอมองออกไปนอกหน้าต่างหน่อย",
+     "next": "lily_06"
+    }
+   ]
+  },
+  "lily_06": {
+   "speaker": "martin",
+   "mood": "lie",
+   "place": "room",
+   "en": "Oh, that's my old boathouse. I haven't used it in years. It's always locked.",
+   "th": "อ๋อ นั่นโรงเก็บเรือเก่าของผมเองครับ ไม่ได้ใช้งานมานานแล้ว ล็อกกุญแจไว้ตลอด",
+   "lock": true,
+   "clues": [
+    "c_l_boathouse"
+   ],
+   "options": [
+    {
+     "en": "Why were you out there with a flashlight last night?",
+     "th": "เมื่อคืนลุงถือไฟฉายไปแถวนั้นทำไม",
+     "next": "lily_07"
+    },
+    {
+     "en": "Can I have the boathouse key, please?",
+     "th": "ขอกุญแจโรงเก็บเรือหน่อยได้ไหม",
+     "next": "lily_12"
+    },
+    {
+     "en": "I'll go back and ask Clara.",
+     "th": "ผมจะกลับไปถามคลาร่า",
+     "next": "lily_08"
+    }
+   ]
+  },
+  "lily_07": {
+   "speaker": "martin",
+   "mood": "lie",
+   "place": "backdoor",
+   "en": "It looked like rain last night. I just went out back to check the boat ropes. I didn't see anyone.",
+   "th": "เมื่อคืนฝนทำท่าจะตก ผมแค่เดินไปเช็กเชือกผูกเรือหลังบ้านเฉยๆ ไม่ได้เจอใครทั้งนั้น",
+   "lock": true,
+   "clues": [
+    "c_l_rope"
+   ],
+   "options": [
+    {
+     "en": "Whose muddy boots are these by the door?",
+     "th": "รองเท้าบูทเปื้อนโคลนข้างประตูนี่ของใคร",
+     "next": "lily_13"
+    },
+    {
+     "en": "Can I have the boathouse key, please?",
+     "th": "ขอกุญแจโรงเก็บเรือหน่อยได้ไหม",
+     "next": "lily_12"
+    },
+    {
+     "en": "Clara, what about breakfast this morning?",
+     "th": "คลาร่า เรื่องอาหารเช้าเมื่อเช้าเป็นยังไง",
+     "next": "lily_14"
+    }
+   ]
+  },
+  "lily_08": {
+   "speaker": "clara",
+   "mood": "sad",
+   "place": "kitchen",
+   "en": "Yesterday evening, I saw Lily crying on the porch. She said she wanted to get far away for a while.",
+   "th": "เมื่อวานตอนเย็นหนูเห็นคุณลิลลี่นั่งร้องไห้อยู่ที่ระเบียงค่ะ เธอบอกว่าอยากหนีไปให้ไกลๆ สักพัก",
+   "lock": true,
+   "clues": [
+    "c_l_cry"
+   ],
+   "options": [
+    {
+     "en": "Was Uncle Martin there with her?",
+     "th": "ตอนนั้นลุงมาร์ตินอยู่กับเธอด้วยไหม",
+     "next": "lily_11"
+    },
+    {
+     "en": "Why did you make extra breakfast?",
+     "th": "ทำไมคุณถึงเตรียมอาหารเช้าเกินมา",
+     "next": "lily_14"
+    },
+    {
+     "en": "I need to talk to Daniel.",
+     "th": "ผมต้องไปคุยกับแดเนียล",
+     "next": "lily_09"
+    }
+   ]
+  },
+  "lily_09": {
+   "speaker": "daniel",
+   "mood": "angry",
+   "place": "porch",
+   "en": "She ran off without telling me! I'm just worried. If she's not here, where else could she be?",
+   "th": "ก็เธอหนีออกมาโดยไม่บอกผมก่อนนี่! ผมแค่เป็นห่วง ถ้าเธอไม่ได้อยู่ที่นี่แล้วเธอจะไปไหนได้!",
+   "lock": true,
+   "clues": [],
+   "options": [
+    {
+     "en": "What did you and Lily argue about?",
+     "th": "คุณกับลิลลี่ทะเลาะกันเรื่องอะไร",
+     "next": "lily_15"
+    },
+    {
+     "en": "Uncle Martin, why don't you like Daniel?",
+     "th": "ลุงมาร์ติน ทำไมลุงไม่ชอบแดเนียล",
+     "next": "lily_10"
+    },
+    {
+     "en": "Let me check those muddy boots again.",
+     "th": "ขอกลับไปดูรองเท้าเปื้อนโคลนอีกที",
+     "next": "lily_13"
+    }
+   ]
+  },
+  "lily_10": {
+   "speaker": "martin",
+   "mood": "angry",
+   "place": "lobby",
+   "en": "A stranger shows up shouting early in the morning. How can I let him into a guest's room, Detective?",
+   "th": "คนแปลกหน้าบุกมาตะโกนโวยวายแต่เช้า จะให้ผมเปิดห้องแขกให้เขาเข้าไปรื้อของได้ยังไงล่ะคุณนักสืบ",
+   "lock": true,
+   "clues": [],
+   "options": [
+    {
+     "en": "Did you talk to Lily last night?",
+     "th": "เมื่อคืนลุงได้คุยกับลิลลี่ไหม",
+     "next": "lily_11"
+    },
+    {
+     "en": "Can I have the boathouse key, please?",
+     "th": "ขอกุญแจโรงเก็บเรือหน่อยได้ไหม",
+     "next": "lily_12"
+    },
+    {
+     "en": "What happened to the breakfast tray?",
+     "th": "ถาดอาหารเช้าหายไปไหน",
+     "next": "lily_14"
+    }
+   ]
+  },
+  "lily_11": {
+   "speaker": "martin",
+   "mood": "lie",
+   "place": "lobby",
+   "en": "I just made her a cup of hot tea when she came downstairs. She looked so tired, so I told her to go and rest.",
+   "th": "ผมแค่ชงชาร้อนให้เธอถ้วยหนึ่งตอนเธอเดินลงมา... เธอดูเหนื่อยมาก ผมเลยบอกให้เธอขึ้นไปพัก",
+   "lock": true,
+   "clues": [
+    "c_l_tea"
+   ],
+   "options": [
+    {
+     "en": "Whose muddy boots are these by the door?",
+     "th": "รองเท้าบูทเปื้อนโคลนข้างประตูนี่ของใคร",
+     "next": "lily_13"
+    },
+    {
+     "en": "Where is the blanket from the cupboard?",
+     "th": "ผ้าห่มในตู้หายไปไหน",
+     "next": "lily_16"
+    },
+    {
+     "en": "Can I have the boathouse key, please?",
+     "th": "ขอกุญแจโรงเก็บเรือหน่อยได้ไหม",
+     "next": "lily_12"
+    }
+   ]
+  },
+  "lily_12": {
+   "speaker": "martin",
+   "mood": "lie",
+   "place": "backdoor",
+   "en": "Uh... the boathouse key? I must have left it somewhere. Let me find it first.",
+   "th": "เอ่อ... กุญแจโรงเก็บเรือเหรอครับ สงสัยผมจะวางลืมไว้ที่ไหนสักแห่ง ไว้ผมหาเจอก่อนนะ",
+   "lock": true,
+   "clues": [
+    "c_l_keylost"
+   ],
+   "options": [
+    {
+     "en": "What's in your cardigan pocket?",
+     "th": "ในกระเป๋าเสื้อคาร์ดิแกนของลุงมีอะไร",
+     "next": "lily_17"
+    },
+    {
+     "en": "Did someone take a blanket from the cupboard?",
+     "th": "มีคนเอาผ้าห่มไปจากตู้หรือเปล่า",
+     "next": "lily_16"
+    },
+    {
+     "en": "Whose muddy boots are these?",
+     "th": "รองเท้าเปื้อนโคลนพวกนี้ของใคร",
+     "next": "lily_13"
+    }
+   ]
+  },
+  "lily_13": {
+   "speaker": "martin",
+   "mood": "lie",
+   "place": "backdoor",
+   "en": "Oh, the small pair is Clara's. She went out back to pick flowers yesterday.",
+   "th": "อ๋อ คู่เล็กนั่นของคลาร่าครับ เมื่อวานเธอออกไปเก็บดอกไม้หลังบ้าน",
+   "lock": true,
+   "clues": [
+    "c_l_boots"
+   ],
+   "options": [
+    {
+     "en": "Clara, are these boots really yours?",
+     "th": "คลาร่า รองเท้าคู่นี้ของคุณจริงเหรอ",
+     "next": "lily_18"
+    },
+    {
+     "en": "What happened to the breakfast tray?",
+     "th": "ถาดอาหารเช้าหายไปไหน",
+     "next": "lily_14"
+    },
+    {
+     "en": "What's in your cardigan pocket?",
+     "th": "ในกระเป๋าเสื้อคาร์ดิแกนของลุงมีอะไร",
+     "next": "lily_17"
+    }
+   ]
+  },
+  "lily_14": {
+   "speaker": "clara",
+   "mood": "worried",
+   "place": "kitchen",
+   "en": "That's strange. This morning I set out bread and hot tea for two. Now one set is gone, and a blanket from the cupboard too.",
+   "th": "แปลกจังค่ะ เมื่อเช้าหนูจัดขนมปังกับชาร้อนไว้สองชุด แต่ตอนนี้หายไปชุดหนึ่งพร้อมผ้าห่มในตู้ด้วย",
+   "lock": true,
+   "clues": [
+    "c_l_tray"
+   ],
+   "options": [
+    {
+     "en": "Uncle Martin, who did you take the food and blanket to?",
+     "th": "ลุงมาร์ติน ลุงเอาอาหารกับผ้าห่มไปให้ใคร",
+     "next": "lily_16"
+    },
+    {
+     "en": "Is the boathouse key in your pocket?",
+     "th": "กุญแจโรงเก็บเรืออยู่ในกระเป๋าเสื้อลุงใช่ไหม",
+     "next": "lily_17"
+    },
+    {
+     "en": "Clara, are those muddy boots yours?",
+     "th": "คลาร่า รองเท้าเปื้อนโคลนคู่นั้นของคุณเหรอ",
+     "next": "lily_18"
+    }
+   ]
+  },
+  "lily_15": {
+   "speaker": "daniel",
+   "mood": "angry",
+   "place": "porch",
+   "en": "She wants to break up with me! I just want to talk it out. I won't let her disappear like this!",
+   "th": "ก็เธอจะขอเลิกกับผม! ผมแค่ต้องการคุยให้รู้เรื่อง ผมไม่ยอมให้เธอหายไปแบบนี้หรอก!",
+   "lock": true,
+   "clues": [
+    "c_l_breakup"
+   ],
+   "options": [
+    {
+     "en": "Please wait outside. I'll talk to Uncle Martin.",
+     "th": "รออยู่ข้างนอกก่อนนะ ผมจะไปคุยกับลุงมาร์ติน",
+     "next": "lily_19"
+    },
+    {
+     "en": "Lily might still be somewhere near the guesthouse.",
+     "th": "ลิลลี่อาจจะยังอยู่แถวๆ บ้านพักนี่แหละ",
+     "next": "lily_20"
+    }
+   ]
+  },
+  "lily_16": {
+   "speaker": "martin",
+   "mood": "lie",
+   "place": "lobby",
+   "en": "I... I just took it to wash. Please don't jump to conclusions, Detective.",
+   "th": "ผม... ผมแค่เอาไปซักครับ คุณนักสืบอย่าเพิ่งคิดไปไกลเลย",
+   "lock": true,
+   "clues": [],
+   "options": [
+    {
+     "en": "Please show me what's in your pocket.",
+     "th": "ช่วยให้ผมดูของในกระเป๋าเสื้อหน่อย",
+     "next": "lily_17"
+    },
+    {
+     "en": "I know Daniel has been bothering Lily.",
+     "th": "ผมรู้แล้วว่าแดเนียลตามรังควานลิลลี่",
+     "next": "lily_19"
+    },
+    {
+     "en": "Let's walk down to the boathouse.",
+     "th": "เดินไปที่โรงเก็บเรือกันเถอะ",
+     "next": "lily_21"
+    }
+   ]
+  },
+  "lily_17": {
+   "speaker": "martin",
+   "mood": "worried",
+   "place": "lobby",
+   "en": "Okay... I have the key. But please, don't let that young man know about this yet.",
+   "th": "โอเค... กุญแจอยู่กับผมเอง แต่ผมขอร้องเถอะ อย่าเพิ่งให้ไอ้หนุ่มนั่นรู้เรื่องนี้เลย",
+   "lock": true,
+   "clues": [
+    "c_l_key"
+   ],
+   "options": [
+    {
+     "en": "I promise I'll listen to you first.",
+     "th": "ผมสัญญาว่าจะฟังลุงก่อน",
+     "next": "lily_19"
+    },
+    {
+     "en": "Please take me to the boathouse now.",
+     "th": "พาผมไปที่โรงเก็บเรือเดี๋ยวนี้เลย",
+     "next": "lily_21"
+    }
+   ]
+  },
+  "lily_18": {
+   "speaker": "clara",
+   "mood": "normal",
+   "place": "backdoor",
+   "en": "Those boots aren't mine... That's clearly Lily's size.",
+   "th": "รองเท้าคู่นั้นไม่ใช่ของหนูค่ะ... นั่นมันไซส์ของคุณลิลลี่ชัดๆ",
+   "lock": true,
+   "clues": [
+    "c_l_bootslily"
+   ],
+   "options": [
+    {
+     "en": "Uncle Martin, please tell me the truth.",
+     "th": "ลุงมาร์ติน ช่วยบอกความจริงกับผมเถอะ",
+     "next": "lily_19"
+    },
+    {
+     "en": "Please take me to the boathouse right now.",
+     "th": "พาผมไปที่โรงเก็บเรือตอนนี้เลย",
+     "next": "lily_21"
+    }
+   ]
+  },
+  "lily_19": {
+   "speaker": "martin",
+   "mood": "sad",
+   "place": "lobby",
+   "en": "Last night she was shaking. She asked me to hide her until Daniel leaves. She left her phone so he couldn't track her.",
+   "th": "เมื่อคืนเธอตัวสั่นไปหมด เธอขอให้ผมช่วยซ่อนเธอไว้จนกว่าแดเนียลจะกลับไป... เธอทิ้งมือถือไว้ในห้องเพื่อไม่ให้เขาตามเจอ",
+   "lock": true,
+   "clues": [
+    "c_l_truth"
+   ],
+   "options": [
+    {
+     "en": "Please show me that Lily is safe.",
+     "th": "ช่วยพาผมไปดูให้แน่ใจว่าลิลลี่ปลอดภัย",
+     "next": "lily_21"
+    },
+    {
+     "en": "Maybe we should just tell Daniel the truth.",
+     "th": "บางทีเราควรบอกความจริงกับแดเนียลไปเลย",
+     "next": "lily_20"
+    },
+    {
+     "en": "What's your plan now?",
+     "th": "แล้วตอนนี้ลุงวางแผนจะทำยังไงต่อ",
+     "next": "lily_22"
+    }
+   ]
+  },
+  "lily_20": {
+   "speaker": "daniel",
+   "mood": "angry",
+   "place": "lake",
+   "en": "Wait... why are there fresh footprints on the path to the boathouse? Lily's in there, isn't she?",
+   "th": "เดี๋ยวนะ... ทำไมทางเดินไปโรงเก็บเรือถึงมีรอยเท้าใหม่ๆ! ลิลลี่อยู่ในนั้นใช่ไหม!",
+   "lock": true,
+   "clues": [
+    "c_l_steps"
+   ],
+   "options": [
+    {
+     "en": "Wait, Daniel. Let me talk to Uncle Martin first.",
+     "th": "เดี๋ยวก่อนแดเนียล ขอผมคุยกับลุงมาร์ตินก่อน",
+     "next": "lily_21"
+    },
+    {
+     "en": "Okay, Daniel. Let's go to the boathouse.",
+     "th": "ก็ได้แดเนียล ไปที่โรงเก็บเรือกัน",
+     "next": "lily_23"
+    }
+   ]
+  },
+  "lily_21": {
+   "speaker": "martin",
+   "mood": "worried",
+   "place": "boathouse",
+   "en": "She's safe, Detective. She just needs time to rest. I'll unlock the door, but you must decide how to handle this.",
+   "th": "เธอปลอดภัยดีครับคุณนักสืบ แค่ต้องการเวลาพักใจ... ผมจะไขประตูให้ดู แต่คุณต้องตัดสินใจนะว่าจะจัดการเรื่องนี้ยังไง",
+   "lock": true,
+   "clues": [],
+   "options": [
+    {
+     "en": "Please open the door. I need to see she's safe.",
+     "th": "เปิดประตูเถอะ ผมต้องเห็นว่าเธอปลอดภัย",
+     "next": "lily_24"
+    },
+    {
+     "en": "What's your plan before we open the door?",
+     "th": "ก่อนเปิดประตู ลุงมีแผนยังไง",
+     "next": "lily_22"
+    }
+   ]
+  },
+  "lily_22": {
+   "speaker": "martin",
+   "mood": "normal",
+   "place": "boathouse",
+   "en": "I plan to put her on the noon train to her relatives. Once Daniel leaves, everything will end well.",
+   "th": "ผมตั้งใจว่าจะส่งเธอขึ้นรถไฟรอบเที่ยงไปบ้านญาติของเธอ พอแดเนียลกลับไปทุกอย่างก็จะจบลงด้วยดี",
+   "lock": true,
+   "clues": [
+    "c_l_train"
+   ],
+   "options": [
+    {
+     "en": "Let's open the door and check on Lily.",
+     "th": "เปิดประตูไปดูลิลลี่กันเถอะ",
+     "next": "lily_24"
+    }
+   ]
+  },
+  "lily_23": {
+   "speaker": "martin",
+   "mood": "angry",
+   "place": "boathouse",
+   "en": "Stop right there, young man! If she wanted to talk to you, she wouldn't be hiding like this!",
+   "th": "หยุดอยู่ตรงนั้นเลยนะพ่อหนุ่ม! ถ้าเธออยากคุยกับคุณ เธอคงไม่ออกมาซ่อนตัวแบบนี้หรอก!",
+   "lock": true,
+   "clues": [],
+   "options": [
+    {
+     "en": "Daniel, calm down. You must respect Lily's choice.",
+     "th": "แดเนียล ใจเย็นๆ คุณต้องเคารพการตัดสินใจของลิลลี่",
+     "next": "lily_25"
+    },
+    {
+     "en": "Let's open the door so you two can talk with me here.",
+     "th": "เปิดประตูให้ทั้งสองคนคุยกันต่อหน้าผมเถอะ",
+     "next": "lily_26"
+    }
+   ]
+  },
+  "lily_24": {
+   "speaker": "martin",
+   "mood": "happy",
+   "place": "boathouse",
+   "en": "You see? She's sitting inside, sipping hot tea, safe and sound. Now it's up to you how to close this case.",
+   "th": "เห็นไหมครับ เธอนั่งจิบชาร้อนอยู่ข้างในอย่างปลอดภัย... ตอนนี้ขึ้นอยู่กับคุณนักสืบแล้วครับว่าจะปิดคดียังไง",
+   "lock": true,
+   "clues": [
+    "c_l_safe"
+   ],
+   "options": [
+    {
+     "en": "Daniel should go home. Let's help Lily get to the train.",
+     "th": "ให้แดเนียลกลับบ้านไป แล้วช่วยกันส่งลิลลี่ขึ้นรถไฟ",
+     "next": "lily_25"
+    },
+    {
+     "en": "Let's call Daniel and talk this out together.",
+     "th": "เรียกแดเนียลมาคุยเคลียร์กันตรงนี้ด้วยกัน",
+     "next": "lily_26"
+    },
+    {
+     "en": "I'll close the case. Nothing bad happened, and it stays a secret.",
+     "th": "ผมจะปิดคดีว่าไม่พบเหตุร้าย และเก็บเรื่องนี้เป็นความลับ",
+     "next": "lily_27"
+    }
+   ]
+  },
+  "lily_25": {
+   "speaker": "martin",
+   "mood": "happy",
+   "place": "porch",
+   "en": "Daniel has driven home, and Lily got on the train safely. Thank you for understanding, Detective.",
+   "th": "แดเนียลยอมขับรถกลับไปแล้วครับ ส่วนลิลลี่ก็ขึ้นรถไฟไปอย่างปลอดภัย... ขอบคุณมากนะคุณนักสืบที่เข้าใจ",
+   "lock": true,
+   "clues": [],
+   "ending": true,
+   "end_title": "ฉากจบที่ 1: เริ่มต้นใหม่",
+   "end_text": "ลิลลี่ขึ้นรถไฟไปบ้านญาติอย่างปลอดภัย ส่วนแดเนียลยอมขับรถกลับบ้าน คุณช่วยให้เธอได้เริ่มต้นใหม่"
+  },
+  "lily_26": {
+   "speaker": "daniel",
+   "mood": "sad",
+   "place": "lake",
+   "en": "I understand now. I won't chase her anymore. Sorry for being rude this morning, sir.",
+   "th": "ผมเข้าใจแล้ว... ผมจะไม่ตามตื๊อเธออีก ขอโทษด้วยนะลุงที่เสียมารยาทเมื่อเช้า",
+   "lock": true,
+   "clues": [],
+   "ending": true,
+   "end_title": "ฉากจบที่ 2: เคลียร์ใจต่อหน้า",
+   "end_text": "ลิลลี่กับแดเนียลได้คุยกันต่อหน้าคุณ แดเนียลยอมรับการตัดสินใจของเธอ และขอโทษลุงมาร์ติน"
+  },
+  "lily_27": {
+   "speaker": "martin",
+   "mood": "happy",
+   "place": "lake",
+   "en": "Sometimes the best truth is letting someone rest quietly for a while. Come back for tea anytime.",
+   "th": "บางครั้งความจริงที่ดีที่สุด ก็คือการปล่อยให้คนที่อยากพักได้อยู่เงียบๆ สักพัก... ไว้แวะมาดื่มชาที่นี่อีกนะครับ",
+   "lock": true,
+   "clues": [],
+   "ending": true,
+   "end_title": "ฉากจบที่ 3: ความลับริมทะเลสาบ",
+   "end_text": "คุณปิดคดีว่าไม่พบเหตุร้าย ลิลลี่ได้พักใจเงียบๆ ที่ริมทะเลสาบ และความลับนี้อยู่กับคุณและลุงมาร์ติน"
+  }
+ }
+}
