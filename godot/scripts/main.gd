@@ -6,7 +6,6 @@ extends Control
 const LIMIT_START := 15.0
 const LIMIT_STEP := 5.0
 const LIMIT_MAX := 30.0
-const RETRY_PAUSE := 1.8
 const SHOW_TYPE_AFTER := 3
 
 const C_INK := Color("2b2118")
@@ -447,7 +446,7 @@ func _load_i18n() -> void:
 		if d is Dictionary:
 			i18n = d
 ## เปลี่ยนเลขนี้ทุกครั้งที่อัปเดตเกม
-const VERSION := "v1.4.2 · 2026-12-16"
+const VERSION := "v1.5.0 · 2026-12-16"
 
 var menu_card: PanelContainer
 var story_card: PanelContainer
@@ -750,7 +749,7 @@ func _open_story(s: Dictionary) -> void:
 	var ml := _label(mt, 18, C_MUTED, font_bold)
 	ml.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(ml)
-	v.add_child(_label(T("วิธีเล่น: ตัวละครพูดภาษาอังกฤษ แล้วไมค์จะเปิดเอง อ่านประโยคที่อยากตอบให้ครบทุกคำ พูดครบแล้วไปต่อเอง · แตะการ์ดคำตอบเพื่อฟังวิธีออกเสียงได้ · เปิด \"สมุดเบาะแส\" ดูสิ่งที่รู้มาแล้ว"), 19, C_MUTED))
+	v.add_child(_label(T("วิธีเล่น: ตัวละครพูดภาษาอังกฤษ แล้วกด \"เริ่มพูด\" ทุกครั้งก่อนพูด อ่านประโยคที่อยากตอบให้ครบทุกคำ พูดครบแล้วไปต่อเอง · แตะการ์ดคำตอบเพื่อฟังวิธีออกเสียงได้ · เปิด \"สมุดเบาะแส\" ดูสิ่งที่รู้มาแล้ว"), 19, C_MUTED))
 	var back := _button(T("‹ กลับเมนู"), _show_menu, Color("8c7b6b"), 20)
 	back.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	v.add_child(back)
@@ -1015,9 +1014,8 @@ func _present_options() -> void:
 	phase = "choose"
 	mic_btn.disabled = false
 	if web and has_sr:
-		get_tree().create_timer(0.35).timeout.connect(func():
-			if phase == "choose":
-				_start_listening())
+		# ต้องกด "เริ่มพูด" เองทุกครั้ง ไมค์ไม่เปิดเอง
+		hint_label.text = T("กด \"เริ่มพูด\" แล้วพูดประโยคที่เลือก")
 	else:
 		hint_label.text = T("พิมพ์ประโยคที่อยากตอบ แล้วกดส่ง")
 		type_row.visible = true
@@ -1158,10 +1156,34 @@ func _on_mic() -> void:
 		hint_label.text = T("กำลังตรวจ...")
 		return
 	if phase == "choose":
+		if web and bool(_js("SEA.isBrave()")):
+			_brave_warning()
+			return
 		if web and has_sr:
 			_start_listening()
 		else:
 			_show_typing()
+
+
+# Brave มีตัวฟังเสียงแต่ใช้งานไม่ได้จริง (ขึ้น network error) เลยบอกให้เปลี่ยนเบราว์เซอร์
+func _brave_warning() -> void:
+	hint_label.text = T("เบราว์เซอร์นี้ไม่รองรับการฟังเสียง ใช้ Edge, Chrome หรือ Safari แทน")
+	type_row.visible = true
+	call_deferred("_layout")
+	_overlay(func(v: VBoxContainer, dim: Control):
+		var t := _label(T("ไม่รองรับเบราว์เซอร์ Brave"), 34, C_BAD, font_title)
+		t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		v.add_child(t)
+		v.add_child(_label(T("Brave ปิดระบบฟังเสียงพูดไว้ เกมเลยฟังเสียงของคุณไม่ได้ กรุณาเปิดเกมนี้ใน Edge, Chrome หรือ Safari แทน ระหว่างนี้พิมพ์คำตอบในช่องด้านล่างแทนการพูดได้"), 22, C_INK))
+		var b := _button(T("ตกลง"), _close_brave.bind(dim), C_ACCENT, 26)
+		v.add_child(b)
+		b.call_deferred("grab_focus"))
+
+
+func _close_brave(dim: Control) -> void:
+	dim.queue_free()
+	type_input.grab_focus()
+	type_input.edit()
 
 
 func _start_listening() -> void:
@@ -1238,11 +1260,7 @@ func _failed(st: Dictionary) -> void:
 	if silent >= 2:
 		hint_label.text = T("กด \"เริ่มพูด\" เมื่อพร้อม")
 		return
-	hint_label.text = T("ยังไม่ครบ คำสีแดงคือคำที่ขาด เดี๋ยวไมค์เปิดใหม่ (ได้เวลาเพิ่มเป็น %d วินาที)") % int(limit)
-	var id := cur_id
-	get_tree().create_timer(RETRY_PAUSE).timeout.connect(func():
-		if cur_id == id and phase == "choose":
-			_start_listening())
+	hint_label.text = T("ยังไม่ครบ คำสีแดงคือคำที่ขาด กด \"เริ่มพูด\" เพื่อลองใหม่ (ได้เวลาเพิ่มเป็น %d วินาที)") % int(limit)
 
 
 func _show_typing() -> void:
@@ -1437,6 +1455,11 @@ func _overlay(build: Callable) -> Control:
 	dim.color = Color(0.05, 0.07, 0.12, 0.72)
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
 	overlay_layer.add_child(dim)
+	if web and clip_on:
+		_js("SEA.setClipVisible(false)")
+		dim.tree_exiting.connect(func():
+			if clip_on and overlay_layer.get_child_count() <= 1:
+				_js("SEA.setClipVisible(true)"))
 	var sc := ScrollContainer.new()
 	sc.set_anchors_preset(Control.PRESET_FULL_RECT)
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED

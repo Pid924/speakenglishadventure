@@ -589,11 +589,6 @@
   "de": "aus",
   "nl": "uit"
  },
- "วิธีเล่น: ตัวละครพูดภาษาอังกฤษ แล้วไมค์จะเปิดเอง อ่านประโยคที่อยากตอบให้ครบทุกคำ พูดครบแล้วไปต่อเอง · แตะการ์ดคำตอบเพื่อฟังวิธีออกเสียงได้ · เปิด \"สมุดเบาะแส\" ดูสิ่งที่รู้มาแล้ว": {
-  "en": "How to play: a character speaks English, then the mic opens by itself. Read the answer you want, every word. Once it's complete the story goes on · Tap an answer card to hear how to say it · Open the \"clue notebook\" to see what you know",
-  "de": "So geht's: Eine Figur spricht Englisch, dann öffnet sich das Mikro von selbst. Lies die gewünschte Antwort vollständig vor. Wenn alles stimmt, geht es weiter · Tippe auf eine Antwortkarte, um die Aussprache zu hören · Im \"Hinweisbuch\" siehst du, was du schon weißt",
-  "nl": "Zo speel je: een personage spreekt Engels, daarna gaat de microfoon vanzelf aan. Lees het antwoord dat je kiest helemaal voor. Is het compleet, dan gaat het verhaal verder · Tik op een antwoordkaart om de uitspraak te horen · Open \"aanwijzingen\" om te zien wat je al weet"
- },
  "‹ กลับเมนู": {
   "en": "‹ Back to menu",
   "de": "‹ Zurück zum Menü",
@@ -698,11 +693,6 @@
   "en": "Press \"Speak\" when you're ready",
   "de": "Drück \"Sprechen\", wenn du bereit bist",
   "nl": "Druk op \"Spreken\" als je klaar bent"
- },
- "ยังไม่ครบ คำสีแดงคือคำที่ขาด เดี๋ยวไมค์เปิดใหม่ (ได้เวลาเพิ่มเป็น %d วินาที)": {
-  "en": "Not complete yet. Red words are missing. The mic opens again soon (now %d seconds)",
-  "de": "Noch nicht vollständig. Rote Wörter fehlen. Das Mikro öffnet gleich wieder (jetzt %d Sekunden)",
-  "nl": "Nog niet compleet. Rode woorden ontbreken. De microfoon gaat zo weer aan (nu %d seconden)"
  },
  "ยังไม่ครบ คำสีแดงคือคำที่ขาด": {
   "en": "Not complete yet. Red words are missing",
@@ -1368,5 +1358,40 @@
   "en": "Couldn't reach speech recognition. Press \"Speak\" to try again, or type instead",
   "de": "Spracherkennung nicht erreichbar. Drück \"Sprechen\" für einen neuen Versuch oder tippe",
   "nl": "Spraakherkenning niet bereikbaar. Druk op \"Spreken\" om het opnieuw te proberen, of typ"
+ },
+ "วิธีเล่น: ตัวละครพูดภาษาอังกฤษ แล้วกด \"เริ่มพูด\" ทุกครั้งก่อนพูด อ่านประโยคที่อยากตอบให้ครบทุกคำ พูดครบแล้วไปต่อเอง · แตะการ์ดคำตอบเพื่อฟังวิธีออกเสียงได้ · เปิด \"สมุดเบาะแส\" ดูสิ่งที่รู้มาแล้ว": {
+  "en": "How to play: a character speaks English, then press \"Speak\" every time before you talk. Read the answer you want, every word. Once it's complete the story goes on · Tap an answer card to hear how to say it · Open the \"clue notebook\" to see what you know",
+  "de": "So geht's: Eine Figur spricht Englisch, dann drückst du jedes Mal \"Sprechen\", bevor du redest. Lies die gewünschte Antwort vollständig vor. Wenn alles stimmt, geht es weiter · Tippe auf eine Antwortkarte, um die Aussprache zu hören · Im \"Hinweisbuch\" siehst du, was du schon weißt",
+  "nl": "Zo speel je: een personage spreekt Engels, druk daarna elke keer op \"Spreken\" voordat je praat. Lees het antwoord dat je kiest helemaal voor. Is het compleet, dan gaat het verhaal verder · Tik op een antwoordkaart om de uitspraak te horen · Open \"aanwijzingen\" om te zien wat je al weet"
+ },
+ "กด \"เริ่มพูด\" แล้วพูดประโยคที่เลือก": {
+  "en": "Press \"Speak\", then say the sentence you chose",
+  "de": "Drück \"Sprechen\" und sag den gewählten Satz",
+  "nl": "Druk op \"Spreken\" en zeg de zin die je kiest"
+ },
+ "ยังไม่ครบ คำสีแดงคือคำที่ขาด กด \"เริ่มพูด\" เพื่อลองใหม่ (ได้เวลาเพิ่มเป็น %d วินาที)": {
+  "en": "Not complete yet. Red words are missing. Press \"Speak\" to try again (now %d seconds)",
+  "de": "Noch nicht vollständig. Rote Wörter fehlen. Drück \"Sprechen\" für einen neuen Versuch (jetzt %d Sekunden)",
+  "nl": "Nog niet compleet. Rode woorden ontbreken. Druk op \"Spreken\" om het opnieuw te proberen (nu %d seconden)"
+ },
+ "ไม่รองรับเบราว์เซอร์ Brave": {
+  "en": "Brave is not supported",
+  "de": "Brave wird nicht unterstützt",
+  "nl": "Brave wordt niet ondersteund"
+ },
+ "ตกลง": {
+  "en": "OK",
+  "de": "OK",
+  "nl": "Oké"
+ },
+ "เบราว์เซอร์นี้ไม่รองรับการฟังเสียง ใช้ Edge, Chrome หรือ Safari แทน": {
+  "en": "This browser can't listen to your voice. Use Edge, Chrome or Safari instead",
+  "de": "Dieser Browser kann deine Stimme nicht hören. Nimm stattdessen Edge, Chrome oder Safari",
+  "nl": "Deze browser kan je stem niet horen. Gebruik Edge, Chrome of Safari"
+ },
+ "Brave ปิดระบบฟังเสียงพูดไว้ เกมเลยฟังเสียงของคุณไม่ได้ กรุณาเปิดเกมนี้ใน Edge, Chrome หรือ Safari แทน ระหว่างนี้พิมพ์คำตอบในช่องด้านล่างแทนการพูดได้": {
+  "en": "Brave blocks speech recognition, so the game can't hear you. Please open this game in Edge, Chrome or Safari. For now, you can type your answers in the box below.",
+  "de": "Brave blockiert die Spracherkennung, deshalb kann dich das Spiel nicht hören. Bitte öffne das Spiel in Edge, Chrome oder Safari. Bis dahin kannst du deine Antworten unten eintippen.",
+  "nl": "Brave blokkeert spraakherkenning, dus het spel kan je niet horen. Open dit spel in Edge, Chrome of Safari. Tot die tijd kun je je antwoorden hieronder typen."
  }
 }

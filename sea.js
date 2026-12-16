@@ -341,6 +341,11 @@
     if (!box || box.style.display === "none") return;
     setRect(nx, ny, nw, nh);
   }
+  // ซ่อน/โชว์คลิปชั่วคราว (ตอนเปิดหน้าต่างซ้อนบนเกม เพราะวิดีโออยู่ชั้นบนสุด)
+  function setClipVisible(on) {
+    if (!box || vidState === "none" || vidState === "failed") return;
+    box.style.display = on ? "block" : "none";
+  }
   function stopClip() {
     vidState = "none";
     if (vid) { try { vid.pause(); } catch (e) {} }
@@ -355,6 +360,7 @@
 
   window.SEA = {
     hasSR: function () { return !!SR; },
+    isBrave: function () { return !!(navigator.brave && typeof navigator.brave.isBrave === "function"); },
     canSpeak: function () { return canSpeak; },
     speak: speak,
     stopSpeak: stopSpeak,
@@ -371,6 +377,7 @@
     playClip: playClip,
     stopClip: stopClip,
     placeClip: placeClip,
+    setClipVisible: setClipVisible,
     openPage: function (url) { window.open(url, "_blank"); },
     replayClip: replayClip,
     clipState: function () { return vidState; },
