@@ -258,51 +258,97 @@
       })(1);
     });
   }
-  var vid = null, box = null, vidState = "none";
+  // ใช้ <video> ตัวเดียวตลอดเกม และ "ปลดล็อก" ตอนผู้เล่นแตะจอครั้งแรก
+  // (iPhone/มือถือไม่ยอมเล่นวิดีโอมีเสียงเอง ถ้าไม่เคยเล่นจากการแตะจอมาก่อน)
+  var BLANK = "data:video/mp4;base64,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";
+  var vid = null, box = null, vidState = "none", unlocked = false, fallbackText = null;
+  function ensureVideo() {
+    if (vid) return;
+    box = document.createElement("div");
+    box.style.cssText = "position:fixed;z-index:5;overflow:hidden;border-radius:18px;background:#111;pointer-events:none;box-shadow:0 10px 40px rgba(0,0,0,.45);display:none;left:0;top:0;width:1px;height:1px;";
+    vid = document.createElement("video");
+    vid.playsInline = true; vid.setAttribute("playsinline", ""); vid.setAttribute("webkit-playsinline", "");
+    vid.preload = "auto";
+    vid.style.cssText = "display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%;";
+    box.appendChild(vid);
+    document.body.appendChild(box);
+    vid.onended = function () {
+      if (vidState !== "playing") return;
+      if (qi + 1 < queue.length) { qi++; startPart(); } else vidState = "ended";
+    };
+    vid.onerror = function () { if (vidState === "playing") failClip(); };
+  }
+  function unlock() {
+    if (unlocked) return;
+    unlocked = true;
+    ensureVideo();
+    if (vidState !== "none") return;
+    try {
+      vid.muted = true;
+      vid.src = BLANK;
+      var p = vid.play();
+      var done = function () { if (vidState === "none") { try { vid.pause(); } catch (e) {} } vid.muted = false; };
+      if (p && p.then) p.then(done, done); else done();
+    } catch (e) {}
+  }
+  ["pointerdown", "touchend", "keydown", "click"].forEach(function (ev) { window.addEventListener(ev, unlock, { capture: true, passive: true }); });
   function rectFor(nx, ny, nw, nh) {
     var canvas = document.querySelector("canvas");
     var r = canvas ? canvas.getBoundingClientRect() : { left: 0, top: 0, width: innerWidth, height: innerHeight };
     return "left:" + (r.left + nx * r.width) + "px;top:" + (r.top + ny * r.height) + "px;width:" + (nw * r.width) + "px;height:" + (nh * r.height) + "px;";
   }
+  function setRect(nx, ny, nw, nh) {
+    box.style.cssText = box.style.cssText.replace(/left:[^;]*;top:[^;]*;width:[^;]*;height:[^;]*;?/, "") + rectFor(nx, ny, nw, nh);
+  }
+  // เล่นไม่ได้เลย: ให้เกมกลับไปใช้ตัวละครวาด + เสียงอ่าน
+  function failClip() {
+    vidState = "failed";
+    box.style.display = "none";
+  }
   var queue = [], qi = 0;
   function startPart() {
+    vid.muted = false;
     vid.src = CLIP_BASE + queue[qi] + ".mp4";
     vidState = "playing";
     var p = vid.play();
-    if (p && p.catch) p.catch(function () { vidState = "ended"; });
+    if (p && p.catch) p.catch(function (err) {
+      if (vidState !== "playing") return;
+      if (err && err.name === "NotAllowedError") {
+        // เบราว์เซอร์ไม่ยอมเล่นแบบมีเสียง: เล่นแบบปิดเสียงแล้วให้เสียงอ่านพูดแทน
+        vid.muted = true;
+        var p2 = vid.play();
+        if (fallbackText) speak(fallbackText.text, fallbackText.gender, fallbackText.rate);
+        if (p2 && p2.catch) p2.catch(function () { if (vidState === "playing") failClip(); });
+      } else if (!err || err.name !== "AbortError") {
+        failClip();
+      }
+    });
   }
-  function playClip(id, nx, ny, nw, nh) {
+  function playClip(id, nx, ny, nw, nh, text, gender, rate) {
     stopClip();
     if (!clips[id]) return false;
+    ensureVideo();
+    fallbackText = text ? { text: text, gender: gender, rate: rate } : null;
     queue = parts[id] && parts[id].length ? parts[id].slice() : [id];
     qi = 0;
-    box = document.createElement("div");
-    box.style.cssText = "position:fixed;z-index:5;overflow:hidden;border-radius:18px;background:#111;pointer-events:none;box-shadow:0 10px 40px rgba(0,0,0,.45);" + rectFor(nx, ny, nw, nh);
-    vid = document.createElement("video");
-    vid.playsInline = true; vid.setAttribute("playsinline", "");
-    vid.style.cssText = "display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%;";
-    box.appendChild(vid);
-    document.body.appendChild(box);
-    vid.onended = function () {
-      if (qi + 1 < queue.length) { qi++; startPart(); } else vidState = "ended";
-    };
-    vid.onerror = function () { vidState = "ended"; };
+    setRect(nx, ny, nw, nh);
+    box.style.display = "block";
     startPart();
     return true;
   }
   function placeClip(nx, ny, nw, nh) {
-    if (!box) return;
-    box.style.cssText = box.style.cssText.replace(/left:[^;]*;top:[^;]*;width:[^;]*;height:[^;]*;?/, "") + rectFor(nx, ny, nw, nh);
+    if (!box || box.style.display === "none") return;
+    setRect(nx, ny, nw, nh);
   }
   function stopClip() {
+    vidState = "none";
     if (vid) { try { vid.pause(); } catch (e) {} }
-    if (box) box.remove();
-    vid = null; box = null; vidState = "none";
+    if (box) box.style.display = "none";
   }
   function replayClip() {
-    if (!vid) return false;
+    if (!vid || box.style.display === "none") return false;
     if (qi !== 0) { qi = 0; startPart(); }
-    else { vid.currentTime = 0; vidState = "playing"; vid.play(); }
+    else { vid.currentTime = 0; vidState = "playing"; var p = vid.play(); if (p && p.catch) p.catch(function () {}); }
     return true;
   }
 

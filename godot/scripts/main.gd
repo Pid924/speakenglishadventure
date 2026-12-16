@@ -106,12 +106,20 @@ func _ready() -> void:
 	_probe_clips()
 
 
+# เช็กว่ามีคลิปไหนบ้าง ทุกเรื่องตั้งแต่เปิดเกม จะได้พร้อมก่อนกดเริ่ม
 func _probe_clips() -> void:
-	if web:
-		var ids: Array = []
-		for id in story.nodes:
-			ids.append(id)
-		_js("SEA.probe(%s)" % JSON.stringify(JSON.stringify(ids)))
+	if not web:
+		return
+	var ids: Array = []
+	for s in STORIES:
+		var f := FileAccess.open(s["file"], FileAccess.READ)
+		if f == null:
+			continue
+		var d = JSON.parse_string(f.get_as_text())
+		if d is Dictionary:
+			for id in d["nodes"]:
+				ids.append(id)
+	_js("SEA.probe(%s)" % JSON.stringify(JSON.stringify(ids)))
 
 
 func _js(code: String):
@@ -439,7 +447,7 @@ func _load_i18n() -> void:
 		if d is Dictionary:
 			i18n = d
 ## เปลี่ยนเลขนี้ทุกครั้งที่อัปเดตเกม
-const VERSION := "v1.4.0 · 2026-12-15"
+const VERSION := "v1.4.1 · 2026-12-16"
 
 var menu_card: PanelContainer
 var story_card: PanelContainer
@@ -722,7 +730,6 @@ func _open_story(s: Dictionary) -> void:
 	if s["id"] != cur_story.get("id", ""):
 		cur_story = s
 		story.load_story(s["file"])
-		_probe_clips()
 	var key := Control.new()
 	key.set_script(load("res://scripts/key_icon.gd"))
 	key.kind = s["icon"]
@@ -947,7 +954,8 @@ func _say_line() -> void:
 	clip_on = false
 	if web and bool(_js("SEA.hasClip(%s)" % _q(cur_id))):
 		var r := _clip_rect()
-		clip_on = bool(_js("SEA.playClip(%s,%f,%f,%f,%f)" % [_q(cur_id), r.position.x, r.position.y, r.size.x, r.size.y]))
+		clip_on = bool(_js("SEA.playClip(%s,%f,%f,%f,%f,%s,%s,%f)" % [_q(cur_id), r.position.x, r.position.y, r.size.x, r.size.y,
+			_q(n["en"]), _q(story.character(cur_speaker)["gender"]), 0.78 if slow else 0.95]))
 	if clip_on:
 		person.visible = false
 		speak_wait = 0.5
@@ -1309,7 +1317,17 @@ func _process(delta: float) -> void:
 			var busy := false
 			if web:
 				if clip_on:
-					busy = str(_js("SEA.clipState()")) == "playing"
+					var cs := str(_js("SEA.clipState()"))
+					if cs == "failed":
+						# เล่นคลิปไม่ได้: กลับไปใช้ตัวละครวาด + เสียงอ่าน
+						clip_on = false
+						person.visible = true
+						var n: Dictionary = story.node(cur_id)
+						_speak(n["en"], story.character(cur_speaker)["gender"])
+						speak_wait = 0.4
+						busy = true
+					else:
+						busy = cs == "playing" or bool(_js("SEA.isSpeaking()"))
 				else:
 					busy = bool(_js("SEA.isSpeaking()"))
 			person.talking = busy if web else speak_wait > 0.0
