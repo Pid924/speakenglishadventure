@@ -1363,5 +1363,10 @@
   "en": "Lily, a 22-year-old student, has vanished from a lakeside guesthouse, but her bag and phone are still in her room. Talk to Uncle Martin, Clara and Daniel, collect clues, and decide how to close the case.",
   "de": "Lily, eine 22-jährige Studentin, ist aus einem Gästehaus am See verschwunden, aber Tasche und Handy liegen noch in ihrem Zimmer. Sprich mit Onkel Martin, Clara und Daniel, sammle Hinweise und entscheide, wie du den Fall abschließt.",
   "nl": "Lily, een studente van 22, is verdwenen uit een gastenverblijf aan het meer, maar haar tas en telefoon liggen nog in haar kamer. Praat met oom Martin, Clara en Daniel, verzamel aanwijzingen en beslis hoe je de zaak afsluit."
+ },
+ "ต่อระบบฟังเสียงไม่ได้ กด \"เริ่มพูด\" ลองใหม่ หรือพิมพ์แทน": {
+  "en": "Couldn't reach speech recognition. Press \"Speak\" to try again, or type instead",
+  "de": "Spracherkennung nicht erreichbar. Drück \"Sprechen\" für einen neuen Versuch oder tippe",
+  "nl": "Spraakherkenning niet bereikbaar. Druk op \"Spreken\" om het opnieuw te proberen, of typ"
  }
 }

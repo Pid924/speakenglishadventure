@@ -447,7 +447,7 @@ func _load_i18n() -> void:
 		if d is Dictionary:
 			i18n = d
 ## เปลี่ยนเลขนี้ทุกครั้งที่อัปเดตเกม
-const VERSION := "v1.4.1 · 2026-12-16"
+const VERSION := "v1.4.2 · 2026-12-16"
 
 var menu_card: PanelContainer
 var story_card: PanelContainer
@@ -1206,10 +1206,12 @@ func _poll_mic() -> void:
 		"error":
 			_set_mic_ui(false)
 			phase = "choose"
+			heard_label.text = ""
+			mic_bar.value = 0.0
 			var msg := T("ไมค์มีปัญหา ลองใหม่ หรือพิมพ์แทน")
 			match str(st.get("msg", "")):
 				"denied": msg = T("ไม่ได้รับอนุญาตให้ใช้ไมค์ พิมพ์คำตอบแทนได้")
-				"network": msg = T("ระบบฟังเสียงต้องใช้อินเทอร์เน็ต ลองใหม่อีกครั้ง")
+				"network": msg = T("ต่อระบบฟังเสียงไม่ได้ กด \"เริ่มพูด\" ลองใหม่ หรือพิมพ์แทน")
 				"nomic": msg = T("ไม่พบไมโครโฟน พิมพ์คำตอบแทนได้")
 			hint_label.text = msg
 			type_row.visible = true

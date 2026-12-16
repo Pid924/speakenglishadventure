@@ -163,7 +163,8 @@
     rec.onerror = function (e) {
       if (!mic) return;
       if (e.error === "not-allowed" || e.error === "service-not-allowed") mic.fatal = "denied";
-      else if (e.error === "network") mic.fatal = "network";
+      // "network" มักเป็นชั่วคราว (บริการฟังเสียงของเบราว์เซอร์หลุด): ลองต่อใหม่เองก่อน 3 ครั้ง
+      else if (e.error === "network") { if (++mic.netFails > 3) mic.fatal = "network"; }
       else if (e.error === "audio-capture") mic.fatal = "nomic";
     };
     rec.onstart = function () { if (mic) mic.active = true; };
@@ -174,7 +175,7 @@
       if (mic.fatal) { var m = mic.fatal; end("error"); st.msg = m; return; }
       if (mic.stopping) { finish(); return; }
       if (++mic.restarts > 200) { finish(); return; }
-      setTimeout(restart, 150);
+      setTimeout(restart, mic.netFails ? 600 : 150);
     };
   }
   function restart(tries) {
@@ -212,7 +213,7 @@
     if (!SR) { st.mode = "error"; st.msg = "nosr"; return false; }
     if (mic) end("idle");
     var opts = JSON.parse(optionsJson);
-    mic = { options: opts, done: [], session: "", stopping: false, fatal: null, restarts: 0, active: false, stopTimer: null, tick: null };
+    mic = { options: opts, done: [], session: "", stopping: false, fatal: null, restarts: 0, netFails: 0, active: false, stopTimer: null, tick: null };
     st = { mode: "listening", heard: "", marks: null, best: -1, left: limit, limit: limit, msg: "" };
     mic.deadline = Date.now() + limit * 1000;
     mic.tick = setInterval(function () {
