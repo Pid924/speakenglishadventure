@@ -21,7 +21,7 @@ const WALL := {
 }
 const LODGE := ["lobby", "room", "kitchen", "backdoor"]
 const OUTDOOR := ["porch", "lake", "boathouse"]
-const CALL := ["call_cafe", "call_park", "call_street", "call_tree", "call_home"]   # เรื่องที่ 3
+const CALL := ["call_cafe", "call_park", "call_street", "call_tree", "call_home", "call_porch", "call_living", "call_lake"]   # เรื่องที่ 3
 
 
 func set_place(p: String) -> void:
@@ -288,7 +288,7 @@ func _cloud(p: Vector2, u: float) -> void:
 
 
 # บ้านของเบน สองชั้นสีฟ้า · night = เปิดไฟตอนค่ำ มีเงาคุณปู่ตรงหน้าต่าง
-func _house(r: Rect2, u: float, night: bool) -> void:
+func _house(r: Rect2, u: float, night: bool, grandpa := true) -> void:
 	var wall := Color("8fb6d6") if not night else Color("58719a")
 	draw_colored_polygon(PackedVector2Array([r.position + Vector2(-24 * u, 0), Vector2(r.end.x + 24 * u, r.position.y), Vector2(r.position.x + r.size.x * 0.5, r.position.y - 110 * u)]), Color("a5533f") if not night else Color("5e3338"))
 	draw_rect(r, wall)
@@ -303,7 +303,7 @@ func _house(r: Rect2, u: float, night: bool) -> void:
 			var g := Rect2(r.position.x + r.size.x * (0.10 + col * 0.52), r.position.y + r.size.y * (0.10 + row * 0.46), r.size.x * 0.28, r.size.y * 0.27)
 			_box(g.grow(7 * u), Color("ffffff") if not night else Color("c9cfdf"), 3 * u)
 			draw_rect(g, glass)
-			if night and row == 1:
+			if night and row == 1 and grandpa:
 				# คุณปู่ตัวกลม เคราขาว
 				var c := Vector2(g.get_center().x, g.end.y)
 				var q := g.size.y / 100.0
@@ -386,8 +386,97 @@ func _draw_call(w: float, full_h: float, u: float, fy: float) -> void:
 				draw_line(top + Vector2(-14 * u, 0), e + Vector2(-14 * u, 0), Color("555b66"), 2 * u)
 				draw_line(top + Vector2(14 * u, 0), e + Vector2(14 * u, 0), Color("555b66"), 2 * u)
 				_box(Rect2(e.x - 22 * u, e.y, 44 * u, 8 * u), Color("3d6fb0"), 3 * u)
-		"call_street", "call_home":
-			var night := place == "call_home"
+		"call_living":
+			_grad(Rect2(0, 0, w, fy), Color("e9d9b6"), Color("dcc698"))
+			for i in int(w / (46 * u)) + 1:
+				draw_line(Vector2(i * 46 * u, 0), Vector2(i * 46 * u, fy), Color(1, 1, 1, 0.22), 9 * u)
+			_grad(Rect2(0, fy, w, full_h - fy), Color("a9774a"), Color("7d5430"))
+			draw_rect(Rect2(0, fy - 16 * u, w, 18 * u), Color("fbf5e6"))
+			# รูปคุณปู่ตกปลากับ Walter
+			var pf := Rect2(22 * u, fy * 0.20, 156 * u, 116 * u)
+			_box(pf, Color("8a5a2f"), 4 * u)
+			var pin := pf.grow(-10 * u)
+			_grad(pin, Color("aee0f2"), Color("5f9fc4"))
+			for k in 2:
+				var pc := pin.position + Vector2(pin.size.x * (0.30 + k * 0.42), pin.size.y)
+				var rr := (24.0 if k == 0 else 16.0) * u
+				draw_circle(pc + Vector2(0, -8 * u), rr, Color("4f7a5a") if k == 0 else Color("7d5f3c"))
+				draw_circle(pc + Vector2(0, -42 * u), 13 * u, Color("f3c7a8") if k == 0 else Color("d9a27c"))
+				if k == 0:
+					draw_colored_polygon(PackedVector2Array([pc + Vector2(-13, -42) * u, pc + Vector2(13, -42) * u, pc + Vector2(0, -14) * u]), Color("f7f5f0"))
+				else:
+					_box(Rect2(pc.x - 19 * u, pc.y - 54 * u, 38 * u, 6 * u), Color("b9a676"), 3 * u)
+					_box(Rect2(pc.x - 11 * u, pc.y - 64 * u, 22 * u, 12 * u), Color("b9a676"), 3 * u)
+			# หน้าต่าง + ชั้นหนังสือ
+			var lw := Rect2(w * 0.60, fy * 0.20, w * 0.30, fy * 0.36)
+			_box(lw.grow(9 * u), Color("fbf5e6"), 4 * u)
+			_grad(lw, Color("a8d8f0"), Color("dff0d2"))
+			_window_cross(lw, u, Color("fbf5e6"))
+			var bs := Rect2(14 * u, fy * 0.50, 170 * u, fy * 0.50)
+			_box(bs, Color("7b4f2a"), 5 * u)
+			for r in 3:
+				var sy := bs.position.y + (r + 1) * bs.size.y / 3 - 8 * u
+				draw_rect(Rect2(bs.position.x + 8 * u, bs.position.y + r * bs.size.y / 3 + 8 * u, bs.size.x - 16 * u, bs.size.y / 3 - 14 * u), Color("55351b"))
+				for i in 8:
+					var bk := (36.0 + (i * 13 + r * 7) % 20) * u
+					bk = min(bk, bs.size.y / 3 - 18 * u)
+					draw_rect(Rect2(bs.position.x + (14 + i * 18) * u, sy - bk, 15 * u, bk), [Color("c8553d"), Color("3d6fb0"), Color("e0b64a"), Color("5f9f58"), Color("8a4fc0")][(i + r * 2) % 5])
+			# โคมไฟตั้งพื้น
+			var fl := Vector2(w * 0.94, fy * 0.44)
+			draw_circle(fl, 80 * u, Color(1, 0.86, 0.5, 0.18))
+			draw_rect(Rect2(fl.x - 4 * u, fl.y, 8 * u, fy - fl.y), Color("6b4425"))
+			draw_colored_polygon(PackedVector2Array([fl + Vector2(-24, -30) * u, fl + Vector2(24, -30) * u, fl + Vector2(42, 24) * u, fl + Vector2(-42, 24) * u]), Color("ffe3a3"))
+			# เก้าอี้นวมหลังตัวละคร
+			var ac := focus.get_center().x
+			_box(Rect2(ac - 210 * u, fy - 270 * u, 420 * u, 300 * u), Color("a5533f"), 66 * u)
+			_box(Rect2(ac - 176 * u, fy - 240 * u, 352 * u, 250 * u), Color("bd6a52"), 50 * u)
+		"call_lake":
+			_grad(Rect2(0, 0, w, fy), Color("8fc9ea"), Color("fdeccf"))
+			_cloud(Vector2(w * 0.30, fy * 0.22), u)
+			_cloud(Vector2(w * 0.80, fy * 0.28), u)
+			var hz := fy * 0.58
+			draw_colored_polygon(PackedVector2Array([Vector2(0, hz), Vector2(w * 0.18, hz - 130 * u), Vector2(w * 0.40, hz)]), Color("8fb0c4"))
+			draw_colored_polygon(PackedVector2Array([Vector2(w * 0.28, hz), Vector2(w * 0.55, hz - 170 * u), Vector2(w * 0.86, hz)]), Color("7da2ba"))
+			draw_colored_polygon(PackedVector2Array([Vector2(w * 0.66, hz), Vector2(w * 0.88, hz - 120 * u), Vector2(w * 1.1, hz)]), Color("94b5c6"))
+			_grad(Rect2(0, hz, w, full_h - hz), Color("7fc0d8"), Color("2f7fa0"))
+			for i in 26:
+				var wy := hz + (14 + i * 15) * u
+				var wx := fposmod(i * 211.0 * u + sin(_t * 0.7 + i) * 22 * u, w)
+				_box(Rect2(wx, wy, (40 + i * 3) * u, 3 * u), Color(1, 1, 1, 0.35), 1.5 * u)
+			# ฝั่งหญ้า กระท่อมไม้ และรถกระบะสีเขียว
+			draw_colored_polygon(PackedVector2Array([Vector2(0, hz - 14 * u), Vector2(300 * u, hz - 6 * u), Vector2(350 * u, hz + 22 * u), Vector2(0, hz + 44 * u)]), Color("7fb562"))
+			var cb := Rect2(12 * u, hz - 118 * u, 140 * u, 116 * u)
+			draw_rect(cb, Color("9a6638"))
+			for i in 6:
+				draw_line(Vector2(cb.position.x, cb.position.y + i * 20 * u), Vector2(cb.end.x, cb.position.y + i * 20 * u), Color("6f4522"), 3 * u)
+			draw_colored_polygon(PackedVector2Array([cb.position + Vector2(-14, 4) * u, Vector2(cb.end.x + 14 * u, cb.position.y + 4 * u), Vector2(cb.get_center().x, cb.position.y - 58 * u)]), Color("5b3a22"))
+			_box(Rect2(cb.position.x + 18 * u, cb.position.y + 30 * u, 42 * u, 38 * u), Color("ffdf94"), 3 * u)
+			_box(Rect2(cb.position.x + 86 * u, cb.position.y + 40 * u, 36 * u, 76 * u), Color("5b3a22"), 3 * u)
+			for i in 3:
+				var pu := fposmod(_t * 0.35 + i * 0.33, 1.0)
+				draw_circle(cb.position + Vector2(106 + sin(_t + i) * 6, -50 - pu * 70) * u, (7 + pu * 13) * u, Color(1, 1, 1, 0.5 * (1.0 - pu)))
+			var tk := Vector2(172 * u, hz + 8 * u)
+			var gr := Color("3f7d4a")
+			_box(Rect2(tk.x, tk.y - 38 * u, 128 * u, 30 * u), gr, 6 * u)
+			_box(Rect2(tk.x + 58 * u, tk.y - 68 * u, 46 * u, 36 * u), gr, 8 * u)
+			_box(Rect2(tk.x + 65 * u, tk.y - 61 * u, 32 * u, 22 * u), Color("d8ecf7"), 4 * u)
+			for k in 2:
+				draw_circle(tk + Vector2(28 + k * 74, -6) * u, 14 * u, Color("26282c"))
+				draw_circle(tk + Vector2(28 + k * 74, -6) * u, 6 * u, Color("b9bdc4"))
+			# เรือพายลอยน้ำ
+			var bt := Vector2(w * 0.76, hz + 92 * u + sin(_t * 1.2) * 4 * u)
+			draw_colored_polygon(PackedVector2Array([bt + Vector2(-86, -16) * u, bt + Vector2(86, -16) * u, bt + Vector2(58, 18) * u, bt + Vector2(-58, 18) * u]), Color("c8553d"))
+			draw_line(bt + Vector2(-86, -16) * u, bt + Vector2(86, -16) * u, Color("f3e6c8"), 6 * u)
+			# ท่าน้ำไม้
+			_grad(Rect2(0, fy, w, full_h - fy), Color("b98a58"), Color("86592f"))
+			for i in int(w / (58 * u)) + 1:
+				draw_line(Vector2(i * 58 * u, fy), Vector2(i * 58 * u - 20 * u, full_h), Color(0.25, 0.14, 0.05, 0.35), 3 * u)
+			draw_rect(Rect2(0, fy - 6 * u, w, 12 * u), Color("9a6b3e"))
+			# คันเบ็ด
+			draw_line(Vector2(24 * u, fy + 60 * u), Vector2(120 * u, fy - 190 * u), Color("4a3420"), 5 * u, true)
+			draw_line(Vector2(120 * u, fy - 190 * u), Vector2(136 * u, fy - 30 * u), Color(1, 1, 1, 0.7), 1.5 * u)
+		"call_street", "call_home", "call_porch":
+			var night := place != "call_street"
 			_grad(Rect2(0, 0, w, fy), Color("2c3568") if night else Color("9ad3f0"), Color("e79a78") if night else Color("eef6ea"))
 			if night:
 				for i in 26:
@@ -398,9 +487,9 @@ func _draw_call(w: float, full_h: float, u: float, fy: float) -> void:
 			var leaf := Color("3f5f55") if night else Color("78b562")
 			_tree(Vector2(w * 0.47, fy - 10 * u), u, 1.35, leaf)
 			_tree(Vector2(w * 0.97, fy - 10 * u), u, 1.5, leaf)
-			_house(Rect2(26 * u, fy - 370 * u, min(w * 0.72, 350 * u), 360 * u), u, night)
+			_house(Rect2(26 * u, fy - 370 * u, min(w * 0.72, 350 * u), 360 * u), u, night, place == "call_home")
 			if w > 900 * u:
-				_house(Rect2(w * 0.60, fy - 330 * u, 330 * u, 320 * u), u * 0.95, false if not night else true)
+				_house(Rect2(w * 0.60, fy - 330 * u, 330 * u, 320 * u), u * 0.95, night, false)
 			draw_rect(Rect2(0, fy - 14 * u, w, 30 * u), leaf.darkened(0.12))
 			_fence(w, fy + 8 * u, u, Color("f7f7f4") if not night else Color("a9b0cc"))
 			_grad(Rect2(0, fy + 8 * u, w, full_h - fy), Color("cfcac0") if not night else Color("6d6d88"), Color("a8a297") if not night else Color("474861"))
@@ -546,13 +635,14 @@ func _draw_front(w: float, h: float, u: float) -> void:
 	var top := focus.position.y + focus.size.y * 0.80
 	var left := focus.position.x - 30 * u
 	var right := focus.end.x + 30 * u
-	if place in ["room", "backdoor", "lake", "boathouse", "porch", "call_park", "call_street", "call_tree", "call_home"]:
+	if place in ["room", "backdoor", "lake", "boathouse", "porch", "call_park", "call_street", "call_tree", "call_home", "call_porch", "call_lake"]:
 		return
 	var col := Color("6f4e37")
 	match place:
 		"lobby": col = Color("8b5a2b")
 		"kitchen": col = Color("a0703f")
 		"call_cafe": col = Color("b98352")
+		"call_living": col = Color("8a5a34")
 		"lina": col = Color("f2f2f2")
 		"cherry": col = Color("2f6f5e")
 		"jack": col = Color("8b6b4e")
@@ -589,6 +679,15 @@ func _draw_front(w: float, h: float, u: float) -> void:
 			_box(Rect2(left + 40 * u, top - 16 * u, 150 * u, 12 * u), Color("c9b38a"), 4 * u)
 			_box(Rect2(left + 60 * u, top - 46 * u, 40 * u, 30 * u), Color("ffffff"), 6 * u)
 			_box(Rect2(left + 120 * u, top - 36 * u, 50 * u, 20 * u), Color("d9a45a"), 8 * u)
+		"call_living":
+			# เค้กกับถ้วยชา
+			_box(Rect2(left + 24 * u, top - 20 * u, 136 * u, 9 * u), Color("ffffff"), 4 * u)
+			_box(Rect2(left + 44 * u, top - 70 * u, 96 * u, 50 * u), Color("8a4a2c"), 6 * u)
+			_box(Rect2(left + 44 * u, top - 76 * u, 96 * u, 18 * u), Color("fff1e0"), 8 * u)
+			for i in 3:
+				draw_circle(Vector2(left + (62 + i * 30) * u, top - 80 * u), 7 * u, Color("d8323c"))
+			_box(Rect2(right - 104 * u, top - 52 * u, 54 * u, 38 * u), Color("cfe3ee"), 12 * u)
+			draw_arc(Vector2(right - 48 * u, top - 34 * u), 10 * u, -PI / 2, PI / 2, 10, Color("cfe3ee"), 5 * u)
 		"call_cafe":
 			# กาแฟ มือถือ และรูปของเบน
 			_box(Rect2(left + 44 * u, top - 58 * u, 62 * u, 46 * u), Color("ffffff"), 12 * u)

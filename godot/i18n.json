@@ -1409,15 +1409,25 @@
   "de": "Bens Freundin, bemerkt alles, 10",
   "nl": "Bens vriendin, ziet alles, 10"
  },
+ "คุณปู่ของเบน อายุ 70": {
+  "en": "Ben's grandpa, 70",
+  "de": "Bens Opa, 70",
+  "nl": "Bens opa, 70"
+ },
+ "เพื่อนตกปลาของคุณปู่ อายุ 70": {
+  "en": "Grandpa's fishing friend, 70",
+  "de": "Opas Angelfreund, 70",
+  "nl": "Opa's visvriend, 70"
+ },
  "เพื่อนของเบน ขี้อาย ชอบหมากรุก อายุ 10": {
   "en": "Ben's friend, shy, loves chess, 10",
   "de": "Bens Freund, schüchtern, liebt Schach, 10",
   "nl": "Bens vriend, verlegen, gek op schaken, 10"
  },
- "มีคนโทรมาบอกว่าลักพาตัวเบนไป แต่พ่อแม่ไม่ยอมแจ้งตำรวจ": {
-  "en": "Someone called and said they had kidnapped Ben, but his parents won't call the police",
-  "de": "Jemand rief an und sagte, er habe Ben entführt, aber die Eltern rufen nicht die Polizei",
-  "nl": "Iemand belde en zei dat hij Ben had ontvoerd, maar zijn ouders bellen de politie niet"
+ "เบนหายตัวไป และมีสายโทรศัพท์แปลกๆ โทรมา แต่พ่อแม่ไม่ยอมแจ้งตำรวจ": {
+  "en": "Ben is missing and there was a strange phone call, but his parents won't call the police",
+  "de": "Ben ist verschwunden, und es gab einen seltsamen Anruf, aber die Eltern rufen nicht die Polizei",
+  "nl": "Ben is vermist en er was een vreemd telefoontje, maar zijn ouders bellen de politie niet"
  },
  "คนร้ายสั่งห้ามแจ้งตำรวจ แต่ไม่ได้เรียกร้องอะไรเลย": {
   "en": "The caller said no police, but he didn't ask for anything",
@@ -1529,10 +1539,50 @@
   "de": "Ben ist sicher in Walters Haus am See",
   "nl": "Ben is veilig in Walters huis aan het meer"
  },
- "ขอบคุณที่มานะคะคุณนักสืบ เบนหลานชายของฉันหายตัวไป! มีผู้ชายโทรมาบอกว่าลักพาตัวเขาไป แต่พ่อแม่ของเบนไม่ยอมแจ้งตำรวจค่ะ": {
-  "en": "Thank you for coming, Detective. My nephew Ben is gone! A man called and said he kidnapped him, but Ben's parents won't call the police.",
-  "de": "Danke, dass Sie gekommen sind, Detektiv. Mein Neffe Ben ist weg! Ein Mann rief an und sagte, er habe ihn entführt. Aber Bens Eltern rufen nicht die Polizei.",
-  "nl": "Bedankt voor je komst, rechercheur. Mijn neefje Ben is weg! Een man belde en zei dat hij hem had ontvoerd. Maar Bens ouders bellen de politie niet."
+ "คุณปู่บอกว่านอนหลับ ไม่ได้ยินสายโทรศัพท์ แต่กลับรู้ว่าคนโทรเสียงใจดี": {
+  "en": "Grandpa says he slept through the phone call, yet he knows the man had a kind voice",
+  "de": "Opa sagt, er habe den Anruf verschlafen, weiß aber, dass der Mann eine nette Stimme hatte",
+  "nl": "Opa zegt dat hij door het telefoontje heen sliep, maar weet dat de man een vriendelijke stem had"
+ },
+ "คุณปู่อ้างว่าไม่ได้เจอ Walter มานานแล้ว": {
+  "en": "Grandpa says he hasn't seen Walter for a long time",
+  "de": "Opa sagt, er habe Walter lange nicht gesehen",
+  "nl": "Opa zegt dat hij Walter al lang niet heeft gezien"
+ },
+ "Walter อ้างว่าอยู่บ้านริมทะเลสาบคนเดียว": {
+  "en": "Walter says he lives alone by the lake",
+  "de": "Walter sagt, er wohne allein am See",
+  "nl": "Walter zegt dat hij alleen aan het meer woont"
+ },
+ "บนโต๊ะของ Walter มีแพนเค้กสองจาน ทั้งที่บอกว่าอยู่คนเดียว": {
+  "en": "There are two plates of pancakes on Walter's table, but he says he lives alone",
+  "de": "Auf Walters Tisch stehen zwei Teller Pfannkuchen, obwohl er allein wohnen will",
+  "nl": "Op Walters tafel staan twee borden pannenkoeken, maar hij zegt dat hij alleen woont"
+ },
+ "รถกระบะเก่าสีเขียวเป็นของ Walter": {
+  "en": "The old green truck belongs to Walter",
+  "de": "Der alte grüne Pick-up gehört Walter",
+  "nl": "De oude groene pick-up is van Walter"
+ },
+ "Walter หลุดปากว่า George บอกว่าจะไม่มีใครเห็น": {
+  "en": "Walter let it slip that George said nobody would see them",
+  "de": "Walter verriet, dass George sagte, niemand würde sie sehen",
+  "nl": "Walter versprak zich: George zei dat niemand ze zou zien"
+ },
+ "คุณปู่ George ยอมรับต่อหน้าเราว่าเป็นความคิดของเขาเอง": {
+  "en": "Grandpa George admitted to us that it was all his idea",
+  "de": "Opa George gab vor uns zu, dass alles seine Idee war",
+  "nl": "Opa George gaf tegenover ons toe dat het allemaal zijn idee was"
+ },
+ "เบนคิดถึงพ่อแม่ และยังกลัวว่าพวกเขาจะทะเลาะกัน": {
+  "en": "Ben misses his parents and is afraid they are still fighting",
+  "de": "Ben vermisst seine Eltern und hat Angst, dass sie noch streiten",
+  "nl": "Ben mist zijn ouders en is bang dat ze nog steeds ruziën"
+ },
+ "ขอบคุณที่มานะคะคุณนักสืบ เบนหลานชายของฉันหายตัวไป! มีสายแปลกๆ โทรมา แต่พ่อแม่ของเขาไม่ยอมแจ้งตำรวจค่ะ": {
+  "en": "Thank you for coming, Detective. My nephew Ben is missing! We got a strange phone call, but his parents won't call the police.",
+  "de": "Danke, dass Sie gekommen sind, Detektiv. Mein Neffe Ben ist verschwunden! Wir bekamen einen seltsamen Anruf, aber seine Eltern rufen nicht die Polizei.",
+  "nl": "Bedankt voor je komst, rechercheur. Mijn neefje Ben is vermist! We kregen een vreemd telefoontje, maar zijn ouders bellen de politie niet."
  },
  "คนที่โทรมาพูดว่าอะไร": {
   "en": "What did the caller say?",
@@ -1549,10 +1599,10 @@
   "de": "Wer sind Bens Freunde?",
   "nl": "Wie zijn Bens vrienden?"
  },
- "เขาพูดว่า \"เบนอยู่กับเรา ห้ามแจ้งตำรวจ\" แล้วก็วางสายไป ไม่ได้เรียกเงินเลยสักบาท แปลกไหมคะ": {
-  "en": "He said, 'We have Ben. Don't call the police.' Then he hung up. He didn't ask for any money. Isn't that strange?",
-  "de": "Er sagte: \"Wir haben Ben. Rufen Sie nicht die Polizei.\" Dann legte er auf. Er wollte kein Geld. Ist das nicht seltsam?",
-  "nl": "Hij zei: \"We hebben Ben. Bel de politie niet.\" Toen hing hij op. Hij vroeg niet om geld. Is dat niet vreemd?"
+ "ผู้ชายคนนั้นบอกว่าเบนอยู่กับเขา แล้วสั่งห้ามเราแจ้งตำรวจ แต่เขาไม่ได้เรียกร้องอะไรเลย แปลกไหมคะ": {
+  "en": "The man said Ben was with him, and he told us not to call the police. But he didn't ask for anything. Isn't that strange?",
+  "de": "Der Mann sagte, Ben sei bei ihm, und wir sollten nicht die Polizei rufen. Aber er verlangte nichts. Ist das nicht seltsam?",
+  "nl": "De man zei dat Ben bij hem was en dat we de politie niet moesten bellen. Maar hij vroeg nergens om. Is dat niet vreemd?"
  },
  "มีใครอยู่ในบ้านของเบนบ้าง": {
   "en": "Who lives in Ben's house?",
@@ -1618,6 +1668,11 @@
   "en": "Max, please look for the driver at Ben's house.",
   "de": "Max, such bitte in Bens Haus nach dem Fahrer.",
   "nl": "Max, zoek alsjeblieft in Bens huis naar de chauffeur."
+ },
+ "ผมอยากคุยกับคุณปู่ George": {
+  "en": "I'd like to talk to Grandpa George.",
+  "de": "Ich möchte mit Opa George sprechen.",
+  "nl": "Ik wil graag met opa George praten."
  },
  "ผมจะกลับไปหาป้า Helen": {
   "en": "I'll go back to Aunt Helen.",
@@ -1719,6 +1774,11 @@
   "de": "Ich habe ihn gefunden! An der Wand hängt ein Foto. Opa George angelt mit dem Mann aus dem grünen Pick-up!",
   "nl": "Ik heb hem gevonden! Er hangt een foto aan de muur. Opa George vist met de man van de groene pick-up!"
  },
+ "คุณปู่ George ผู้ชายในรูปนี้คือใครครับ": {
+  "en": "Grandpa George, who is the man in this photo?",
+  "de": "Opa George, wer ist der Mann auf diesem Foto?",
+  "nl": "Opa George, wie is de man op deze foto?"
+ },
  "แม่ของเบนบอกหนูแล้วค่ะ! ผู้ชายที่โทรมาคือ Walter เพื่อนเก่าของคุณปู่ พวกเขารู้แล้วว่าใครทำค่ะคุณนักสืบ!": {
   "en": "Ben's mom told me! The man on the phone was Walter, Grandpa's old friend. They know who did it, Detective!",
   "de": "Bens Mutter hat es mir gesagt! Der Mann am Telefon war Walter, Opas alter Freund. Sie wissen, wer es war, Detektiv!",
@@ -1729,6 +1789,11 @@
   "de": "Warum holen seine Eltern Ben dann nicht nach Hause?",
   "nl": "Waarom halen zijn ouders Ben dan niet naar huis?"
  },
+ "ผมจะขับรถไปหา Walter ที่ทะเลสาบ": {
+  "en": "I'll drive to the lake and find Walter.",
+  "de": "Ich fahre zum See und suche Walter.",
+  "nl": "Ik rijd naar het meer en zoek Walter."
+ },
  "แย่แล้ว... ผมพูดมากไปใช่ไหมครับ มันเป็นความลับ ผมสัญญากับคุณปู่ George ไว้ว่าจะไม่บอกใคร": {
   "en": "Oh no... I said too much, didn't I? It's a secret. I promised Grandpa George I wouldn't tell anyone.",
   "de": "Oh nein ... ich habe zu viel gesagt, oder? Es ist ein Geheimnis. Ich habe Opa George versprochen, es niemandem zu sagen.",
@@ -1738,6 +1803,31 @@
   "en": "Do you have any news about Ben? I can't sleep at night. Please keep looking, Detective.",
   "de": "Haben Sie Neuigkeiten von Ben? Ich kann nachts nicht schlafen. Bitte suchen Sie weiter, Detektiv.",
   "nl": "Heb je nieuws over Ben? Ik kan 's nachts niet slapen. Blijf alsjeblieft zoeken, rechercheur."
+ },
+ "ถ้าคุณปู่หลับอยู่ แล้วรู้ได้ยังไงว่าเสียงเขาใจดี": {
+  "en": "If you were asleep, how do you know his voice was kind?",
+  "de": "Wenn Sie geschlafen haben, woher wissen Sie, dass seine Stimme nett war?",
+  "nl": "Als je sliep, hoe weet je dan dat zijn stem vriendelijk was?"
+ },
+ "คุณปู่ George ได้ยินสายโทรศัพท์นั้นไหมครับ": {
+  "en": "Grandpa George, did you hear the phone call?",
+  "de": "Opa George, haben Sie den Anruf gehört?",
+  "nl": "Opa George, heb je het telefoontje gehoord?"
+ },
+ "Walter ทำไมมีแพนเค้กสองจานล่ะครับ": {
+  "en": "Walter, why are there two plates of pancakes?",
+  "de": "Walter, warum stehen da zwei Teller Pfannkuchen?",
+  "nl": "Walter, waarom staan er twee borden pannenkoeken?"
+ },
+ "Walter รถกระบะสีเขียวคันนั้นของคุณใช่ไหม": {
+  "en": "Walter, is that your green truck?",
+  "de": "Walter, ist das Ihr grüner Pick-up?",
+  "nl": "Walter, is dat jouw groene pick-up?"
+ },
+ "Max เห็นเบนขึ้นรถของคุณเมื่อวันพฤหัส": {
+  "en": "Max saw Ben in your truck on Thursday.",
+  "de": "Max hat Ben am Donnerstag in Ihrem Pick-up gesehen.",
+  "nl": "Max zag Ben donderdag in jouw pick-up."
  },
  "คุณปู่... เล่าให้ผมฟังเรื่องหนึ่งครับ แต่ผมรับปากไว้แล้ว ผมบอกคุณนักสืบไม่ได้ ขอโทษนะครับ": {
   "en": "He... he told me something. But I gave him my word. I can't tell you, Detective. I'm sorry.",
@@ -1769,10 +1859,10 @@
   "de": "Noch nicht. Lassen Sie mich zuerst mit seinen Freunden reden.",
   "nl": "Nog niet. Laat me eerst met zijn vrienden praten."
  },
- "ก็ได้ครับ... คุณปู่ George บอกผมว่าเขาทำเอง เขาขอให้ Walter โทรมาบอกว่าเบนถูกลักพาตัว ทั้งหมดเป็นแค่ละครครับ!": {
-  "en": "OK... Grandpa George told me he did it. He asked Walter to call and say Ben was kidnapped. It was all pretend!",
-  "de": "Okay ... Opa George hat mir gesagt, dass er es war. Er bat Walter, anzurufen und zu sagen, Ben sei entführt. Es war alles nur gespielt!",
-  "nl": "Oké ... opa George vertelde me dat hij het heeft gedaan. Hij vroeg Walter om te bellen en te zeggen dat Ben ontvoerd was. Het was allemaal nep!"
+ "ก็ได้ครับ... มันเป็นความคิดของคุณปู่ George เขาขอให้ Walter โทรมา เบนไม่เคยตกอยู่ในอันตรายเลย ทั้งหมดเป็นแค่ละครครับ!": {
+  "en": "OK... It was Grandpa George's idea. He asked Walter to make that phone call. Ben was never in danger. It was all pretend!",
+  "de": "Okay ... Es war Opa Georges Idee. Er bat Walter um diesen Anruf. Ben war nie in Gefahr. Es war alles nur gespielt!",
+  "nl": "Oké ... het was opa George z'n idee. Hij vroeg Walter om te bellen. Ben was nooit in gevaar. Het was allemaal nep!"
  },
  "ทำไมคุณปู่ George ถึงทำแบบนั้น": {
   "en": "Why did Grandpa George do it?",
@@ -1804,6 +1894,126 @@
   "de": "Nein, er hat keine Ahnung! Er fühlt sich jetzt schrecklich, aber er weiß nicht, wie er aufhören soll. Was sollen wir tun, Detektiv?",
   "nl": "Nee, hij heeft geen idee! Hij voelt zich nu vreselijk, maar hij weet niet hoe hij moet stoppen. Wat moeten we doen, rechercheur?"
  },
+ "ไปกับผมเถอะ Tom ไปคุยกับคุณปู่ George กัน": {
+  "en": "Come with me, Tom. Let's talk to Grandpa George.",
+  "de": "Komm mit, Tom. Reden wir mit Opa George.",
+  "nl": "Kom mee, Tom. Laten we met opa George praten."
+ },
+ "ผมต้องเล่าทุกอย่างให้ป้า Helen ฟัง": {
+  "en": "I have to tell Aunt Helen everything.",
+  "de": "Ich muss Tante Helen alles erzählen.",
+  "nl": "Ik moet tante Helen alles vertellen."
+ },
+ "สวัสดีคุณนักสืบ! เข้ามาสิ มากินเค้กกัน เบนเหรอ อ๋อ ใช่... ปู่เป็นห่วงมากๆ เลย รับชาด้วยไหม": {
+  "en": "Hello, Detective! Come in, have some cake. Ben? Oh, yes... I'm very, very worried. Would you like some tea, too?",
+  "de": "Hallo, Detektiv! Kommen Sie rein, nehmen Sie Kuchen. Ben? Ach ja ... ich mache mir große, große Sorgen. Möchten Sie auch Tee?",
+  "nl": "Hallo, rechercheur! Kom binnen, neem wat taart. Ben? O ja ... ik maak me heel, heel veel zorgen. Wil je ook thee?"
+ },
+ "สายโทรศัพท์เหรอ ไม่นะ ปู่นอนหลับอยู่บนเก้าอี้ ไม่ได้ยินอะไรเลย แต่ไม่ต้องห่วงหรอก ผู้ชายคนนั้นเสียงใจดีนะ!": {
+  "en": "The phone call? No, I was asleep in my chair. I didn't hear anything. But don't worry, the man had a kind voice!",
+  "de": "Der Anruf? Nein, ich habe in meinem Sessel geschlafen. Ich habe nichts gehört. Aber keine Sorge, der Mann hatte eine nette Stimme!",
+  "nl": "Het telefoontje? Nee, ik sliep in mijn stoel. Ik heb niets gehoord. Maar maak je geen zorgen, de man had een vriendelijke stem!"
+ },
+ "นั่น Walter เพื่อนรักของปู่เอง! เราไปตกปลาด้วยกันมาสี่สิบปีแล้ว แต่ปู่ไม่ได้เจอเขามา... นานมากแล้วล่ะ": {
+  "en": "That's Walter, my best friend! We've gone fishing together for forty years. But I haven't seen him for... a very long time.",
+  "de": "Das ist Walter, mein bester Freund! Wir gehen seit vierzig Jahren zusammen angeln. Aber ich habe ihn ... sehr lange nicht gesehen.",
+  "nl": "Dat is Walter, mijn beste vriend! We vissen al veertig jaar samen. Maar ik heb hem al ... heel lang niet gezien."
+ },
+ "อุ๊ย! ปู่พูดแบบนั้นเหรอ ปู่... ปู่คงฝันไปมั้ง ปู่ก็แค่คนแก่คนหนึ่งนะคุณนักสืบ กินเค้กอีกสิ!": {
+  "en": "Oh! Did I say that? I... I think I had a dream. I'm just an old man, Detective. Please, have more cake!",
+  "de": "Oh! Habe ich das gesagt? Ich ... ich glaube, ich habe geträumt. Ich bin nur ein alter Mann, Detektiv. Nehmen Sie noch Kuchen!",
+  "nl": "O! Zei ik dat? Ik ... ik denk dat ik droomde. Ik ben maar een oude man, rechercheur. Neem nog wat taart!"
+ },
+ "อรุณสวัสดิ์! ผม Walter ครับ เด็กผู้ชายเหรอ ไม่มีๆ ที่นี่ไม่มีเด็กหรอก ผมอยู่คนเดียว มีแค่ผมกับปลา!": {
+  "en": "Good morning! I'm Walter. A boy? No, no, there's no boy here. I live alone. It's just me and the fish!",
+  "de": "Guten Morgen! Ich bin Walter. Ein Junge? Nein, nein, hier ist kein Junge. Ich wohne allein. Nur ich und die Fische!",
+  "nl": "Goedemorgen! Ik ben Walter. Een jongen? Nee, nee, hier is geen jongen. Ik woon alleen. Alleen ik en de vissen!"
+ },
+ "สองจานเหรอ คือ... วันนี้ผมหิวมาก! ตกปลามันเหนื่อยนะ อย่าเข้าไปในครัวเลยนะคุณนักสืบ": {
+  "en": "Two plates? Well, I... I'm very hungry today! Fishing is hard work. Please don't go into the kitchen, Detective.",
+  "de": "Zwei Teller? Na ja, ich ... ich habe heute großen Hunger! Angeln ist harte Arbeit. Bitte gehen Sie nicht in die Küche, Detektiv.",
+  "nl": "Twee borden? Nou, ik ... ik heb vandaag veel honger! Vissen is hard werken. Ga alsjeblieft niet naar de keuken, rechercheur."
+ },
+ "ใช่ครับ รถเก่าคันนั้นของผมเอง ผมใช้แค่ไปซื้อของ แล้วก็ไปตกปลา แล้วก็... ไม่มีแล้ว แค่นั้นแหละ!": {
+  "en": "Yes, that old truck is mine. I only use it for shopping. And for fishing. And... no, that's all!",
+  "de": "Ja, der alte Pick-up gehört mir. Ich benutze ihn nur zum Einkaufen. Und zum Angeln. Und ... nein, das ist alles!",
+  "nl": "Ja, die oude pick-up is van mij. Ik gebruik hem alleen voor boodschappen. En om te vissen. En ... nee, dat is alles!"
+ },
+ "ตายจริง George บอกว่าจะไม่มีใครเห็นเรานี่นา! เอ่อ หมายถึง... ไม่มีใครเห็นปลา ไปคุยกับ George เถอะครับ": {
+  "en": "Oh dear. George said nobody would see us! I mean... nobody would see the fish. Please, go and talk to George.",
+  "de": "Oje. George sagte, niemand würde uns sehen! Ich meine ... niemand würde die Fische sehen. Bitte, reden Sie mit George.",
+  "nl": "O jee. George zei dat niemand ons zou zien! Ik bedoel ... dat niemand de vissen zou zien. Ga alsjeblieft met George praten."
+ },
+ "คุณปู่ George ครับ ผมขอโทษ ผมผิดสัญญา แต่พ่อกับแม่ของเบนรู้แล้วว่าเป็น Walter": {
+  "en": "Grandpa George, I'm sorry. I broke my promise. But Ben's mom and dad already know that it was Walter.",
+  "de": "Opa George, es tut mir leid. Ich habe mein Versprechen gebrochen. Aber Bens Mama und Papa wissen schon, dass es Walter war.",
+  "nl": "Opa George, het spijt me. Ik heb mijn belofte gebroken. Maar Bens mama en papa weten al dat het Walter was."
+ },
+ "คุณปู่ George เรื่องนี้จริงไหมครับ": {
+  "en": "Grandpa George, is this true?",
+  "de": "Opa George, ist das wahr?",
+  "nl": "Opa George, is dit waar?"
+ },
+ "พวกเขารู้แล้วเหรอ โธ่ Tom ไม่ต้องขอโทษหรอก หนูทำถูกแล้ว มันเป็นความคิดของปู่เองคุณนักสืบ ทั้งหมดเลย": {
+  "en": "They know? Oh, Tom, don't be sorry. You did the right thing. It was my idea, Detective. All of it.",
+  "de": "Sie wissen es? Ach, Tom, es muss dir nicht leidtun. Du hast das Richtige getan. Es war meine Idee, Detektiv. Alles.",
+  "nl": "Weten ze het? O, Tom, het hoeft je niet te spijten. Je hebt het juiste gedaan. Het was mijn idee, rechercheur. Alles."
+ },
+ "คุณปู่ George ทำแบบนี้ทำไมครับ": {
+  "en": "Why did you do it, Grandpa George?",
+  "de": "Warum haben Sie das getan, Opa George?",
+  "nl": "Waarom heb je dit gedaan, opa George?"
+ },
+ "ทุกคนเป็นห่วงเบนมากเลยนะครับ": {
+  "en": "Everyone was very worried about Ben.",
+  "de": "Alle haben sich große Sorgen um Ben gemacht.",
+  "nl": "Iedereen maakte zich grote zorgen om Ben."
+ },
+ "ลูกชายปู่กับเมียตะโกนใส่กันทุกคืน เบนก็ร้องไห้อยู่ในห้อง ปู่คิดว่าถ้ามีเรื่องให้ห่วงมากๆ พวกเขาจะกลับมารักกัน": {
+  "en": "My son and his wife were shouting every night, and Ben cried in his room. I thought a big worry would bring them together.",
+  "de": "Mein Sohn und seine Frau schrien jeden Abend, und Ben weinte in seinem Zimmer. Ich dachte, eine große Sorge bringt sie zusammen.",
+  "nl": "Mijn zoon en zijn vrouw schreeuwden elke avond, en Ben huilde op zijn kamer. Ik dacht dat een grote zorg ze samen zou brengen."
+ },
+ "แล้วตอนนี้คุณปู่อยากทำยังไงครับ": {
+  "en": "What do you want to do now?",
+  "de": "Was möchten Sie jetzt tun?",
+  "nl": "Wat wil je nu doen?"
+ },
+ "ปู่รู้ Helen นอนไม่หลับ ส่วนปู่ก็รู้สึกแย่ลงทุกวัน มันเป็นแผนที่แย่มาก คนแก่ก็ทำผิดได้เหมือนกัน": {
+  "en": "I know. Helen couldn't sleep, and I felt worse every day. It was a very bad plan. Old men can be wrong, too.",
+  "de": "Ich weiß. Helen konnte nicht schlafen, und mir ging es jeden Tag schlechter. Es war ein sehr schlechter Plan. Auch alte Männer irren sich.",
+  "nl": "Ik weet het. Helen kon niet slapen, en ik voelde me elke dag slechter. Het was een heel slecht plan. Oude mannen kunnen zich ook vergissen."
+ },
+ "ปู่อยากพาเบนกลับบ้านแล้วขอโทษทุกคน แต่ปู่กลัวว่าพวกเขาจะไม่ให้อภัย ไปที่ทะเลสาบกับปู่ได้ไหม": {
+  "en": "I want to bring Ben home and say sorry. But I'm afraid they won't forgive me. Will you come to the lake with me?",
+  "de": "Ich möchte Ben nach Hause bringen und mich entschuldigen. Aber ich habe Angst, dass sie mir nicht verzeihen. Kommen Sie mit mir zum See?",
+  "nl": "Ik wil Ben naar huis brengen en sorry zeggen. Maar ik ben bang dat ze me niet vergeven. Ga je met me mee naar het meer?"
+ },
+ "ได้เลยครับ ไปรับเบนด้วยกัน": {
+  "en": "Of course. Let's go and get Ben together.",
+  "de": "Natürlich. Holen wir Ben zusammen ab.",
+  "nl": "Natuurlijk. Laten we Ben samen ophalen."
+ },
+ "George! คุณนักสืบ! จบแล้วใช่ไหม เฮ้อ โล่งอก ผมแสดงละครไม่เก่งเลย! ซ้อมพูดโทรศัพท์อยู่ตั้งสองวัน": {
+  "en": "George! Detective! So it's over? Oh, good. I'm a terrible actor! I practiced that phone call for two days.",
+  "de": "George! Detektiv! Es ist also vorbei? Oh, gut. Ich bin ein furchtbarer Schauspieler! Ich habe den Anruf zwei Tage lang geübt.",
+  "nl": "George! Rechercheur! Dus het is voorbij? O, gelukkig. Ik ben een vreselijke acteur! Ik heb dat telefoontje twee dagen geoefend."
+ },
+ "เบนอยู่ไหนครับ ขอเจอเขาหน่อยได้ไหม": {
+  "en": "Where is Ben? Can we see him?",
+  "de": "Wo ist Ben? Können wir ihn sehen?",
+  "nl": "Waar is Ben? Mogen we hem zien?"
+ },
+ "Walter ทำไมคุณถึงช่วย George": {
+  "en": "Walter, why did you help George?",
+  "de": "Walter, warum haben Sie George geholfen?",
+  "nl": "Walter, waarom heb je George geholpen?"
+ },
+ "เขาอยู่ข้างใน กำลังทำแพนเค้ก เขาคิดถึงพ่อกับแม่นะ เมื่อคืนเขาถามผมว่า \"พวกเขายังตะโกนใส่กันอยู่ไหม\"": {
+  "en": "He's inside, making pancakes. He misses his mom and dad. Last night he asked me, 'Are they still shouting?'",
+  "de": "Er ist drinnen und macht Pfannkuchen. Er vermisst seine Mama und seinen Papa. Gestern Abend fragte er mich: \"Schreien sie noch?\"",
+  "nl": "Hij is binnen pannenkoeken aan het bakken. Hij mist zijn mama en papa. Gisteravond vroeg hij me: \"Schreeuwen ze nog steeds?\""
+ },
  "คุณปู่ George ควรบอกความจริงกับพวกเขาด้วยตัวเอง": {
   "en": "Grandpa George should tell them the truth himself.",
   "de": "Opa George sollte ihnen selbst die Wahrheit sagen.",
@@ -1814,10 +2024,35 @@
   "de": "Bringen wir Ben nach Hause. Seine Eltern müssen ihm zuhören.",
   "nl": "Laten we Ben naar huis brengen. Zijn ouders moeten naar hem luisteren."
  },
- "ผมต้องเล่าทุกอย่างให้ป้า Helen ฟัง": {
-  "en": "I have to tell Aunt Helen everything.",
-  "de": "Ich muss Tante Helen alles erzählen.",
-  "nl": "Ik moet tante Helen alles vertellen."
+ "ตอนภรรยาผมเสีย George มาหาผมทุกวันแล้วทำให้ผมหัวเราะได้ พอเขาขอให้ช่วย ผมเลยปฏิเสธไม่ลง": {
+  "en": "When my wife died, George came here every day and made me laugh. So when he asked for my help, I couldn't say no.",
+  "de": "Als meine Frau starb, kam George jeden Tag her und brachte mich zum Lachen. Als er mich um Hilfe bat, konnte ich nicht Nein sagen.",
+  "nl": "Toen mijn vrouw stierf, kwam George elke dag langs en maakte me aan het lachen. Dus toen hij om hulp vroeg, kon ik geen nee zeggen."
+ },
+ "ปู่ขอโทษทุกคนจริงๆ ปู่โกหก แล้วก็ทำให้ทุกคนตกใจ ปู่แค่อยากได้ครอบครัวของปู่คืนมา คุยกันดีๆ เถอะนะ": {
+  "en": "I'm so sorry, everyone. I lied to you, and I scared you. I only wanted my family back. Please talk to each other.",
+  "de": "Es tut mir so leid, ihr alle. Ich habe euch belogen und erschreckt. Ich wollte nur meine Familie zurück. Bitte redet miteinander.",
+  "nl": "Het spijt me zo, allemaal. Ik heb tegen jullie gelogen en jullie laten schrikken. Ik wilde alleen mijn familie terug. Praat alsjeblieft met elkaar."
+ },
+ "ขอบคุณที่พูดความจริงนะครับคุณปู่ George": {
+  "en": "Thank you for telling the truth, Grandpa George.",
+  "de": "Danke, dass Sie die Wahrheit gesagt haben, Opa George.",
+  "nl": "Bedankt dat je de waarheid hebt verteld, opa George."
+ },
+ "Tom ผิดสัญญาแบบนั้นลำบากใจไหม": {
+  "en": "Tom, was it hard to break your promise?",
+  "de": "Tom, war es schwer, dein Versprechen zu brechen?",
+  "nl": "Tom, was het moeilijk om je belofte te breken?"
+ },
+ "ผมเองครับที่โทรมา ผมขอโทษจริงๆ เอาล่ะ ขอให้ทุกคนนั่งลงก่อนนะครับ เบนมีเรื่องอยากพูด": {
+  "en": "I was the man on the phone, and I'm very sorry. Now please, everybody, sit down. Ben has something to say.",
+  "de": "Ich war der Mann am Telefon, und es tut mir sehr leid. Jetzt setzt euch bitte alle hin. Ben möchte etwas sagen.",
+  "nl": "Ik was de man aan de telefoon, en het spijt me heel erg. Ga nu alsjeblieft allemaal zitten. Ben wil iets zeggen."
+ },
+ "พูดเลยเบน พวกเราทุกคนฟังอยู่": {
+  "en": "Go on, Ben. We are all listening.",
+  "de": "Nur zu, Ben. Wir hören alle zu.",
+  "nl": "Toe maar, Ben. We luisteren allemaal."
  },
  "ฉากจบที่ 1: คำขอโทษของคุณปู่": {
   "en": "Ending 1: Grandpa's Apology",
@@ -1879,6 +2114,21 @@
   "de": "Die Polizei fand Ben nach einer Stunde in Walters Haus. Er ist in Sicherheit! Aber jetzt muss Opa George vieles erklären.",
   "nl": "De politie vond Ben binnen een uur in Walters huis. Hij is veilig! Maar nu heeft opa George veel uit te leggen."
  },
+ "ฉากจบที่ 5: เพื่อนแท้": {
+  "en": "Ending 5: A True Friend",
+  "de": "Ende 5: Ein echter Freund",
+  "nl": "Einde 5: Een echte vriend"
+ },
+ "Tom ได้เรียนรู้ว่าความลับที่ทำให้คนอื่นเจ็บปวดไม่จำเป็นต้องเก็บไว้ คุณปู่ขอบคุณเขาที่กล้าพูด และเบนก็ได้กลับบ้าน": {
+  "en": "Tom learned that you don't have to keep a secret that hurts people. Grandpa thanked him for being brave, and Ben came home.",
+  "de": "Tom hat gelernt, dass man ein Geheimnis, das anderen wehtut, nicht bewahren muss. Opa dankte ihm für seinen Mut, und Ben kam nach Hause.",
+  "nl": "Tom leerde dat je een geheim dat mensen pijn doet niet hoeft te bewaren. Opa bedankte hem voor zijn moed, en Ben kwam thuis."
+ },
+ "ลำบากใจมากครับ แต่เพื่อนแท้ต้องพูดความจริงเวลาที่มีคนกำลังเจ็บปวด แล้วคุณปู่ George ก็ยังเล่นหมากรุกกับผมเหมือนเดิม!": {
+  "en": "It was very hard. But a true friend tells the truth when someone is hurting. And Grandpa George still plays chess with me!",
+  "de": "Es war sehr schwer. Aber ein echter Freund sagt die Wahrheit, wenn jemand leidet. Und Opa George spielt immer noch Schach mit mir!",
+  "nl": "Het was heel moeilijk. Maar een echte vriend vertelt de waarheid als iemand pijn heeft. En opa George schaakt nog steeds met mij!"
+ },
  "สายโทรศัพท์ปริศนา": {
   "en": "The strange phone call",
   "de": "Der seltsame Anruf",
@@ -1894,9 +2144,9 @@
   "de": "Ben wurde entführt, aber der Anrufer will nichts, und die Eltern gehen nicht zur Polizei. Tante Helen bittet dich um Hilfe. Schick Bens drei Freunde auf Spurensuche und finde heraus, wer dahintersteckt.",
   "nl": "Ben is ontvoerd, maar de beller wil niets, en zijn ouders gaan niet naar de politie. Tante Helen vraagt je om hulp. Laat Bens drie vrienden aanwijzingen zoeken en ontdek wie erachter zit."
  },
- "สืบคดี · ครอบครัวและเพื่อน · 4 ฉากจบ": {
-  "en": "Mystery · Family and friends · 4 endings",
-  "de": "Rätsel · Familie und Freunde · 4 Enden",
-  "nl": "Mysterie · Familie en vrienden · 4 eindes"
+ "สืบคดี · ครอบครัวและเพื่อน · 5 ฉากจบ": {
+  "en": "Mystery · Family and friends · 5 endings",
+  "de": "Rätsel · Familie und Freunde · 5 Enden",
+  "nl": "Mysterie · Familie en vrienden · 5 eindes"
  }
 }

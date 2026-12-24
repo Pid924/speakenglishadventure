@@ -69,6 +69,16 @@ const LOOK := {
 		"top": Color("8fc3e6"), "inner": Color("6fa8d0"), "shoulder": 94.0, "head": Vector2(69, 74),
 		"style": "bowl", "female": false, "kid": true, "outfit": "hoodie", "glasses": true,
 	},
+	"george": {
+		"skin": Color("f3c7a8"), "hair": Color("f4f2ec"), "eye": Color("4a6478"), "lip": Color("c4675c"),
+		"top": Color("4f7a5a"), "inner": Color("f6ecd6"), "shoulder": 158.0, "head": Vector2(72, 78),
+		"style": "grand", "female": false, "fat": true, "cardigan": true,
+	},
+	"walter": {
+		"skin": Color("d9a27c"), "hair": Color("a5a3a0"), "eye": Color("3d5a4a"), "lip": Color("a86550"),
+		"top": Color("5f86b8"), "inner": Color("7d5f3c"), "shoulder": 122.0, "head": Vector2(57, 78),
+		"style": "fishhat", "female": false, "outfit": "vest",
+	},
 }
 
 
@@ -141,6 +151,19 @@ func _draw_outfit(L: Dictionary, sh: float, top_y: float) -> void:
 			draw_line(Vector2(-26, top_y + 112), Vector2(26, top_y + 112), Color("f0c95a"), 2.0)
 			# ดินสอเสียบกระเป๋า
 			draw_line(Vector2(12, top_y + 104), Vector2(16, top_y + 80), Color("e8590c"), 6.0)
+		"vest":
+			# เชิ้ตลายตาราง + เสื้อกั๊กตกปลา
+			for i in 9:
+				draw_line(Vector2(-sh + 14 + i * 27, top_y + 8), Vector2(-sh + 14 + i * 27, 0), body.lightened(0.35), 3.0)
+			for i in 8:
+				draw_line(Vector2(-sh + 6, top_y + 24 + i * 29), Vector2(sh - 6, top_y + 24 + i * 29), body.darkened(0.2), 3.0)
+			for sx in [-1.0, 1.0]:
+				_poly([Vector2(38 * sx, top_y - 12), Vector2(88 * sx, top_y - 4), Vector2(94 * sx, 0), Vector2(16 * sx, 0), Vector2(16 * sx, top_y + 84)], inner)
+				_box_poly(Vector2(56 * sx, top_y + 84), Vector2(48, 40), inner.darkened(0.16))
+				_box_poly(Vector2(54 * sx, top_y + 168), Vector2(58, 54), inner.darkened(0.16))
+				draw_line(Vector2(32 * sx, top_y + 76), Vector2(80 * sx, top_y + 76), Color("d9c08c"), 3.0)
+			_poly([Vector2(-30, top_y - 10), Vector2(0, top_y + 30), Vector2(-34, top_y + 28)], body.lightened(0.2))
+			_poly([Vector2(30, top_y - 10), Vector2(0, top_y + 30), Vector2(34, top_y + 28)], body.lightened(0.2))
 		"hoodie":
 			_ell(Vector2(0, top_y + 4), Vector2(58, 28), inner)
 			_ell(Vector2(0, top_y - 2), Vector2(38, 17), inner.darkened(0.25))
@@ -205,9 +228,9 @@ func _draw() -> void:
 		if L.get("cardigan", false):
 			# เสื้อเชิ้ตลายสก็อตตรงกลาง + คาร์ดิแกนถัก
 			_poly([Vector2(-50, top_y - 4), Vector2(50, top_y - 4), Vector2(40, 0), Vector2(-40, 0)], L["inner"])
-			for i in 6:
+			for i in (0 if who == "george" else 6):
 				draw_line(Vector2(-48 + i * 18, top_y), Vector2(-40 + i * 16, 0), Color("2f6b3a", 0.8), 4.0)
-			for i in 8:
+			for i in (0 if who == "george" else 8):
 				draw_line(Vector2(-48, top_y + 20 + i * 30), Vector2(48, top_y + 20 + i * 30), Color("2f6b3a", 0.6), 3.0)
 			_poly([Vector2(-52, top_y - 4), Vector2(-8, top_y + 60), Vector2(-24, 0), Vector2(-sh - 20, 0), Vector2(-sh, top_y + 40)], body)
 			_poly([Vector2(52, top_y - 4), Vector2(8, top_y + 60), Vector2(24, 0), Vector2(sh + 20, 0), Vector2(sh, top_y + 40)], body)
@@ -288,6 +311,15 @@ func _draw() -> void:
 		_ell(head + Vector2(-30, 26), Vector2(13, 8), Color(1, 0.55, 0.6, 0.28))
 		_ell(head + Vector2(30, 26), Vector2(13, 8), Color(1, 0.55, 0.6, 0.28))
 
+	if who == "george":
+		# แก้มแดง เครายาวสีขาว
+		for sx in [-1.0, 1.0]:
+			_ell(head + Vector2(38 * sx, 18), Vector2(15, 10), Color(0.92, 0.42, 0.38, 0.35))
+		_poly([head + Vector2(-hr.x - 1, 0), head + Vector2(-hr.x + 14, 18), head + Vector2(-30, 28), head + Vector2(30, 28), head + Vector2(hr.x - 14, 18), head + Vector2(hr.x + 1, 0),
+			head + Vector2(hr.x + 2, 50), head + Vector2(58, 100), head + Vector2(34, 146), head + Vector2(0, 176), head + Vector2(-34, 146), head + Vector2(-58, 100), head + Vector2(-hr.x - 2, 50)], hair)
+		for i in 5:
+			draw_line(head + Vector2(-36 + i * 18, 70), head + Vector2(-20 + i * 10, 140 - absf(i - 2) * 10), hair.darkened(0.1), 3.0)
+		_ell(head + Vector2(0, 43), Vector2(25, 13), Color("c98f78"))
 	if L.get("stubble", false):
 		_ell(head + Vector2(0, 48), Vector2(hr.x - 16, 26), Color(L["hair"], 0.18))
 	# ---------- เครา (Steve, Martin) ----------
@@ -315,6 +347,26 @@ func _draw() -> void:
 			_poly([head + Vector2(-hr.x - 4, 4), head + Vector2(-hr.x + 4, -46), head + Vector2(0, -hr.y - 6),
 				head + Vector2(hr.x - 4, -46), head + Vector2(hr.x + 4, 4), head + Vector2(hr.x - 10, -30),
 				head + Vector2(0, -40), head + Vector2(-hr.x + 10, -30)], hair)
+		"grand":
+			# หัวล้านตรงกลาง ผมขาวข้างหู หนวดหนา
+			for sx in [-1.0, 1.0]:
+				_ell(head + Vector2((hr.x - 1) * sx, -20), Vector2(15, 28), hair)
+			for sx in [-1.0, 1.0]:
+				_poly([head + Vector2(0, 24), head + Vector2(24 * sx, 22), head + Vector2(48 * sx, 38), head + Vector2(26 * sx, 38), head + Vector2(0, 34)], hair.darkened(0.04))
+		"fishhat":
+			for sx in [-1.0, 1.0]:
+				_ell(head + Vector2((hr.x - 3) * sx, -12), Vector2(8, 22), hair)
+			var hat := Color("b9a676")
+			_poly([head + Vector2(-hr.x + 4, -46), head + Vector2(-hr.x + 14, -98), head + Vector2(0, -106), head + Vector2(hr.x - 14, -98), head + Vector2(hr.x - 4, -46)], hat)
+			_poly([head + Vector2(-hr.x + 3, -60), head + Vector2(hr.x - 3, -60), head + Vector2(hr.x, -46), head + Vector2(-hr.x, -46)], hat.darkened(0.3))
+			_ell(head + Vector2(0, -42), Vector2(hr.x + 36, 14), hat.darkened(0.08))
+			# เหยื่อปลอมติดหมวก
+			_ell(head + Vector2(30, -56), Vector2(9, 5), Color("e0523f"))
+			draw_line(head + Vector2(38, -56), head + Vector2(48, -64), Color("f2c14e"), 3.0)
+			for sx in [-1.0, 1.0]:
+				draw_line(head + Vector2(40 * sx, 6), head + Vector2(48 * sx, 12), shade.darkened(0.12), 2.0)
+				draw_line(head + Vector2(40 * sx, 0), head + Vector2(49 * sx, 1), shade.darkened(0.12), 2.0)
+				draw_line(head + Vector2(24 * sx, 24), head + Vector2(28 * sx, 40), shade.darkened(0.08), 2.5)
 		"messy":
 			_poly([head + Vector2(-hr.x - 4, 4), head + Vector2(-hr.x - 8, -36), head + Vector2(-hr.x + 4, -58), head + Vector2(-50, -hr.y - 12),
 				head + Vector2(-24, -hr.y - 2), head + Vector2(-8, -hr.y - 24), head + Vector2(14, -hr.y - 6), head + Vector2(40, -hr.y - 14),

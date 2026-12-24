@@ -9,7 +9,7 @@
 ## เนื้อเรื่อง
 1. **Who Took the Key?** กุญแจตู้เอกสารหายในออฟฟิศ (`godot/story.json`)
 2. **The Night Lily Vanished** คืนที่ลิลลี่หายตัวไป 3 ฉากจบ (`godot/lily.json`)
-3. **The Strange Phone Call** สายโทรศัพท์ปริศนา 4 ฉากจบ (`godot/call.json`) ช้อยบางข้อจะโผล่เมื่อได้เบาะแสครบ (`need`)
+3. **The Strange Phone Call** สายโทรศัพท์ปริศนา 5 ฉากจบ (`godot/call.json`) ช้อยบางข้อจะโผล่เมื่อได้เบาะแสครบ (`need`)
 
 ## วิธีเล่น
 1. ตัวละครพูดภาษาอังกฤษ (มีคำแปลไทย กดปิดได้)

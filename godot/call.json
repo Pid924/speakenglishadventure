@@ -20,6 +20,18 @@
    "role": "เพื่อนของเบน ช่างสังเกต อายุ 10",
    "place": "call_street"
   },
+  "george": {
+   "name": "Grandpa George",
+   "gender": "m",
+   "role": "คุณปู่ของเบน อายุ 70",
+   "place": "call_living"
+  },
+  "walter": {
+   "name": "Walter",
+   "gender": "m",
+   "role": "เพื่อนตกปลาของคุณปู่ อายุ 70",
+   "place": "call_lake"
+  },
   "tom": {
    "name": "Tom",
    "gender": "boy",
@@ -30,7 +42,7 @@
  "clues": [
   {
    "id": "c_c_gone",
-   "th": "มีคนโทรมาบอกว่าลักพาตัวเบนไป แต่พ่อแม่ไม่ยอมแจ้งตำรวจ"
+   "th": "เบนหายตัวไป และมีสายโทรศัพท์แปลกๆ โทรมา แต่พ่อแม่ไม่ยอมแจ้งตำรวจ"
   },
   {
    "id": "c_c_nomoney",
@@ -125,6 +137,41 @@
    "id": "c_c_safe",
    "th": "เบนปลอดภัย อยู่ที่บ้านของ Walter ริมทะเลสาบ",
    "key": true
+  },
+  {
+   "id": "c_c_kind",
+   "th": "คุณปู่บอกว่านอนหลับ ไม่ได้ยินสายโทรศัพท์ แต่กลับรู้ว่าคนโทรเสียงใจดี"
+  },
+  {
+   "id": "c_c_long",
+   "th": "คุณปู่อ้างว่าไม่ได้เจอ Walter มานานแล้ว"
+  },
+  {
+   "id": "c_c_alone",
+   "th": "Walter อ้างว่าอยู่บ้านริมทะเลสาบคนเดียว"
+  },
+  {
+   "id": "c_c_plates",
+   "th": "บนโต๊ะของ Walter มีแพนเค้กสองจาน ทั้งที่บอกว่าอยู่คนเดียว",
+   "key": true
+  },
+  {
+   "id": "c_c_green",
+   "th": "รถกระบะเก่าสีเขียวเป็นของ Walter"
+  },
+  {
+   "id": "c_c_nobody",
+   "th": "Walter หลุดปากว่า George บอกว่าจะไม่มีใครเห็น",
+   "key": true
+  },
+  {
+   "id": "c_c_idea",
+   "th": "คุณปู่ George ยอมรับต่อหน้าเราว่าเป็นความคิดของเขาเอง",
+   "key": true
+  },
+  {
+   "id": "c_c_miss",
+   "th": "เบนคิดถึงพ่อแม่ และยังกลัวว่าพวกเขาจะทะเลาะกัน"
   }
  ],
  "nodes": {
@@ -132,8 +179,8 @@
    "speaker": "helen",
    "mood": "worried",
    "place": "call_cafe",
-   "en": "Thank you for coming, Detective. My nephew Ben is gone! A man called and said he kidnapped him, but Ben's parents won't call the police.",
-   "th": "ขอบคุณที่มานะคะคุณนักสืบ เบนหลานชายของฉันหายตัวไป! มีผู้ชายโทรมาบอกว่าลักพาตัวเขาไป แต่พ่อแม่ของเบนไม่ยอมแจ้งตำรวจค่ะ",
+   "en": "Thank you for coming, Detective. My nephew Ben is missing! We got a strange phone call, but his parents won't call the police.",
+   "th": "ขอบคุณที่มานะคะคุณนักสืบ เบนหลานชายของฉันหายตัวไป! มีสายแปลกๆ โทรมา แต่พ่อแม่ของเขาไม่ยอมแจ้งตำรวจค่ะ",
    "lock": true,
    "clues": [
     "c_c_gone"
@@ -169,8 +216,8 @@
    "speaker": "helen",
    "mood": "worried",
    "place": "call_cafe",
-   "en": "He said, 'We have Ben. Don't call the police.' Then he hung up. He didn't ask for any money. Isn't that strange?",
-   "th": "เขาพูดว่า \"เบนอยู่กับเรา ห้ามแจ้งตำรวจ\" แล้วก็วางสายไป ไม่ได้เรียกเงินเลยสักบาท แปลกไหมคะ",
+   "en": "The man said Ben was with him, and he told us not to call the police. But he didn't ask for anything. Isn't that strange?",
+   "th": "ผู้ชายคนนั้นบอกว่าเบนอยู่กับเขา แล้วสั่งห้ามเราแจ้งตำรวจ แต่เขาไม่ได้เรียกร้องอะไรเลย แปลกไหมคะ",
    "lock": true,
    "clues": [
     "c_c_nomoney"
@@ -389,6 +436,15 @@
       "c_c_driver",
       "call_10",
       "!call_16"
+     ]
+    },
+    {
+     "en": "I'd like to talk to Grandpa George.",
+     "th": "ผมอยากคุยกับคุณปู่ George",
+     "next": "call_32",
+     "need": [
+      "call_10",
+      "!call_32"
      ]
     },
     {
@@ -624,6 +680,15 @@
      ]
     },
     {
+     "en": "I'd like to talk to Grandpa George.",
+     "th": "ผมอยากคุยกับคุณปู่ George",
+     "next": "call_32",
+     "need": [
+      "call_10",
+      "!call_32"
+     ]
+    },
+    {
      "en": "Max, when did you last see Ben?",
      "th": "Max หนูเห็นเบนครั้งล่าสุดเมื่อไหร่",
      "next": "call_09",
@@ -807,6 +872,15 @@
      ]
     },
     {
+     "en": "I'd like to talk to Grandpa George.",
+     "th": "ผมอยากคุยกับคุณปู่ George",
+     "next": "call_32",
+     "need": [
+      "call_10",
+      "!call_32"
+     ]
+    },
+    {
      "en": "Tom, are you worried about Ben?",
      "th": "Tom หนูเป็นห่วงเบนไหม",
      "next": "call_13",
@@ -896,6 +970,24 @@
      ]
     },
     {
+     "en": "I'd like to talk to Grandpa George.",
+     "th": "ผมอยากคุยกับคุณปู่ George",
+     "next": "call_32",
+     "need": [
+      "call_10",
+      "!call_32"
+     ]
+    },
+    {
+     "en": "Grandpa George, who is the man in this photo?",
+     "th": "คุณปู่ George ผู้ชายในรูปนี้คือใครครับ",
+     "next": "call_34",
+     "need": [
+      "call_32",
+      "!call_34"
+     ]
+    },
+    {
      "en": "Tom, did Grandpa George tell you a secret?",
      "th": "Tom คุณปู่ George เล่าความลับอะไรให้ฟังหรือเปล่า",
      "next": "call_20",
@@ -963,6 +1055,36 @@
      "need": [
       "c_c_walter",
       "!call_22"
+     ]
+    },
+    {
+     "en": "I'll drive to the lake and find Walter.",
+     "th": "ผมจะขับรถไปหา Walter ที่ทะเลสาบ",
+     "next": "call_36",
+     "need": [
+      "c_c_long",
+      "!call_36"
+     ]
+    },
+    {
+     "en": "I'll drive to the lake and find Walter.",
+     "th": "ผมจะขับรถไปหา Walter ที่ทะเลสาบ",
+     "next": "call_36",
+     "need": [
+      "c_c_fishing",
+      "!c_c_long",
+      "!call_36"
+     ]
+    },
+    {
+     "en": "I'll drive to the lake and find Walter.",
+     "th": "ผมจะขับรถไปหา Walter ที่ทะเลสาบ",
+     "next": "call_36",
+     "need": [
+      "c_c_walter",
+      "!c_c_fishing",
+      "!c_c_long",
+      "!call_36"
      ]
     },
     {
@@ -1076,6 +1198,15 @@
      ]
     },
     {
+     "en": "If you were asleep, how do you know his voice was kind?",
+     "th": "ถ้าคุณปู่หลับอยู่ แล้วรู้ได้ยังไงว่าเสียงเขาใจดี",
+     "next": "call_35",
+     "need": [
+      "c_c_kind",
+      "!call_35"
+     ]
+    },
+    {
      "en": "Lucy, please ask them whose voice it was.",
      "th": "Lucy ช่วยถามพวกเขาหน่อยว่าเป็นเสียงของใคร",
      "next": "call_17",
@@ -1092,6 +1223,91 @@
       "c_c_driver",
       "call_10",
       "!call_16"
+     ]
+    },
+    {
+     "en": "I'd like to talk to Grandpa George.",
+     "th": "ผมอยากคุยกับคุณปู่ George",
+     "next": "call_32",
+     "need": [
+      "call_10",
+      "!call_32"
+     ]
+    },
+    {
+     "en": "Grandpa George, who is the man in this photo?",
+     "th": "คุณปู่ George ผู้ชายในรูปนี้คือใครครับ",
+     "next": "call_34",
+     "need": [
+      "call_32",
+      "!call_34"
+     ]
+    },
+    {
+     "en": "Grandpa George, did you hear the phone call?",
+     "th": "คุณปู่ George ได้ยินสายโทรศัพท์นั้นไหมครับ",
+     "next": "call_33",
+     "need": [
+      "call_32",
+      "!call_33"
+     ]
+    },
+    {
+     "en": "I'll drive to the lake and find Walter.",
+     "th": "ผมจะขับรถไปหา Walter ที่ทะเลสาบ",
+     "next": "call_36",
+     "need": [
+      "c_c_long",
+      "!call_36"
+     ]
+    },
+    {
+     "en": "I'll drive to the lake and find Walter.",
+     "th": "ผมจะขับรถไปหา Walter ที่ทะเลสาบ",
+     "next": "call_36",
+     "need": [
+      "c_c_fishing",
+      "!c_c_long",
+      "!call_36"
+     ]
+    },
+    {
+     "en": "I'll drive to the lake and find Walter.",
+     "th": "ผมจะขับรถไปหา Walter ที่ทะเลสาบ",
+     "next": "call_36",
+     "need": [
+      "c_c_walter",
+      "!c_c_fishing",
+      "!c_c_long",
+      "!call_36"
+     ]
+    },
+    {
+     "en": "Walter, why are there two plates of pancakes?",
+     "th": "Walter ทำไมมีแพนเค้กสองจานล่ะครับ",
+     "next": "call_37",
+     "need": [
+      "call_36",
+      "!call_37"
+     ]
+    },
+    {
+     "en": "Walter, is that your green truck?",
+     "th": "Walter รถกระบะสีเขียวคันนั้นของคุณใช่ไหม",
+     "next": "call_38",
+     "need": [
+      "call_36",
+      "c_c_truck",
+      "!call_38"
+     ]
+    },
+    {
+     "en": "Max saw Ben in your truck on Thursday.",
+     "th": "Max เห็นเบนขึ้นรถของคุณเมื่อวันพฤหัส",
+     "next": "call_39",
+     "need": [
+      "c_c_green",
+      "!call_39"
      ]
     },
     {
@@ -1173,6 +1389,15 @@
      ]
     },
     {
+     "en": "I'd like to talk to Grandpa George.",
+     "th": "ผมอยากคุยกับคุณปู่ George",
+     "next": "call_32",
+     "need": [
+      "call_10",
+      "!call_32"
+     ]
+    },
+    {
      "en": "Tom, are you worried about Ben?",
      "th": "Tom หนูเป็นห่วงเบนไหม",
      "next": "call_13",
@@ -1223,6 +1448,25 @@
     "c_c_fishing"
    ],
    "options": [
+    {
+     "en": "I'll drive to the lake and find Walter.",
+     "th": "ผมจะขับรถไปหา Walter ที่ทะเลสาบ",
+     "next": "call_36",
+     "need": [
+      "c_c_long",
+      "!call_36"
+     ]
+    },
+    {
+     "en": "I'll drive to the lake and find Walter.",
+     "th": "ผมจะขับรถไปหา Walter ที่ทะเลสาบ",
+     "next": "call_36",
+     "need": [
+      "c_c_fishing",
+      "!c_c_long",
+      "!call_36"
+     ]
+    },
     {
      "en": "Lucy, please ask them whose voice it was.",
      "th": "Lucy ช่วยถามพวกเขาหน่อยว่าเป็นเสียงของใคร",
@@ -1285,6 +1529,36 @@
      ]
     },
     {
+     "en": "I'll drive to the lake and find Walter.",
+     "th": "ผมจะขับรถไปหา Walter ที่ทะเลสาบ",
+     "next": "call_36",
+     "need": [
+      "c_c_long",
+      "!call_36"
+     ]
+    },
+    {
+     "en": "I'll drive to the lake and find Walter.",
+     "th": "ผมจะขับรถไปหา Walter ที่ทะเลสาบ",
+     "next": "call_36",
+     "need": [
+      "c_c_fishing",
+      "!c_c_long",
+      "!call_36"
+     ]
+    },
+    {
+     "en": "I'll drive to the lake and find Walter.",
+     "th": "ผมจะขับรถไปหา Walter ที่ทะเลสาบ",
+     "next": "call_36",
+     "need": [
+      "c_c_walter",
+      "!c_c_fishing",
+      "!c_c_long",
+      "!call_36"
+     ]
+    },
+    {
      "en": "Tom, what do you do at Ben's house?",
      "th": "Tom ปกติไปทำอะไรที่บ้านเบน",
      "next": "call_14",
@@ -1341,8 +1615,8 @@
    "speaker": "tom",
    "mood": "sad",
    "place": "call_tree",
-   "en": "OK... Grandpa George told me he did it. He asked Walter to call and say Ben was kidnapped. It was all pretend!",
-   "th": "ก็ได้ครับ... คุณปู่ George บอกผมว่าเขาทำเอง เขาขอให้ Walter โทรมาบอกว่าเบนถูกลักพาตัว ทั้งหมดเป็นแค่ละครครับ!",
+   "en": "OK... It was Grandpa George's idea. He asked Walter to make that phone call. Ben was never in danger. It was all pretend!",
+   "th": "ก็ได้ครับ... มันเป็นความคิดของคุณปู่ George เขาขอให้ Walter โทรมา เบนไม่เคยตกอยู่ในอันตรายเลย ทั้งหมดเป็นแค่ละครครับ!",
    "lock": true,
    "clues": [
     "c_c_confess"
@@ -1436,19 +1710,730 @@
    "clues": [],
    "options": [
     {
-     "en": "Grandpa George should tell them the truth himself.",
-     "th": "คุณปู่ George ควรบอกความจริงกับพวกเขาด้วยตัวเอง",
-     "next": "call_28"
-    },
-    {
-     "en": "Let's bring Ben home. His parents need to hear him.",
-     "th": "พาเบนกลับบ้านกันเถอะ พ่อแม่ต้องฟังสิ่งที่เขารู้สึก",
-     "next": "call_29"
+     "en": "Come with me, Tom. Let's talk to Grandpa George.",
+     "th": "ไปกับผมเถอะ Tom ไปคุยกับคุณปู่ George กัน",
+     "next": "call_40"
     },
     {
      "en": "I have to tell Aunt Helen everything.",
      "th": "ผมต้องเล่าทุกอย่างให้ป้า Helen ฟัง",
      "next": "call_30"
+    }
+   ]
+  },
+  "call_32": {
+   "speaker": "george",
+   "mood": "lie",
+   "place": "call_living",
+   "en": "Hello, Detective! Come in, have some cake. Ben? Oh, yes... I'm very, very worried. Would you like some tea, too?",
+   "th": "สวัสดีคุณนักสืบ! เข้ามาสิ มากินเค้กกัน เบนเหรอ อ๋อ ใช่... ปู่เป็นห่วงมากๆ เลย รับชาด้วยไหม",
+   "lock": true,
+   "clues": [],
+   "options": [
+    {
+     "en": "Grandpa George, did you hear the phone call?",
+     "th": "คุณปู่ George ได้ยินสายโทรศัพท์นั้นไหมครับ",
+     "next": "call_33",
+     "need": [
+      "call_32",
+      "!call_33"
+     ]
+    },
+    {
+     "en": "Grandpa George, who is the man in this photo?",
+     "th": "คุณปู่ George ผู้ชายในรูปนี้คือใครครับ",
+     "next": "call_34",
+     "need": [
+      "call_32",
+      "!call_34"
+     ]
+    },
+    {
+     "en": "Tom, did Grandpa George tell you a secret?",
+     "th": "Tom คุณปู่ George เล่าความลับอะไรให้ฟังหรือเปล่า",
+     "next": "call_20",
+     "need": [
+      "c_c_chess",
+      "!call_20"
+     ]
+    },
+    {
+     "en": "Tom, what do you do at Ben's house?",
+     "th": "Tom ปกติไปทำอะไรที่บ้านเบน",
+     "next": "call_14",
+     "need": [
+      "!call_14"
+     ]
+    },
+    {
+     "en": "I'll go back to Aunt Helen.",
+     "th": "ผมจะกลับไปหาป้า Helen",
+     "next": "call_19"
+    }
+   ]
+  },
+  "call_33": {
+   "speaker": "george",
+   "mood": "lie",
+   "place": "call_living",
+   "en": "The phone call? No, I was asleep in my chair. I didn't hear anything. But don't worry, the man had a kind voice!",
+   "th": "สายโทรศัพท์เหรอ ไม่นะ ปู่นอนหลับอยู่บนเก้าอี้ ไม่ได้ยินอะไรเลย แต่ไม่ต้องห่วงหรอก ผู้ชายคนนั้นเสียงใจดีนะ!",
+   "lock": true,
+   "clues": [
+    "c_c_kind"
+   ],
+   "options": [
+    {
+     "en": "If you were asleep, how do you know his voice was kind?",
+     "th": "ถ้าคุณปู่หลับอยู่ แล้วรู้ได้ยังไงว่าเสียงเขาใจดี",
+     "next": "call_35",
+     "need": [
+      "c_c_kind",
+      "!call_35"
+     ]
+    },
+    {
+     "en": "Grandpa George, who is the man in this photo?",
+     "th": "คุณปู่ George ผู้ชายในรูปนี้คือใครครับ",
+     "next": "call_34",
+     "need": [
+      "call_32",
+      "!call_34"
+     ]
+    },
+    {
+     "en": "Tom, did Grandpa George tell you a secret?",
+     "th": "Tom คุณปู่ George เล่าความลับอะไรให้ฟังหรือเปล่า",
+     "next": "call_20",
+     "need": [
+      "c_c_chess",
+      "!call_20"
+     ]
+    },
+    {
+     "en": "I'll go back to Aunt Helen.",
+     "th": "ผมจะกลับไปหาป้า Helen",
+     "next": "call_19"
+    }
+   ]
+  },
+  "call_34": {
+   "speaker": "george",
+   "mood": "lie",
+   "place": "call_living",
+   "en": "That's Walter, my best friend! We've gone fishing together for forty years. But I haven't seen him for... a very long time.",
+   "th": "นั่น Walter เพื่อนรักของปู่เอง! เราไปตกปลาด้วยกันมาสี่สิบปีแล้ว แต่ปู่ไม่ได้เจอเขามา... นานมากแล้วล่ะ",
+   "lock": true,
+   "clues": [
+    "c_c_long"
+   ],
+   "options": [
+    {
+     "en": "I'll drive to the lake and find Walter.",
+     "th": "ผมจะขับรถไปหา Walter ที่ทะเลสาบ",
+     "next": "call_36",
+     "need": [
+      "c_c_long",
+      "!call_36"
+     ]
+    },
+    {
+     "en": "Lucy, do you know an old man with a fishing hat?",
+     "th": "Lucy รู้จักชายแก่ที่ใส่หมวกตกปลาไหม",
+     "next": "call_21",
+     "need": [
+      "c_c_driver",
+      "!call_21"
+     ]
+    },
+    {
+     "en": "If you were asleep, how do you know his voice was kind?",
+     "th": "ถ้าคุณปู่หลับอยู่ แล้วรู้ได้ยังไงว่าเสียงเขาใจดี",
+     "next": "call_35",
+     "need": [
+      "c_c_kind",
+      "!call_35"
+     ]
+    },
+    {
+     "en": "Grandpa George, did you hear the phone call?",
+     "th": "คุณปู่ George ได้ยินสายโทรศัพท์นั้นไหมครับ",
+     "next": "call_33",
+     "need": [
+      "call_32",
+      "!call_33"
+     ]
+    },
+    {
+     "en": "Tom, did Grandpa George tell you a secret?",
+     "th": "Tom คุณปู่ George เล่าความลับอะไรให้ฟังหรือเปล่า",
+     "next": "call_20",
+     "need": [
+      "c_c_chess",
+      "!call_20"
+     ]
+    },
+    {
+     "en": "I'll go back to Aunt Helen.",
+     "th": "ผมจะกลับไปหาป้า Helen",
+     "next": "call_19"
+    }
+   ]
+  },
+  "call_35": {
+   "speaker": "george",
+   "mood": "worried",
+   "place": "call_living",
+   "en": "Oh! Did I say that? I... I think I had a dream. I'm just an old man, Detective. Please, have more cake!",
+   "th": "อุ๊ย! ปู่พูดแบบนั้นเหรอ ปู่... ปู่คงฝันไปมั้ง ปู่ก็แค่คนแก่คนหนึ่งนะคุณนักสืบ กินเค้กอีกสิ!",
+   "lock": true,
+   "clues": [],
+   "options": [
+    {
+     "en": "Grandpa George, who is the man in this photo?",
+     "th": "คุณปู่ George ผู้ชายในรูปนี้คือใครครับ",
+     "next": "call_34",
+     "need": [
+      "call_32",
+      "!call_34"
+     ]
+    },
+    {
+     "en": "Tom, did Grandpa George tell you a secret?",
+     "th": "Tom คุณปู่ George เล่าความลับอะไรให้ฟังหรือเปล่า",
+     "next": "call_20",
+     "need": [
+      "c_c_chess",
+      "!call_20"
+     ]
+    },
+    {
+     "en": "Tom, what do you do at Ben's house?",
+     "th": "Tom ปกติไปทำอะไรที่บ้านเบน",
+     "next": "call_14",
+     "need": [
+      "!call_14"
+     ]
+    },
+    {
+     "en": "I'll drive to the lake and find Walter.",
+     "th": "ผมจะขับรถไปหา Walter ที่ทะเลสาบ",
+     "next": "call_36",
+     "need": [
+      "c_c_long",
+      "!call_36"
+     ]
+    },
+    {
+     "en": "I'll drive to the lake and find Walter.",
+     "th": "ผมจะขับรถไปหา Walter ที่ทะเลสาบ",
+     "next": "call_36",
+     "need": [
+      "c_c_fishing",
+      "!c_c_long",
+      "!call_36"
+     ]
+    },
+    {
+     "en": "I'll drive to the lake and find Walter.",
+     "th": "ผมจะขับรถไปหา Walter ที่ทะเลสาบ",
+     "next": "call_36",
+     "need": [
+      "c_c_walter",
+      "!c_c_fishing",
+      "!c_c_long",
+      "!call_36"
+     ]
+    },
+    {
+     "en": "I'll go back to Aunt Helen.",
+     "th": "ผมจะกลับไปหาป้า Helen",
+     "next": "call_19"
+    }
+   ]
+  },
+  "call_36": {
+   "speaker": "walter",
+   "mood": "lie",
+   "place": "call_lake",
+   "en": "Good morning! I'm Walter. A boy? No, no, there's no boy here. I live alone. It's just me and the fish!",
+   "th": "อรุณสวัสดิ์! ผม Walter ครับ เด็กผู้ชายเหรอ ไม่มีๆ ที่นี่ไม่มีเด็กหรอก ผมอยู่คนเดียว มีแค่ผมกับปลา!",
+   "lock": true,
+   "clues": [
+    "c_c_alone"
+   ],
+   "options": [
+    {
+     "en": "Walter, why are there two plates of pancakes?",
+     "th": "Walter ทำไมมีแพนเค้กสองจานล่ะครับ",
+     "next": "call_37",
+     "need": [
+      "call_36",
+      "!call_37"
+     ]
+    },
+    {
+     "en": "Walter, is that your green truck?",
+     "th": "Walter รถกระบะสีเขียวคันนั้นของคุณใช่ไหม",
+     "next": "call_38",
+     "need": [
+      "call_36",
+      "c_c_truck",
+      "!call_38"
+     ]
+    },
+    {
+     "en": "Lucy, do you know an old man with a fishing hat?",
+     "th": "Lucy รู้จักชายแก่ที่ใส่หมวกตกปลาไหม",
+     "next": "call_21",
+     "need": [
+      "c_c_driver",
+      "!call_21"
+     ]
+    },
+    {
+     "en": "I'll go back to Aunt Helen.",
+     "th": "ผมจะกลับไปหาป้า Helen",
+     "next": "call_19"
+    }
+   ]
+  },
+  "call_37": {
+   "speaker": "walter",
+   "mood": "worried",
+   "place": "call_lake",
+   "en": "Two plates? Well, I... I'm very hungry today! Fishing is hard work. Please don't go into the kitchen, Detective.",
+   "th": "สองจานเหรอ คือ... วันนี้ผมหิวมาก! ตกปลามันเหนื่อยนะ อย่าเข้าไปในครัวเลยนะคุณนักสืบ",
+   "lock": true,
+   "clues": [
+    "c_c_plates"
+   ],
+   "options": [
+    {
+     "en": "Tom, Ben's parents know it was Walter. Please tell me the truth.",
+     "th": "Tom พ่อแม่ของเบนรู้แล้วว่าเป็น Walter บอกความจริงมาเถอะ",
+     "next": "call_24",
+     "need": [
+      "c_c_walter",
+      "c_c_secret"
+     ]
+    },
+    {
+     "en": "Walter, is that your green truck?",
+     "th": "Walter รถกระบะสีเขียวคันนั้นของคุณใช่ไหม",
+     "next": "call_38",
+     "need": [
+      "call_36",
+      "c_c_truck",
+      "!call_38"
+     ]
+    },
+    {
+     "en": "Max saw Ben in your truck on Thursday.",
+     "th": "Max เห็นเบนขึ้นรถของคุณเมื่อวันพฤหัส",
+     "next": "call_39",
+     "need": [
+      "c_c_green",
+      "!call_39"
+     ]
+    },
+    {
+     "en": "Lucy, please ask them whose voice it was.",
+     "th": "Lucy ช่วยถามพวกเขาหน่อยว่าเป็นเสียงของใคร",
+     "next": "call_17",
+     "need": [
+      "c_c_voice",
+      "!call_17"
+     ]
+    },
+    {
+     "en": "Tom, did Grandpa George tell you a secret?",
+     "th": "Tom คุณปู่ George เล่าความลับอะไรให้ฟังหรือเปล่า",
+     "next": "call_20",
+     "need": [
+      "c_c_chess",
+      "!call_20"
+     ]
+    },
+    {
+     "en": "I'll go back to Aunt Helen.",
+     "th": "ผมจะกลับไปหาป้า Helen",
+     "next": "call_19"
+    }
+   ]
+  },
+  "call_38": {
+   "speaker": "walter",
+   "mood": "lie",
+   "place": "call_lake",
+   "en": "Yes, that old truck is mine. I only use it for shopping. And for fishing. And... no, that's all!",
+   "th": "ใช่ครับ รถเก่าคันนั้นของผมเอง ผมใช้แค่ไปซื้อของ แล้วก็ไปตกปลา แล้วก็... ไม่มีแล้ว แค่นั้นแหละ!",
+   "lock": true,
+   "clues": [
+    "c_c_green"
+   ],
+   "options": [
+    {
+     "en": "Max saw Ben in your truck on Thursday.",
+     "th": "Max เห็นเบนขึ้นรถของคุณเมื่อวันพฤหัส",
+     "next": "call_39",
+     "need": [
+      "c_c_green",
+      "!call_39"
+     ]
+    },
+    {
+     "en": "Walter, why are there two plates of pancakes?",
+     "th": "Walter ทำไมมีแพนเค้กสองจานล่ะครับ",
+     "next": "call_37",
+     "need": [
+      "call_36",
+      "!call_37"
+     ]
+    },
+    {
+     "en": "Tom, Ben's parents know it was Walter. Please tell me the truth.",
+     "th": "Tom พ่อแม่ของเบนรู้แล้วว่าเป็น Walter บอกความจริงมาเถอะ",
+     "next": "call_24",
+     "need": [
+      "c_c_walter",
+      "c_c_secret"
+     ]
+    },
+    {
+     "en": "I'll go back to Aunt Helen.",
+     "th": "ผมจะกลับไปหาป้า Helen",
+     "next": "call_19"
+    }
+   ]
+  },
+  "call_39": {
+   "speaker": "walter",
+   "mood": "worried",
+   "place": "call_lake",
+   "en": "Oh dear. George said nobody would see us! I mean... nobody would see the fish. Please, go and talk to George.",
+   "th": "ตายจริง George บอกว่าจะไม่มีใครเห็นเรานี่นา! เอ่อ หมายถึง... ไม่มีใครเห็นปลา ไปคุยกับ George เถอะครับ",
+   "lock": true,
+   "clues": [
+    "c_c_nobody"
+   ],
+   "options": [
+    {
+     "en": "Tom, Ben's parents know it was Walter. Please tell me the truth.",
+     "th": "Tom พ่อแม่ของเบนรู้แล้วว่าเป็น Walter บอกความจริงมาเถอะ",
+     "next": "call_24",
+     "need": [
+      "c_c_walter",
+      "c_c_secret"
+     ]
+    },
+    {
+     "en": "I'd like to talk to Grandpa George.",
+     "th": "ผมอยากคุยกับคุณปู่ George",
+     "next": "call_32",
+     "need": [
+      "call_10",
+      "!call_32"
+     ]
+    },
+    {
+     "en": "Grandpa George, did you hear the phone call?",
+     "th": "คุณปู่ George ได้ยินสายโทรศัพท์นั้นไหมครับ",
+     "next": "call_33",
+     "need": [
+      "call_32",
+      "!call_33"
+     ]
+    },
+    {
+     "en": "Walter, why are there two plates of pancakes?",
+     "th": "Walter ทำไมมีแพนเค้กสองจานล่ะครับ",
+     "next": "call_37",
+     "need": [
+      "call_36",
+      "!call_37"
+     ]
+    },
+    {
+     "en": "Lucy, please ask them whose voice it was.",
+     "th": "Lucy ช่วยถามพวกเขาหน่อยว่าเป็นเสียงของใคร",
+     "next": "call_17",
+     "need": [
+      "c_c_voice",
+      "!call_17"
+     ]
+    },
+    {
+     "en": "Tom, did Grandpa George tell you a secret?",
+     "th": "Tom คุณปู่ George เล่าความลับอะไรให้ฟังหรือเปล่า",
+     "next": "call_20",
+     "need": [
+      "c_c_chess",
+      "!call_20"
+     ]
+    },
+    {
+     "en": "Tom, what do you do at Ben's house?",
+     "th": "Tom ปกติไปทำอะไรที่บ้านเบน",
+     "next": "call_14",
+     "need": [
+      "!call_14"
+     ]
+    },
+    {
+     "en": "I'll go back to Aunt Helen.",
+     "th": "ผมจะกลับไปหาป้า Helen",
+     "next": "call_19"
+    }
+   ]
+  },
+  "call_40": {
+   "speaker": "tom",
+   "mood": "sad",
+   "place": "call_living",
+   "en": "Grandpa George, I'm sorry. I broke my promise. But Ben's mom and dad already know that it was Walter.",
+   "th": "คุณปู่ George ครับ ผมขอโทษ ผมผิดสัญญา แต่พ่อกับแม่ของเบนรู้แล้วว่าเป็น Walter",
+   "lock": true,
+   "clues": [],
+   "options": [
+    {
+     "en": "Grandpa George, is this true?",
+     "th": "คุณปู่ George เรื่องนี้จริงไหมครับ",
+     "next": "call_41",
+     "need": [
+      "!call_41"
+     ]
+    }
+   ]
+  },
+  "call_41": {
+   "speaker": "george",
+   "mood": "sad",
+   "place": "call_living",
+   "en": "They know? Oh, Tom, don't be sorry. You did the right thing. It was my idea, Detective. All of it.",
+   "th": "พวกเขารู้แล้วเหรอ โธ่ Tom ไม่ต้องขอโทษหรอก หนูทำถูกแล้ว มันเป็นความคิดของปู่เองคุณนักสืบ ทั้งหมดเลย",
+   "lock": true,
+   "clues": [
+    "c_c_idea"
+   ],
+   "options": [
+    {
+     "en": "Why did you do it, Grandpa George?",
+     "th": "คุณปู่ George ทำแบบนี้ทำไมครับ",
+     "next": "call_42",
+     "need": [
+      "!call_42"
+     ]
+    },
+    {
+     "en": "Everyone was very worried about Ben.",
+     "th": "ทุกคนเป็นห่วงเบนมากเลยนะครับ",
+     "next": "call_43",
+     "need": [
+      "!call_43"
+     ]
+    }
+   ]
+  },
+  "call_42": {
+   "speaker": "george",
+   "mood": "sad",
+   "place": "call_living",
+   "en": "My son and his wife were shouting every night, and Ben cried in his room. I thought a big worry would bring them together.",
+   "th": "ลูกชายปู่กับเมียตะโกนใส่กันทุกคืน เบนก็ร้องไห้อยู่ในห้อง ปู่คิดว่าถ้ามีเรื่องให้ห่วงมากๆ พวกเขาจะกลับมารักกัน",
+   "lock": true,
+   "clues": [
+    "c_c_why"
+   ],
+   "options": [
+    {
+     "en": "Everyone was very worried about Ben.",
+     "th": "ทุกคนเป็นห่วงเบนมากเลยนะครับ",
+     "next": "call_43",
+     "need": [
+      "!call_43"
+     ]
+    },
+    {
+     "en": "What do you want to do now?",
+     "th": "แล้วตอนนี้คุณปู่อยากทำยังไงครับ",
+     "next": "call_44",
+     "need": [
+      "call_42"
+     ]
+    }
+   ]
+  },
+  "call_43": {
+   "speaker": "george",
+   "mood": "sad",
+   "place": "call_living",
+   "en": "I know. Helen couldn't sleep, and I felt worse every day. It was a very bad plan. Old men can be wrong, too.",
+   "th": "ปู่รู้ Helen นอนไม่หลับ ส่วนปู่ก็รู้สึกแย่ลงทุกวัน มันเป็นแผนที่แย่มาก คนแก่ก็ทำผิดได้เหมือนกัน",
+   "lock": true,
+   "clues": [],
+   "options": [
+    {
+     "en": "Why did you do it, Grandpa George?",
+     "th": "คุณปู่ George ทำแบบนี้ทำไมครับ",
+     "next": "call_42",
+     "need": [
+      "!call_42"
+     ]
+    },
+    {
+     "en": "What do you want to do now?",
+     "th": "แล้วตอนนี้คุณปู่อยากทำยังไงครับ",
+     "next": "call_44",
+     "need": [
+      "call_42"
+     ]
+    }
+   ]
+  },
+  "call_44": {
+   "speaker": "george",
+   "mood": "worried",
+   "place": "call_living",
+   "en": "I want to bring Ben home and say sorry. But I'm afraid they won't forgive me. Will you come to the lake with me?",
+   "th": "ปู่อยากพาเบนกลับบ้านแล้วขอโทษทุกคน แต่ปู่กลัวว่าพวกเขาจะไม่ให้อภัย ไปที่ทะเลสาบกับปู่ได้ไหม",
+   "lock": true,
+   "clues": [],
+   "options": [
+    {
+     "en": "Of course. Let's go and get Ben together.",
+     "th": "ได้เลยครับ ไปรับเบนด้วยกัน",
+     "next": "call_45"
+    }
+   ]
+  },
+  "call_45": {
+   "speaker": "walter",
+   "mood": "happy",
+   "place": "call_lake",
+   "en": "George! Detective! So it's over? Oh, good. I'm a terrible actor! I practiced that phone call for two days.",
+   "th": "George! คุณนักสืบ! จบแล้วใช่ไหม เฮ้อ โล่งอก ผมแสดงละครไม่เก่งเลย! ซ้อมพูดโทรศัพท์อยู่ตั้งสองวัน",
+   "lock": true,
+   "clues": [],
+   "options": [
+    {
+     "en": "Where is Ben? Can we see him?",
+     "th": "เบนอยู่ไหนครับ ขอเจอเขาหน่อยได้ไหม",
+     "next": "call_46",
+     "need": [
+      "!call_46"
+     ]
+    },
+    {
+     "en": "Walter, why did you help George?",
+     "th": "Walter ทำไมคุณถึงช่วย George",
+     "next": "call_47",
+     "need": [
+      "!call_47"
+     ]
+    }
+   ]
+  },
+  "call_46": {
+   "speaker": "walter",
+   "mood": "normal",
+   "place": "call_lake",
+   "en": "He's inside, making pancakes. He misses his mom and dad. Last night he asked me, 'Are they still shouting?'",
+   "th": "เขาอยู่ข้างใน กำลังทำแพนเค้ก เขาคิดถึงพ่อกับแม่นะ เมื่อคืนเขาถามผมว่า \"พวกเขายังตะโกนใส่กันอยู่ไหม\"",
+   "lock": true,
+   "clues": [
+    "c_c_miss"
+   ],
+   "options": [
+    {
+     "en": "Walter, why did you help George?",
+     "th": "Walter ทำไมคุณถึงช่วย George",
+     "next": "call_47",
+     "need": [
+      "!call_47"
+     ]
+    },
+    {
+     "en": "Grandpa George should tell them the truth himself.",
+     "th": "คุณปู่ George ควรบอกความจริงกับพวกเขาด้วยตัวเอง",
+     "next": "call_48"
+    },
+    {
+     "en": "Let's bring Ben home. His parents need to hear him.",
+     "th": "พาเบนกลับบ้านกันเถอะ พ่อแม่ต้องฟังสิ่งที่เขารู้สึก",
+     "next": "call_49"
+    }
+   ]
+  },
+  "call_47": {
+   "speaker": "walter",
+   "mood": "sad",
+   "place": "call_lake",
+   "en": "When my wife died, George came here every day and made me laugh. So when he asked for my help, I couldn't say no.",
+   "th": "ตอนภรรยาผมเสีย George มาหาผมทุกวันแล้วทำให้ผมหัวเราะได้ พอเขาขอให้ช่วย ผมเลยปฏิเสธไม่ลง",
+   "lock": true,
+   "clues": [],
+   "options": [
+    {
+     "en": "Where is Ben? Can we see him?",
+     "th": "เบนอยู่ไหนครับ ขอเจอเขาหน่อยได้ไหม",
+     "next": "call_46",
+     "need": [
+      "!call_46"
+     ]
+    },
+    {
+     "en": "Grandpa George should tell them the truth himself.",
+     "th": "คุณปู่ George ควรบอกความจริงกับพวกเขาด้วยตัวเอง",
+     "next": "call_48",
+     "need": [
+      "call_46"
+     ]
+    },
+    {
+     "en": "Let's bring Ben home. His parents need to hear him.",
+     "th": "พาเบนกลับบ้านกันเถอะ พ่อแม่ต้องฟังสิ่งที่เขารู้สึก",
+     "next": "call_49",
+     "need": [
+      "call_46"
+     ]
+    }
+   ]
+  },
+  "call_48": {
+   "speaker": "george",
+   "mood": "sad",
+   "place": "call_porch",
+   "en": "I'm so sorry, everyone. I lied to you, and I scared you. I only wanted my family back. Please talk to each other.",
+   "th": "ปู่ขอโทษทุกคนจริงๆ ปู่โกหก แล้วก็ทำให้ทุกคนตกใจ ปู่แค่อยากได้ครอบครัวของปู่คืนมา คุยกันดีๆ เถอะนะ",
+   "lock": true,
+   "clues": [],
+   "options": [
+    {
+     "en": "Thank you for telling the truth, Grandpa George.",
+     "th": "ขอบคุณที่พูดความจริงนะครับคุณปู่ George",
+     "next": "call_28"
+    },
+    {
+     "en": "Tom, was it hard to break your promise?",
+     "th": "Tom ผิดสัญญาแบบนั้นลำบากใจไหม",
+     "next": "call_50"
+    }
+   ]
+  },
+  "call_49": {
+   "speaker": "walter",
+   "mood": "sad",
+   "place": "call_porch",
+   "en": "I was the man on the phone, and I'm very sorry. Now please, everybody, sit down. Ben has something to say.",
+   "th": "ผมเองครับที่โทรมา ผมขอโทษจริงๆ เอาล่ะ ขอให้ทุกคนนั่งลงก่อนนะครับ เบนมีเรื่องอยากพูด",
+   "lock": true,
+   "clues": [],
+   "options": [
+    {
+     "en": "Go on, Ben. We are all listening.",
+     "th": "พูดเลยเบน พวกเราทุกคนฟังอยู่",
+     "next": "call_29"
     }
    ]
   },
@@ -1499,6 +2484,18 @@
    "ending": true,
    "end_title": "ฉากจบที่ 4: แจ้งตำรวจ",
    "end_text": "เบนปลอดภัย และคุณปู่ต้องอธิบายทุกอย่างให้ตำรวจฟัง ในชีวิตจริงถ้ามีเด็กหาย การแจ้งตำรวจทันทีคือสิ่งที่ถูกต้อง แต่คุณยังไม่รู้ว่าคุณปู่ทำไปเพราะอะไร ลองเล่นอีกครั้งดูนะ"
+  },
+  "call_50": {
+   "speaker": "tom",
+   "mood": "happy",
+   "place": "call_home",
+   "en": "It was very hard. But a true friend tells the truth when someone is hurting. And Grandpa George still plays chess with me!",
+   "th": "ลำบากใจมากครับ แต่เพื่อนแท้ต้องพูดความจริงเวลาที่มีคนกำลังเจ็บปวด แล้วคุณปู่ George ก็ยังเล่นหมากรุกกับผมเหมือนเดิม!",
+   "lock": true,
+   "clues": [],
+   "ending": true,
+   "end_title": "ฉากจบที่ 5: เพื่อนแท้",
+   "end_text": "Tom ได้เรียนรู้ว่าความลับที่ทำให้คนอื่นเจ็บปวดไม่จำเป็นต้องเก็บไว้ คุณปู่ขอบคุณเขาที่กล้าพูด และเบนก็ได้กลับบ้าน"
   }
  }
 }

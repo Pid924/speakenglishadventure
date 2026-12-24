@@ -421,7 +421,7 @@ const STORIES := [
 	{"id": "call", "title": "The Strange Phone Call", "th": "สายโทรศัพท์ปริศนา", "file": "res://call.json", "icon": "phone",
 		"sub": "เกมสืบคดีเด็กหาย ฝึกพูดภาษาอังกฤษ", "end": "",
 		"desc": "เบนถูกลักพาตัว แต่คนร้ายไม่เรียกร้องอะไร และพ่อแม่ก็ไม่ยอมแจ้งความ ป้า Helen ขอให้คุณช่วยสืบ วานเพื่อนสามคนของเบนไปหาเบาะแสในบ้าน แล้วหาให้เจอว่าใครอยู่เบื้องหลัง",
-		"tag": "สืบคดี · ครอบครัวและเพื่อน · 4 ฉากจบ"},
+		"tag": "สืบคดี · ครอบครัวและเพื่อน · 5 ฉากจบ"},
 ]
 var cur_story: Dictionary = {}
 const MISS_CHOICES := [["อัตโนมัติ", -1], ["0 คำ", 0], ["1 คำ", 1], ["2 คำ", 2], ["3 คำ", 3]]
@@ -450,7 +450,7 @@ func _load_i18n() -> void:
 		if d is Dictionary:
 			i18n = d
 ## เปลี่ยนเลขนี้ทุกครั้งที่อัปเดตเกม
-const VERSION := "v1.6.0 · 2026-12-24"
+const VERSION := "v1.7.0 · 2026-12-25"
 
 var menu_card: PanelContainer
 var story_card: PanelContainer
