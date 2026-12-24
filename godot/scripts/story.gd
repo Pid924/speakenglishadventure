@@ -108,7 +108,9 @@ func options_for(id: String) -> Array:
 	if solved() and not n.get("final", false):
 		return [data["solve"]["option"]]
 	if n.get("lock", false):
-		return n["options"].duplicate(true)
+		# ช้อยที่มี need จะโผล่เมื่อเงื่อนไขครบ เรียงตามความสำคัญ เอาไม่เกิน 4
+		var lk: Array = n["options"].filter(func(o): return ok(o.get("need")))
+		return lk.slice(0, MAX_OPTIONS).duplicate(true)
 	var cur: String = n["speaker"]
 	var out: Array = []
 	for o in n.get("options", []):

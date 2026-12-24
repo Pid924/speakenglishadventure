@@ -1,0 +1,1504 @@
+{
+ "title": "The Strange Phone Call",
+ "start": "call_01",
+ "characters": {
+  "helen": {
+   "name": "Aunt Helen",
+   "gender": "f",
+   "role": "ป้าของเบน อายุ 45",
+   "place": "call_cafe"
+  },
+  "max": {
+   "name": "Max",
+   "gender": "boy",
+   "role": "เพื่อนของเบน ชอบเตะบอล อายุ 10",
+   "place": "call_park"
+  },
+  "lucy": {
+   "name": "Lucy",
+   "gender": "girl",
+   "role": "เพื่อนของเบน ช่างสังเกต อายุ 10",
+   "place": "call_street"
+  },
+  "tom": {
+   "name": "Tom",
+   "gender": "boy",
+   "role": "เพื่อนของเบน ขี้อาย ชอบหมากรุก อายุ 10",
+   "place": "call_tree"
+  }
+ },
+ "clues": [
+  {
+   "id": "c_c_gone",
+   "th": "มีคนโทรมาบอกว่าลักพาตัวเบนไป แต่พ่อแม่ไม่ยอมแจ้งตำรวจ"
+  },
+  {
+   "id": "c_c_nomoney",
+   "th": "คนร้ายสั่งห้ามแจ้งตำรวจ แต่ไม่ได้เรียกร้องอะไรเลย"
+  },
+  {
+   "id": "c_c_fine",
+   "th": "พ่อแม่ของเบนบอกว่าเบนปลอดภัยดี ทั้งที่ยังไม่มีใครเจอตัว"
+  },
+  {
+   "id": "c_c_friends",
+   "th": "พ่อแม่ของเบนรู้จัก Max, Lucy และ Tom ดี เด็กๆ จึงเข้าออกบ้านได้"
+  },
+  {
+   "id": "c_c_house",
+   "th": "คุณปู่ George อยู่บ้านเดียวกับเบน และพ่อแม่ของเบนทะเลาะกันบ่อย"
+  },
+  {
+   "id": "c_c_friday",
+   "th": "Max: เบนหายไปจากสนามบอลตั้งแต่วันศุกร์"
+  },
+  {
+   "id": "c_c_shout",
+   "th": "Lucy: พ่อแม่ของเบนตะโกนใส่กันตลอด เบนเศร้ามาก"
+  },
+  {
+   "id": "c_c_nervous",
+   "th": "Tom ดูลุกลี้ลุกลนเหมือนปิดบังอะไรอยู่"
+  },
+  {
+   "id": "c_c_truck",
+   "th": "Max: วันพฤหัสเย็น เบนขึ้นรถกระบะเก่าสีเขียวพร้อมกระเป๋าใบใหญ่ แถมยังยิ้มด้วย"
+  },
+  {
+   "id": "c_c_cake",
+   "th": "Max: คุณปู่นั่งกินเค้กดูทีวี ไม่ห่วงเบนเลย"
+  },
+  {
+   "id": "c_c_split",
+   "th": "Lucy: พ่อแม่ของเบนกำลังจะแยกทางกัน"
+  },
+  {
+   "id": "c_c_voice",
+   "th": "Lucy ได้ยินพ่อของเบนกระซิบว่า \"ผมจำเสียงนั้นได้\""
+  },
+  {
+   "id": "c_c_games",
+   "th": "Tom รู้ว่าเบนเอาเกมโปรดติดตัวไปด้วย"
+  },
+  {
+   "id": "c_c_chess",
+   "th": "Tom เล่นหมากรุกกับคุณปู่ทุกวันเสาร์ คุณปู่เล่าให้เขาฟังทุกเรื่อง"
+  },
+  {
+   "id": "c_c_driver",
+   "th": "Max: คนขับรถกระบะเป็นชายแก่ใส่หมวกตกปลา"
+  },
+  {
+   "id": "c_c_photo",
+   "th": "ในบ้านมีรูปคุณปู่ตกปลากับคนขับรถกระบะสีเขียว",
+   "key": true
+  },
+  {
+   "id": "c_c_fishing",
+   "th": "Lucy: ชายใส่หมวกตกปลาคือ Walter เขาไปตกปลากับคุณปู่ทุกวันอาทิตย์"
+  },
+  {
+   "id": "c_c_walter",
+   "th": "พ่อแม่ของเบนจับได้แล้วว่าคนที่โทรมาคือ Walter เพื่อนของคุณปู่",
+   "key": true
+  },
+  {
+   "id": "c_c_quiet",
+   "th": "ตั้งแต่มีสายโทรมา พ่อแม่ของเบนก็ไม่ทะเลาะกันอีกเลย"
+  },
+  {
+   "id": "c_c_secret",
+   "th": "Tom รู้ความลับของคุณปู่ แต่สัญญาไว้ว่าจะไม่บอกใคร",
+   "key": true
+  },
+  {
+   "id": "c_c_confess",
+   "th": "คุณปู่ยอมรับกับ Tom ว่าเป็นคนวางแผนเอง และให้ Walter โทรมาขู่",
+   "key": true
+  },
+  {
+   "id": "c_c_why",
+   "th": "คุณปู่อยากให้พ่อแม่ของเบนเลิกทะเลาะกันและไม่แยกทางกัน",
+   "key": true
+  },
+  {
+   "id": "c_c_safe",
+   "th": "เบนปลอดภัย อยู่ที่บ้านของ Walter ริมทะเลสาบ",
+   "key": true
+  }
+ ],
+ "nodes": {
+  "call_01": {
+   "speaker": "helen",
+   "mood": "worried",
+   "place": "call_cafe",
+   "en": "Thank you for coming, Detective. My nephew Ben is gone! A man called and said he kidnapped him, but Ben's parents won't call the police.",
+   "th": "ขอบคุณที่มานะคะคุณนักสืบ เบนหลานชายของฉันหายตัวไป! มีผู้ชายโทรมาบอกว่าลักพาตัวเขาไป แต่พ่อแม่ของเบนไม่ยอมแจ้งตำรวจค่ะ",
+   "lock": true,
+   "clues": [
+    "c_c_gone"
+   ],
+   "options": [
+    {
+     "en": "What did the caller say?",
+     "th": "คนที่โทรมาพูดว่าอะไร",
+     "next": "call_02",
+     "need": [
+      "!call_02"
+     ]
+    },
+    {
+     "en": "Why won't they call the police?",
+     "th": "ทำไมพวกเขาไม่ยอมแจ้งตำรวจ",
+     "next": "call_03",
+     "need": [
+      "!call_03"
+     ]
+    },
+    {
+     "en": "Who are Ben's friends?",
+     "th": "เพื่อนของเบนมีใครบ้าง",
+     "next": "call_04",
+     "need": [
+      "!call_04"
+     ]
+    }
+   ]
+  },
+  "call_02": {
+   "speaker": "helen",
+   "mood": "worried",
+   "place": "call_cafe",
+   "en": "He said, 'We have Ben. Don't call the police.' Then he hung up. He didn't ask for any money. Isn't that strange?",
+   "th": "เขาพูดว่า \"เบนอยู่กับเรา ห้ามแจ้งตำรวจ\" แล้วก็วางสายไป ไม่ได้เรียกเงินเลยสักบาท แปลกไหมคะ",
+   "lock": true,
+   "clues": [
+    "c_c_nomoney"
+   ],
+   "options": [
+    {
+     "en": "Why won't they call the police?",
+     "th": "ทำไมพวกเขาไม่ยอมแจ้งตำรวจ",
+     "next": "call_03",
+     "need": [
+      "!call_03"
+     ]
+    },
+    {
+     "en": "Who are Ben's friends?",
+     "th": "เพื่อนของเบนมีใครบ้าง",
+     "next": "call_04",
+     "need": [
+      "!call_04"
+     ]
+    },
+    {
+     "en": "Who lives in Ben's house?",
+     "th": "มีใครอยู่ในบ้านของเบนบ้าง",
+     "next": "call_05",
+     "need": [
+      "!call_05"
+     ]
+    },
+    {
+     "en": "I'll go and talk to Max.",
+     "th": "ผมจะไปคุยกับ Max",
+     "next": "call_06",
+     "need": [
+      "call_04"
+     ]
+    }
+   ]
+  },
+  "call_03": {
+   "speaker": "helen",
+   "mood": "angry",
+   "place": "call_cafe",
+   "en": "I don't know! They told me to stay out of it. They say Ben is fine. But how can they know that?",
+   "th": "ฉันไม่รู้ค่ะ! พวกเขาบอกให้ฉันอย่ายุ่ง บอกว่าเบนสบายดี แต่พวกเขาจะรู้ได้ยังไงล่ะคะ",
+   "lock": true,
+   "clues": [
+    "c_c_fine"
+   ],
+   "options": [
+    {
+     "en": "What did the caller say?",
+     "th": "คนที่โทรมาพูดว่าอะไร",
+     "next": "call_02",
+     "need": [
+      "!call_02"
+     ]
+    },
+    {
+     "en": "Who are Ben's friends?",
+     "th": "เพื่อนของเบนมีใครบ้าง",
+     "next": "call_04",
+     "need": [
+      "!call_04"
+     ]
+    },
+    {
+     "en": "Who lives in Ben's house?",
+     "th": "มีใครอยู่ในบ้านของเบนบ้าง",
+     "next": "call_05",
+     "need": [
+      "!call_05"
+     ]
+    },
+    {
+     "en": "A child is missing. I think we should call the police.",
+     "th": "มีเด็กหายไปทั้งคน ผมว่าเราควรแจ้งตำรวจ",
+     "next": "call_23",
+     "need": [
+      "!call_23"
+     ]
+    }
+   ]
+  },
+  "call_04": {
+   "speaker": "helen",
+   "mood": "normal",
+   "place": "call_cafe",
+   "en": "Max, Lucy and Tom. Ben's parents know them well, so they can visit the house anytime. Maybe they can help you find out more.",
+   "th": "มี Max, Lucy แล้วก็ Tom ค่ะ พ่อแม่ของเบนรู้จักเด็กสามคนนี้ดี เข้าออกบ้านได้ตลอด พวกเขาอาจช่วยคุณสืบได้นะคะ",
+   "lock": true,
+   "clues": [
+    "c_c_friends"
+   ],
+   "options": [
+    {
+     "en": "I'll go and talk to Max.",
+     "th": "ผมจะไปคุยกับ Max",
+     "next": "call_06",
+     "need": [
+      "call_04"
+     ]
+    },
+    {
+     "en": "I'll go and talk to Lucy.",
+     "th": "ผมจะไปคุยกับ Lucy",
+     "next": "call_07",
+     "need": [
+      "call_04"
+     ]
+    },
+    {
+     "en": "I'll go and talk to Tom.",
+     "th": "ผมจะไปคุยกับ Tom",
+     "next": "call_08",
+     "need": [
+      "call_04"
+     ]
+    },
+    {
+     "en": "Who lives in Ben's house?",
+     "th": "มีใครอยู่ในบ้านของเบนบ้าง",
+     "next": "call_05",
+     "need": [
+      "!call_05"
+     ]
+    }
+   ]
+  },
+  "call_05": {
+   "speaker": "helen",
+   "mood": "sad",
+   "place": "call_cafe",
+   "en": "Ben, his parents and Grandpa George. Ben's parents fight a lot these days. It's very hard for the boy.",
+   "th": "มีเบน พ่อแม่ แล้วก็คุณปู่ George ค่ะ ช่วงนี้พ่อแม่ของเบนทะเลาะกันบ่อยมาก หลานคงลำบากใจน่าดู",
+   "lock": true,
+   "clues": [
+    "c_c_house"
+   ],
+   "options": [
+    {
+     "en": "Who are Ben's friends?",
+     "th": "เพื่อนของเบนมีใครบ้าง",
+     "next": "call_04",
+     "need": [
+      "!call_04"
+     ]
+    },
+    {
+     "en": "What did the caller say?",
+     "th": "คนที่โทรมาพูดว่าอะไร",
+     "next": "call_02",
+     "need": [
+      "!call_02"
+     ]
+    },
+    {
+     "en": "Why won't they call the police?",
+     "th": "ทำไมพวกเขาไม่ยอมแจ้งตำรวจ",
+     "next": "call_03",
+     "need": [
+      "!call_03"
+     ]
+    },
+    {
+     "en": "I'll go and talk to Max.",
+     "th": "ผมจะไปคุยกับ Max",
+     "next": "call_06",
+     "need": [
+      "call_04"
+     ]
+    }
+   ]
+  },
+  "call_06": {
+   "speaker": "max",
+   "mood": "normal",
+   "place": "call_park",
+   "en": "Hi! I'm Max. Ben and I play football every day. But he didn't come on Friday. That never happens!",
+   "th": "หวัดดีครับ! ผม Max ครับ ผมกับเบนเตะบอลกันทุกวันเลย แต่วันศุกร์เขาไม่มา ไม่เคยเป็นแบบนี้เลยนะ!",
+   "lock": true,
+   "clues": [
+    "c_c_friday"
+   ],
+   "options": [
+    {
+     "en": "Max, when did you last see Ben?",
+     "th": "Max หนูเห็นเบนครั้งล่าสุดเมื่อไหร่",
+     "next": "call_09",
+     "need": [
+      "!call_09"
+     ]
+    },
+    {
+     "en": "Max, can you visit Ben's house for me?",
+     "th": "Max ช่วยแวะไปบ้านเบนให้หน่อยได้ไหม",
+     "next": "call_10",
+     "need": [
+      "!call_10"
+     ]
+    },
+    {
+     "en": "Did you see the driver?",
+     "th": "หนูเห็นคนขับไหม",
+     "next": "call_15",
+     "need": [
+      "c_c_truck",
+      "!call_15"
+     ]
+    },
+    {
+     "en": "Max, please look for the driver at Ben's house.",
+     "th": "Max ช่วยดูที่บ้านเบนหน่อยว่ามีอะไรเกี่ยวกับคนขับไหม",
+     "next": "call_16",
+     "need": [
+      "c_c_driver",
+      "call_10",
+      "!call_16"
+     ]
+    },
+    {
+     "en": "I'll go and talk to Lucy.",
+     "th": "ผมจะไปคุยกับ Lucy",
+     "next": "call_07",
+     "need": [
+      "call_04"
+     ]
+    },
+    {
+     "en": "I'll go and talk to Tom.",
+     "th": "ผมจะไปคุยกับ Tom",
+     "next": "call_08",
+     "need": [
+      "call_04"
+     ]
+    },
+    {
+     "en": "I'll go back to Aunt Helen.",
+     "th": "ผมจะกลับไปหาป้า Helen",
+     "next": "call_19"
+    }
+   ]
+  },
+  "call_07": {
+   "speaker": "lucy",
+   "mood": "normal",
+   "place": "call_street",
+   "en": "I'm Lucy. I notice everything! Ben was very sad last week. He said his parents were always shouting.",
+   "th": "หนูชื่อ Lucy ค่ะ หนูช่างสังเกตนะ! อาทิตย์ก่อนเบนเศร้ามาก เขาบอกว่าพ่อแม่ตะโกนใส่กันตลอดเลย",
+   "lock": true,
+   "clues": [
+    "c_c_shout"
+   ],
+   "options": [
+    {
+     "en": "Lucy, do you know why they were shouting?",
+     "th": "Lucy รู้ไหมว่าพวกเขาตะโกนใส่กันเรื่องอะไร",
+     "next": "call_11",
+     "need": [
+      "!call_11"
+     ]
+    },
+    {
+     "en": "Lucy, can you talk to Ben's parents for me?",
+     "th": "Lucy ช่วยไปคุยกับพ่อแม่ของเบนให้หน่อยได้ไหม",
+     "next": "call_12",
+     "need": [
+      "!call_12"
+     ]
+    },
+    {
+     "en": "Lucy, please ask them whose voice it was.",
+     "th": "Lucy ช่วยถามพวกเขาหน่อยว่าเป็นเสียงของใคร",
+     "next": "call_17",
+     "need": [
+      "c_c_voice",
+      "!call_17"
+     ]
+    },
+    {
+     "en": "Lucy, do you know an old man with a fishing hat?",
+     "th": "Lucy รู้จักชายแก่ที่ใส่หมวกตกปลาไหม",
+     "next": "call_21",
+     "need": [
+      "c_c_driver",
+      "!call_21"
+     ]
+    },
+    {
+     "en": "I'll go and talk to Tom.",
+     "th": "ผมจะไปคุยกับ Tom",
+     "next": "call_08",
+     "need": [
+      "call_04"
+     ]
+    },
+    {
+     "en": "I'll go and talk to Max.",
+     "th": "ผมจะไปคุยกับ Max",
+     "next": "call_06",
+     "need": [
+      "call_04"
+     ]
+    },
+    {
+     "en": "I'll go back to Aunt Helen.",
+     "th": "ผมจะกลับไปหาป้า Helen",
+     "next": "call_19"
+    }
+   ]
+  },
+  "call_08": {
+   "speaker": "tom",
+   "mood": "lie",
+   "place": "call_tree",
+   "en": "I'm Tom. I... I don't know anything about Ben. Can I go home now?",
+   "th": "ผมชื่อ Tom ครับ ผม... ผมไม่รู้อะไรเรื่องเบนเลย ขอกลับบ้านได้หรือยังครับ",
+   "lock": true,
+   "clues": [
+    "c_c_nervous"
+   ],
+   "options": [
+    {
+     "en": "Tom, Ben's parents know it was Walter. Please tell me the truth.",
+     "th": "Tom พ่อแม่ของเบนรู้แล้วว่าเป็น Walter บอกความจริงมาเถอะ",
+     "next": "call_24",
+     "need": [
+      "c_c_walter",
+      "c_c_secret"
+     ]
+    },
+    {
+     "en": "Tom, are you worried about Ben?",
+     "th": "Tom หนูเป็นห่วงเบนไหม",
+     "next": "call_13",
+     "need": [
+      "!call_13"
+     ]
+    },
+    {
+     "en": "Tom, what do you do at Ben's house?",
+     "th": "Tom ปกติไปทำอะไรที่บ้านเบน",
+     "next": "call_14",
+     "need": [
+      "!call_14"
+     ]
+    },
+    {
+     "en": "How do you know he has his games?",
+     "th": "หนูรู้ได้ยังไงว่าเขาเอาเกมไปด้วย",
+     "next": "call_18",
+     "need": [
+      "c_c_games",
+      "!call_18"
+     ]
+    },
+    {
+     "en": "Tom, did Grandpa George tell you a secret?",
+     "th": "Tom คุณปู่ George เล่าความลับอะไรให้ฟังหรือเปล่า",
+     "next": "call_20",
+     "need": [
+      "c_c_chess",
+      "!call_20"
+     ]
+    },
+    {
+     "en": "I'll go and talk to Max.",
+     "th": "ผมจะไปคุยกับ Max",
+     "next": "call_06",
+     "need": [
+      "call_04"
+     ]
+    },
+    {
+     "en": "I'll go and talk to Lucy.",
+     "th": "ผมจะไปคุยกับ Lucy",
+     "next": "call_07",
+     "need": [
+      "call_04"
+     ]
+    },
+    {
+     "en": "I'll go back to Aunt Helen.",
+     "th": "ผมจะกลับไปหาป้า Helen",
+     "next": "call_19"
+    }
+   ]
+  },
+  "call_09": {
+   "speaker": "max",
+   "mood": "happy",
+   "place": "call_park",
+   "en": "On Thursday evening. He got into an old green truck with a big bag. He was smiling! I thought he was going on a trip.",
+   "th": "เย็นวันพฤหัสครับ เขาขึ้นรถกระบะเก่าสีเขียวไปพร้อมกระเป๋าใบใหญ่ เขายิ้มด้วยนะ! ผมนึกว่าเขาจะไปเที่ยว",
+   "lock": true,
+   "clues": [
+    "c_c_truck"
+   ],
+   "options": [
+    {
+     "en": "Did you see the driver?",
+     "th": "หนูเห็นคนขับไหม",
+     "next": "call_15",
+     "need": [
+      "c_c_truck",
+      "!call_15"
+     ]
+    },
+    {
+     "en": "Max, can you visit Ben's house for me?",
+     "th": "Max ช่วยแวะไปบ้านเบนให้หน่อยได้ไหม",
+     "next": "call_10",
+     "need": [
+      "!call_10"
+     ]
+    },
+    {
+     "en": "I'll go and talk to Lucy.",
+     "th": "ผมจะไปคุยกับ Lucy",
+     "next": "call_07",
+     "need": [
+      "call_04"
+     ]
+    },
+    {
+     "en": "I'll go back to Aunt Helen.",
+     "th": "ผมจะกลับไปหาป้า Helen",
+     "next": "call_19"
+    }
+   ]
+  },
+  "call_10": {
+   "speaker": "max",
+   "mood": "happy",
+   "place": "call_park",
+   "en": "I'm back! I said I forgot my ball there. Grandpa George was eating cake and watching TV. He wasn't worried at all!",
+   "th": "ผมกลับมาแล้ว! ผมบอกเขาว่าลืมลูกบอลไว้ คุณปู่ George นั่งกินเค้กดูทีวีอยู่เลย ไม่เห็นจะห่วงเบนสักนิด!",
+   "lock": true,
+   "clues": [
+    "c_c_cake"
+   ],
+   "options": [
+    {
+     "en": "Max, please look for the driver at Ben's house.",
+     "th": "Max ช่วยดูที่บ้านเบนหน่อยว่ามีอะไรเกี่ยวกับคนขับไหม",
+     "next": "call_16",
+     "need": [
+      "c_c_driver",
+      "call_10",
+      "!call_16"
+     ]
+    },
+    {
+     "en": "Max, when did you last see Ben?",
+     "th": "Max หนูเห็นเบนครั้งล่าสุดเมื่อไหร่",
+     "next": "call_09",
+     "need": [
+      "!call_09"
+     ]
+    },
+    {
+     "en": "Did you see the driver?",
+     "th": "หนูเห็นคนขับไหม",
+     "next": "call_15",
+     "need": [
+      "c_c_truck",
+      "!call_15"
+     ]
+    },
+    {
+     "en": "Tom, what do you do at Ben's house?",
+     "th": "Tom ปกติไปทำอะไรที่บ้านเบน",
+     "next": "call_14",
+     "need": [
+      "!call_14"
+     ]
+    },
+    {
+     "en": "I'll go back to Aunt Helen.",
+     "th": "ผมจะกลับไปหาป้า Helen",
+     "next": "call_19"
+    }
+   ]
+  },
+  "call_11": {
+   "speaker": "lucy",
+   "mood": "sad",
+   "place": "call_street",
+   "en": "They want to separate. Ben heard them talking about it. He cried at school, and Grandpa George came to pick him up.",
+   "th": "พวกเขาจะแยกทางกันค่ะ เบนได้ยินตอนที่คุยกัน เขาร้องไห้ที่โรงเรียน แล้วคุณปู่ George ก็มารับกลับ",
+   "lock": true,
+   "clues": [
+    "c_c_split"
+   ],
+   "options": [
+    {
+     "en": "Lucy, can you talk to Ben's parents for me?",
+     "th": "Lucy ช่วยไปคุยกับพ่อแม่ของเบนให้หน่อยได้ไหม",
+     "next": "call_12",
+     "need": [
+      "!call_12"
+     ]
+    },
+    {
+     "en": "Lucy, please ask them whose voice it was.",
+     "th": "Lucy ช่วยถามพวกเขาหน่อยว่าเป็นเสียงของใคร",
+     "next": "call_17",
+     "need": [
+      "c_c_voice",
+      "!call_17"
+     ]
+    },
+    {
+     "en": "Tom, what do you do at Ben's house?",
+     "th": "Tom ปกติไปทำอะไรที่บ้านเบน",
+     "next": "call_14",
+     "need": [
+      "!call_14"
+     ]
+    },
+    {
+     "en": "I'll go back to Aunt Helen.",
+     "th": "ผมจะกลับไปหาป้า Helen",
+     "next": "call_19"
+    }
+   ]
+  },
+  "call_12": {
+   "speaker": "lucy",
+   "mood": "worried",
+   "place": "call_street",
+   "en": "I brought them some cookies. They were whispering, and Ben's dad said, 'I know that voice.' Then they saw me and stopped.",
+   "th": "หนูเอาคุกกี้ไปให้พวกเขาค่ะ พวกเขากระซิบกันอยู่ แล้วพ่อของเบนก็พูดว่า \"ผมจำเสียงนั้นได้\" พอเห็นหนูก็หยุดพูดเลย",
+   "lock": true,
+   "clues": [
+    "c_c_voice"
+   ],
+   "options": [
+    {
+     "en": "Lucy, please ask them whose voice it was.",
+     "th": "Lucy ช่วยถามพวกเขาหน่อยว่าเป็นเสียงของใคร",
+     "next": "call_17",
+     "need": [
+      "c_c_voice",
+      "!call_17"
+     ]
+    },
+    {
+     "en": "Lucy, do you know why they were shouting?",
+     "th": "Lucy รู้ไหมว่าพวกเขาตะโกนใส่กันเรื่องอะไร",
+     "next": "call_11",
+     "need": [
+      "!call_11"
+     ]
+    },
+    {
+     "en": "Lucy, do you know an old man with a fishing hat?",
+     "th": "Lucy รู้จักชายแก่ที่ใส่หมวกตกปลาไหม",
+     "next": "call_21",
+     "need": [
+      "c_c_driver",
+      "!call_21"
+     ]
+    },
+    {
+     "en": "I'll go back to Aunt Helen.",
+     "th": "ผมจะกลับไปหาป้า Helen",
+     "next": "call_19"
+    }
+   ]
+  },
+  "call_13": {
+   "speaker": "tom",
+   "mood": "lie",
+   "place": "call_tree",
+   "en": "Worried? No! I mean, yes! But I'm sure he's fine. He has his favorite games with him.",
+   "th": "ห่วงเหรอครับ ไม่ครับ! เอ๊ย ห่วงครับ! แต่ผมว่าเขาสบายดีแหละ เขามีเกมโปรดติดตัวไปด้วย",
+   "lock": true,
+   "clues": [
+    "c_c_games"
+   ],
+   "options": [
+    {
+     "en": "How do you know he has his games?",
+     "th": "หนูรู้ได้ยังไงว่าเขาเอาเกมไปด้วย",
+     "next": "call_18",
+     "need": [
+      "c_c_games",
+      "!call_18"
+     ]
+    },
+    {
+     "en": "Tom, what do you do at Ben's house?",
+     "th": "Tom ปกติไปทำอะไรที่บ้านเบน",
+     "next": "call_14",
+     "need": [
+      "!call_14"
+     ]
+    },
+    {
+     "en": "Tom, did Grandpa George tell you a secret?",
+     "th": "Tom คุณปู่ George เล่าความลับอะไรให้ฟังหรือเปล่า",
+     "next": "call_20",
+     "need": [
+      "c_c_chess",
+      "!call_20"
+     ]
+    },
+    {
+     "en": "I'll go back to Aunt Helen.",
+     "th": "ผมจะกลับไปหาป้า Helen",
+     "next": "call_19"
+    }
+   ]
+  },
+  "call_14": {
+   "speaker": "tom",
+   "mood": "happy",
+   "place": "call_tree",
+   "en": "I play chess with Grandpa George every Saturday. He's big and round, with a long white beard. He tells me everything!",
+   "th": "ผมเล่นหมากรุกกับคุณปู่ George ทุกวันเสาร์ครับ คุณปู่ตัวอ้วนกลม มีเครายาวสีขาว เขาเล่าให้ผมฟังทุกเรื่องเลย!",
+   "lock": true,
+   "clues": [
+    "c_c_chess"
+   ],
+   "options": [
+    {
+     "en": "Tom, did Grandpa George tell you a secret?",
+     "th": "Tom คุณปู่ George เล่าความลับอะไรให้ฟังหรือเปล่า",
+     "next": "call_20",
+     "need": [
+      "c_c_chess",
+      "!call_20"
+     ]
+    },
+    {
+     "en": "Tom, are you worried about Ben?",
+     "th": "Tom หนูเป็นห่วงเบนไหม",
+     "next": "call_13",
+     "need": [
+      "!call_13"
+     ]
+    },
+    {
+     "en": "How do you know he has his games?",
+     "th": "หนูรู้ได้ยังไงว่าเขาเอาเกมไปด้วย",
+     "next": "call_18",
+     "need": [
+      "c_c_games",
+      "!call_18"
+     ]
+    },
+    {
+     "en": "I'll go back to Aunt Helen.",
+     "th": "ผมจะกลับไปหาป้า Helen",
+     "next": "call_19"
+    }
+   ]
+  },
+  "call_15": {
+   "speaker": "max",
+   "mood": "normal",
+   "place": "call_park",
+   "en": "Yes, it was an old man with a fishing hat. He waved at me! He looked really friendly.",
+   "th": "เห็นครับ เป็นคุณตาแก่ๆ ใส่หมวกตกปลา เขาโบกมือให้ผมด้วย! ดูใจดีมากเลยครับ",
+   "lock": true,
+   "clues": [
+    "c_c_driver"
+   ],
+   "options": [
+    {
+     "en": "Lucy, do you know an old man with a fishing hat?",
+     "th": "Lucy รู้จักชายแก่ที่ใส่หมวกตกปลาไหม",
+     "next": "call_21",
+     "need": [
+      "c_c_driver",
+      "!call_21"
+     ]
+    },
+    {
+     "en": "Max, please look for the driver at Ben's house.",
+     "th": "Max ช่วยดูที่บ้านเบนหน่อยว่ามีอะไรเกี่ยวกับคนขับไหม",
+     "next": "call_16",
+     "need": [
+      "c_c_driver",
+      "call_10",
+      "!call_16"
+     ]
+    },
+    {
+     "en": "Max, can you visit Ben's house for me?",
+     "th": "Max ช่วยแวะไปบ้านเบนให้หน่อยได้ไหม",
+     "next": "call_10",
+     "need": [
+      "!call_10"
+     ]
+    },
+    {
+     "en": "I'll go back to Aunt Helen.",
+     "th": "ผมจะกลับไปหาป้า Helen",
+     "next": "call_19"
+    }
+   ]
+  },
+  "call_16": {
+   "speaker": "max",
+   "mood": "happy",
+   "place": "call_park",
+   "en": "I found him! There's a photo on the wall. Grandpa George is fishing with the man from the green truck!",
+   "th": "ผมเจอแล้ว! มีรูปติดอยู่บนผนังครับ เป็นรูปคุณปู่ George ตกปลากับคนขับรถกระบะสีเขียว!",
+   "lock": true,
+   "clues": [
+    "c_c_photo"
+   ],
+   "options": [
+    {
+     "en": "Lucy, do you know an old man with a fishing hat?",
+     "th": "Lucy รู้จักชายแก่ที่ใส่หมวกตกปลาไหม",
+     "next": "call_21",
+     "need": [
+      "c_c_driver",
+      "!call_21"
+     ]
+    },
+    {
+     "en": "Tom, did Grandpa George tell you a secret?",
+     "th": "Tom คุณปู่ George เล่าความลับอะไรให้ฟังหรือเปล่า",
+     "next": "call_20",
+     "need": [
+      "c_c_chess",
+      "!call_20"
+     ]
+    },
+    {
+     "en": "Tom, what do you do at Ben's house?",
+     "th": "Tom ปกติไปทำอะไรที่บ้านเบน",
+     "next": "call_14",
+     "need": [
+      "!call_14"
+     ]
+    },
+    {
+     "en": "Lucy, can you talk to Ben's parents for me?",
+     "th": "Lucy ช่วยไปคุยกับพ่อแม่ของเบนให้หน่อยได้ไหม",
+     "next": "call_12",
+     "need": [
+      "!call_12"
+     ]
+    },
+    {
+     "en": "Lucy, please ask them whose voice it was.",
+     "th": "Lucy ช่วยถามพวกเขาหน่อยว่าเป็นเสียงของใคร",
+     "next": "call_17",
+     "need": [
+      "c_c_voice",
+      "!call_17"
+     ]
+    },
+    {
+     "en": "I'll go back to Aunt Helen.",
+     "th": "ผมจะกลับไปหาป้า Helen",
+     "next": "call_19"
+    }
+   ]
+  },
+  "call_17": {
+   "speaker": "lucy",
+   "mood": "happy",
+   "place": "call_street",
+   "en": "Ben's mom told me! The man on the phone was Walter, Grandpa's old friend. They know who did it, Detective!",
+   "th": "แม่ของเบนบอกหนูแล้วค่ะ! ผู้ชายที่โทรมาคือ Walter เพื่อนเก่าของคุณปู่ พวกเขารู้แล้วว่าใครทำค่ะคุณนักสืบ!",
+   "lock": true,
+   "clues": [
+    "c_c_walter"
+   ],
+   "options": [
+    {
+     "en": "Tom, Ben's parents know it was Walter. Please tell me the truth.",
+     "th": "Tom พ่อแม่ของเบนรู้แล้วว่าเป็น Walter บอกความจริงมาเถอะ",
+     "next": "call_24",
+     "need": [
+      "c_c_walter",
+      "c_c_secret"
+     ]
+    },
+    {
+     "en": "Then why don't his parents bring Ben home?",
+     "th": "แล้วทำไมพ่อแม่ไม่ไปรับเบนกลับบ้าน",
+     "next": "call_22",
+     "need": [
+      "c_c_walter",
+      "!call_22"
+     ]
+    },
+    {
+     "en": "Tom, what do you do at Ben's house?",
+     "th": "Tom ปกติไปทำอะไรที่บ้านเบน",
+     "next": "call_14",
+     "need": [
+      "!call_14"
+     ]
+    },
+    {
+     "en": "Tom, did Grandpa George tell you a secret?",
+     "th": "Tom คุณปู่ George เล่าความลับอะไรให้ฟังหรือเปล่า",
+     "next": "call_20",
+     "need": [
+      "c_c_chess",
+      "!call_20"
+     ]
+    },
+    {
+     "en": "Lucy, do you know why they were shouting?",
+     "th": "Lucy รู้ไหมว่าพวกเขาตะโกนใส่กันเรื่องอะไร",
+     "next": "call_11",
+     "need": [
+      "!call_11"
+     ]
+    },
+    {
+     "en": "I'll go back to Aunt Helen.",
+     "th": "ผมจะกลับไปหาป้า Helen",
+     "next": "call_19"
+    }
+   ]
+  },
+  "call_18": {
+   "speaker": "tom",
+   "mood": "worried",
+   "place": "call_tree",
+   "en": "Oh no... I said too much, didn't I? It's a secret. I promised Grandpa George I wouldn't tell anyone.",
+   "th": "แย่แล้ว... ผมพูดมากไปใช่ไหมครับ มันเป็นความลับ ผมสัญญากับคุณปู่ George ไว้ว่าจะไม่บอกใคร",
+   "lock": true,
+   "clues": [
+    "c_c_secret"
+   ],
+   "options": [
+    {
+     "en": "Tom, Ben's parents know it was Walter. Please tell me the truth.",
+     "th": "Tom พ่อแม่ของเบนรู้แล้วว่าเป็น Walter บอกความจริงมาเถอะ",
+     "next": "call_24",
+     "need": [
+      "c_c_walter",
+      "c_c_secret"
+     ]
+    },
+    {
+     "en": "Tom, what do you do at Ben's house?",
+     "th": "Tom ปกติไปทำอะไรที่บ้านเบน",
+     "next": "call_14",
+     "need": [
+      "!call_14"
+     ]
+    },
+    {
+     "en": "Lucy, can you talk to Ben's parents for me?",
+     "th": "Lucy ช่วยไปคุยกับพ่อแม่ของเบนให้หน่อยได้ไหม",
+     "next": "call_12",
+     "need": [
+      "!call_12"
+     ]
+    },
+    {
+     "en": "Lucy, please ask them whose voice it was.",
+     "th": "Lucy ช่วยถามพวกเขาหน่อยว่าเป็นเสียงของใคร",
+     "next": "call_17",
+     "need": [
+      "c_c_voice",
+      "!call_17"
+     ]
+    },
+    {
+     "en": "I'll go and talk to Max.",
+     "th": "ผมจะไปคุยกับ Max",
+     "next": "call_06",
+     "need": [
+      "call_04"
+     ]
+    },
+    {
+     "en": "I'll go back to Aunt Helen.",
+     "th": "ผมจะกลับไปหาป้า Helen",
+     "next": "call_19"
+    }
+   ]
+  },
+  "call_19": {
+   "speaker": "helen",
+   "mood": "worried",
+   "place": "call_cafe",
+   "en": "Do you have any news about Ben? I can't sleep at night. Please keep looking, Detective.",
+   "th": "มีข่าวของเบนบ้างไหมคะ ฉันนอนไม่หลับเลย ช่วยสืบต่อด้วยนะคะคุณนักสืบ",
+   "lock": true,
+   "clues": [],
+   "options": [
+    {
+     "en": "Tom, Ben's parents know it was Walter. Please tell me the truth.",
+     "th": "Tom พ่อแม่ของเบนรู้แล้วว่าเป็น Walter บอกความจริงมาเถอะ",
+     "next": "call_24",
+     "need": [
+      "c_c_walter",
+      "c_c_secret"
+     ]
+    },
+    {
+     "en": "Lucy, please ask them whose voice it was.",
+     "th": "Lucy ช่วยถามพวกเขาหน่อยว่าเป็นเสียงของใคร",
+     "next": "call_17",
+     "need": [
+      "c_c_voice",
+      "!call_17"
+     ]
+    },
+    {
+     "en": "Max, please look for the driver at Ben's house.",
+     "th": "Max ช่วยดูที่บ้านเบนหน่อยว่ามีอะไรเกี่ยวกับคนขับไหม",
+     "next": "call_16",
+     "need": [
+      "c_c_driver",
+      "call_10",
+      "!call_16"
+     ]
+    },
+    {
+     "en": "Who are Ben's friends?",
+     "th": "เพื่อนของเบนมีใครบ้าง",
+     "next": "call_04",
+     "need": [
+      "!call_04"
+     ]
+    },
+    {
+     "en": "What did the caller say?",
+     "th": "คนที่โทรมาพูดว่าอะไร",
+     "next": "call_02",
+     "need": [
+      "!call_02"
+     ]
+    },
+    {
+     "en": "Why won't they call the police?",
+     "th": "ทำไมพวกเขาไม่ยอมแจ้งตำรวจ",
+     "next": "call_03",
+     "need": [
+      "!call_03"
+     ]
+    },
+    {
+     "en": "I'll go and talk to Max.",
+     "th": "ผมจะไปคุยกับ Max",
+     "next": "call_06",
+     "need": [
+      "call_04"
+     ]
+    },
+    {
+     "en": "I'll go and talk to Lucy.",
+     "th": "ผมจะไปคุยกับ Lucy",
+     "next": "call_07",
+     "need": [
+      "call_04"
+     ]
+    },
+    {
+     "en": "I'll go and talk to Tom.",
+     "th": "ผมจะไปคุยกับ Tom",
+     "next": "call_08",
+     "need": [
+      "call_04"
+     ]
+    },
+    {
+     "en": "A child is missing. I think we should call the police.",
+     "th": "มีเด็กหายไปทั้งคน ผมว่าเราควรแจ้งตำรวจ",
+     "next": "call_23",
+     "need": [
+      "!call_23"
+     ]
+    }
+   ]
+  },
+  "call_20": {
+   "speaker": "tom",
+   "mood": "lie",
+   "place": "call_tree",
+   "en": "He... he told me something. But I gave him my word. I can't tell you, Detective. I'm sorry.",
+   "th": "คุณปู่... เล่าให้ผมฟังเรื่องหนึ่งครับ แต่ผมรับปากไว้แล้ว ผมบอกคุณนักสืบไม่ได้ ขอโทษนะครับ",
+   "lock": true,
+   "clues": [
+    "c_c_secret"
+   ],
+   "options": [
+    {
+     "en": "Tom, Ben's parents know it was Walter. Please tell me the truth.",
+     "th": "Tom พ่อแม่ของเบนรู้แล้วว่าเป็น Walter บอกความจริงมาเถอะ",
+     "next": "call_24",
+     "need": [
+      "c_c_walter",
+      "c_c_secret"
+     ]
+    },
+    {
+     "en": "Tom, are you worried about Ben?",
+     "th": "Tom หนูเป็นห่วงเบนไหม",
+     "next": "call_13",
+     "need": [
+      "!call_13"
+     ]
+    },
+    {
+     "en": "Lucy, can you talk to Ben's parents for me?",
+     "th": "Lucy ช่วยไปคุยกับพ่อแม่ของเบนให้หน่อยได้ไหม",
+     "next": "call_12",
+     "need": [
+      "!call_12"
+     ]
+    },
+    {
+     "en": "Lucy, please ask them whose voice it was.",
+     "th": "Lucy ช่วยถามพวกเขาหน่อยว่าเป็นเสียงของใคร",
+     "next": "call_17",
+     "need": [
+      "c_c_voice",
+      "!call_17"
+     ]
+    },
+    {
+     "en": "I'll go and talk to Max.",
+     "th": "ผมจะไปคุยกับ Max",
+     "next": "call_06",
+     "need": [
+      "call_04"
+     ]
+    },
+    {
+     "en": "I'll go back to Aunt Helen.",
+     "th": "ผมจะกลับไปหาป้า Helen",
+     "next": "call_19"
+    }
+   ]
+  },
+  "call_21": {
+   "speaker": "lucy",
+   "mood": "normal",
+   "place": "call_street",
+   "en": "That's Walter! He goes fishing with Grandpa George every Sunday. He has a very deep, funny voice.",
+   "th": "นั่น Walter ไงคะ! เขาไปตกปลากับคุณปู่ George ทุกวันอาทิตย์ เสียงเขาทุ้มๆ ตลกดีค่ะ",
+   "lock": true,
+   "clues": [
+    "c_c_fishing"
+   ],
+   "options": [
+    {
+     "en": "Lucy, please ask them whose voice it was.",
+     "th": "Lucy ช่วยถามพวกเขาหน่อยว่าเป็นเสียงของใคร",
+     "next": "call_17",
+     "need": [
+      "c_c_voice",
+      "!call_17"
+     ]
+    },
+    {
+     "en": "Lucy, can you talk to Ben's parents for me?",
+     "th": "Lucy ช่วยไปคุยกับพ่อแม่ของเบนให้หน่อยได้ไหม",
+     "next": "call_12",
+     "need": [
+      "!call_12"
+     ]
+    },
+    {
+     "en": "Tom, what do you do at Ben's house?",
+     "th": "Tom ปกติไปทำอะไรที่บ้านเบน",
+     "next": "call_14",
+     "need": [
+      "!call_14"
+     ]
+    },
+    {
+     "en": "Tom, did Grandpa George tell you a secret?",
+     "th": "Tom คุณปู่ George เล่าความลับอะไรให้ฟังหรือเปล่า",
+     "next": "call_20",
+     "need": [
+      "c_c_chess",
+      "!call_20"
+     ]
+    },
+    {
+     "en": "I'll go back to Aunt Helen.",
+     "th": "ผมจะกลับไปหาป้า Helen",
+     "next": "call_19"
+    }
+   ]
+  },
+  "call_22": {
+   "speaker": "lucy",
+   "mood": "normal",
+   "place": "call_street",
+   "en": "Maybe they want Grandpa George to say it himself. And they haven't shouted since that phone call. Not once!",
+   "th": "พวกเขาอาจอยากให้คุณปู่ George พูดเองก็ได้ค่ะ แล้วตั้งแต่มีสายนั้น พวกเขาก็ไม่ตะโกนใส่กันอีกเลยนะ ไม่เลยสักครั้ง!",
+   "lock": true,
+   "clues": [
+    "c_c_quiet"
+   ],
+   "options": [
+    {
+     "en": "Tom, Ben's parents know it was Walter. Please tell me the truth.",
+     "th": "Tom พ่อแม่ของเบนรู้แล้วว่าเป็น Walter บอกความจริงมาเถอะ",
+     "next": "call_24",
+     "need": [
+      "c_c_walter",
+      "c_c_secret"
+     ]
+    },
+    {
+     "en": "Tom, what do you do at Ben's house?",
+     "th": "Tom ปกติไปทำอะไรที่บ้านเบน",
+     "next": "call_14",
+     "need": [
+      "!call_14"
+     ]
+    },
+    {
+     "en": "Tom, did Grandpa George tell you a secret?",
+     "th": "Tom คุณปู่ George เล่าความลับอะไรให้ฟังหรือเปล่า",
+     "next": "call_20",
+     "need": [
+      "c_c_chess",
+      "!call_20"
+     ]
+    },
+    {
+     "en": "I'll go and talk to Tom.",
+     "th": "ผมจะไปคุยกับ Tom",
+     "next": "call_08",
+     "need": [
+      "call_04"
+     ]
+    },
+    {
+     "en": "I'll go back to Aunt Helen.",
+     "th": "ผมจะกลับไปหาป้า Helen",
+     "next": "call_19"
+    }
+   ]
+  },
+  "call_23": {
+   "speaker": "helen",
+   "mood": "worried",
+   "place": "call_cafe",
+   "en": "The police? Yes, I want that too. But his parents will be very angry with me. Are you sure, Detective?",
+   "th": "ตำรวจเหรอคะ ค่ะ ฉันก็อยากแจ้งเหมือนกัน แต่พ่อแม่ของเขาคงโกรธฉันมาก แน่ใจนะคะคุณนักสืบ",
+   "lock": true,
+   "clues": [],
+   "options": [
+    {
+     "en": "Yes. Ben's safety comes first. Call them now.",
+     "th": "แน่ใจครับ ความปลอดภัยของเบนต้องมาก่อน โทรเลย",
+     "next": "call_31"
+    },
+    {
+     "en": "Not yet. Let me talk to his friends first.",
+     "th": "ยังก่อน ขอผมคุยกับเพื่อนๆ ของเขาก่อน",
+     "next": "call_04"
+    }
+   ]
+  },
+  "call_24": {
+   "speaker": "tom",
+   "mood": "sad",
+   "place": "call_tree",
+   "en": "OK... Grandpa George told me he did it. He asked Walter to call and say Ben was kidnapped. It was all pretend!",
+   "th": "ก็ได้ครับ... คุณปู่ George บอกผมว่าเขาทำเอง เขาขอให้ Walter โทรมาบอกว่าเบนถูกลักพาตัว ทั้งหมดเป็นแค่ละครครับ!",
+   "lock": true,
+   "clues": [
+    "c_c_confess"
+   ],
+   "options": [
+    {
+     "en": "Why did Grandpa George do it?",
+     "th": "ทำไมคุณปู่ George ถึงทำแบบนั้น",
+     "next": "call_25",
+     "need": [
+      "!call_25"
+     ]
+    },
+    {
+     "en": "Where is Ben now? Is he safe?",
+     "th": "ตอนนี้เบนอยู่ที่ไหน ปลอดภัยไหม",
+     "next": "call_26",
+     "need": [
+      "!call_26"
+     ]
+    }
+   ]
+  },
+  "call_25": {
+   "speaker": "tom",
+   "mood": "sad",
+   "place": "call_tree",
+   "en": "Ben's parents wanted to separate. Grandpa thought they would stop fighting and work together if Ben was in trouble.",
+   "th": "พ่อแม่ของเบนจะแยกทางกันครับ คุณปู่คิดว่าถ้าเบนตกอยู่ในอันตราย พวกเขาจะเลิกทะเลาะกันแล้วหันมาช่วยกัน",
+   "lock": true,
+   "clues": [
+    "c_c_why"
+   ],
+   "options": [
+    {
+     "en": "Where is Ben now? Is he safe?",
+     "th": "ตอนนี้เบนอยู่ที่ไหน ปลอดภัยไหม",
+     "next": "call_26",
+     "need": [
+      "!call_26"
+     ]
+    },
+    {
+     "en": "Does Grandpa know that they found out?",
+     "th": "คุณปู่รู้ไหมว่าพวกเขาจับได้แล้ว",
+     "next": "call_27",
+     "need": [
+      "call_25",
+      "call_26"
+     ]
+    }
+   ]
+  },
+  "call_26": {
+   "speaker": "tom",
+   "mood": "happy",
+   "place": "call_tree",
+   "en": "Yes, he's safe! He's at Walter's house by the lake. He goes fishing and eats pancakes. He calls Grandpa every night.",
+   "th": "ปลอดภัยครับ! เขาอยู่ที่บ้านของ Walter ริมทะเลสาบ ได้ตกปลา กินแพนเค้ก แล้วก็โทรหาคุณปู่ทุกคืนเลย",
+   "lock": true,
+   "clues": [
+    "c_c_safe"
+   ],
+   "options": [
+    {
+     "en": "Why did Grandpa George do it?",
+     "th": "ทำไมคุณปู่ George ถึงทำแบบนั้น",
+     "next": "call_25",
+     "need": [
+      "!call_25"
+     ]
+    },
+    {
+     "en": "Does Grandpa know that they found out?",
+     "th": "คุณปู่รู้ไหมว่าพวกเขาจับได้แล้ว",
+     "next": "call_27",
+     "need": [
+      "call_25",
+      "call_26"
+     ]
+    }
+   ]
+  },
+  "call_27": {
+   "speaker": "tom",
+   "mood": "worried",
+   "place": "call_tree",
+   "en": "No, he has no idea! He feels terrible now, but he doesn't know how to stop. What should we do, Detective?",
+   "th": "ไม่รู้เลยครับ! ตอนนี้คุณปู่รู้สึกแย่มาก แต่ไม่รู้จะเลิกยังไง เราควรทำยังไงดีครับคุณนักสืบ",
+   "lock": true,
+   "clues": [],
+   "options": [
+    {
+     "en": "Grandpa George should tell them the truth himself.",
+     "th": "คุณปู่ George ควรบอกความจริงกับพวกเขาด้วยตัวเอง",
+     "next": "call_28"
+    },
+    {
+     "en": "Let's bring Ben home. His parents need to hear him.",
+     "th": "พาเบนกลับบ้านกันเถอะ พ่อแม่ต้องฟังสิ่งที่เขารู้สึก",
+     "next": "call_29"
+    },
+    {
+     "en": "I have to tell Aunt Helen everything.",
+     "th": "ผมต้องเล่าทุกอย่างให้ป้า Helen ฟัง",
+     "next": "call_30"
+    }
+   ]
+  },
+  "call_28": {
+   "speaker": "lucy",
+   "mood": "happy",
+   "place": "call_home",
+   "en": "Grandpa George said sorry, and everybody cried. Ben is home now! His parents are talking, not shouting.",
+   "th": "คุณปู่ George ขอโทษแล้วค่ะ ทุกคนร้องไห้กันหมดเลย ตอนนี้เบนกลับบ้านแล้ว! พ่อแม่ของเขาคุยกันดีๆ ไม่ตะโกนแล้วค่ะ",
+   "lock": true,
+   "clues": [],
+   "ending": true,
+   "end_title": "ฉากจบที่ 1: คำขอโทษของคุณปู่",
+   "end_text": "คุณปู่สารภาพและขอโทษทุกคนด้วยตัวเอง พ่อแม่ของเบนยอมรับว่ารู้มาสักพักแล้ว และตกลงจะคุยกันดีๆ เพื่อเบน"
+  },
+  "call_29": {
+   "speaker": "max",
+   "mood": "happy",
+   "place": "call_home",
+   "en": "Ben is back! He told his mom and dad how he feels, and they hugged him for a long time. Tomorrow we play football!",
+   "th": "เบนกลับมาแล้วครับ! เขาบอกความรู้สึกกับพ่อแม่ แล้วพวกเขาก็กอดเขาไว้นานมาก พรุ่งนี้เราจะได้เตะบอลกันแล้ว!",
+   "lock": true,
+   "clues": [],
+   "ending": true,
+   "end_title": "ฉากจบที่ 2: เสียงของเบน",
+   "end_text": "คุณพาเบนกลับบ้าน และเขาได้บอกพ่อแม่ว่าเสียใจแค่ไหนเวลาทั้งคู่ทะเลาะกัน ไม่ว่าจะตัดสินใจอย่างไร พ่อแม่สัญญาว่าจะฟังเบนก่อน"
+  },
+  "call_30": {
+   "speaker": "helen",
+   "mood": "happy",
+   "place": "call_home",
+   "en": "Grandpa George did what? I'm so angry with him! But I'm so happy that Ben is safe. This family needs a long talk.",
+   "th": "คุณปู่ George ทำอะไรนะคะ ฉันโกรธเขามาก! แต่ก็ดีใจเหลือเกินที่เบนปลอดภัย ครอบครัวนี้ต้องคุยกันยาวแล้วล่ะค่ะ",
+   "lock": true,
+   "clues": [],
+   "ending": true,
+   "end_title": "ฉากจบที่ 3: ป้า Helen จัดการเอง",
+   "end_text": "ป้า Helen ขับรถไปรับเบนทันที แล้วเรียกทุกคนมานั่งคุยกันที่โต๊ะกินข้าว คืนนั้นไม่มีใครลุกจากโต๊ะจนกว่าจะพูดความจริงครบทุกคน"
+  },
+  "call_31": {
+   "speaker": "helen",
+   "mood": "happy",
+   "place": "call_home",
+   "en": "The police found Ben at Walter's house in one hour. He's safe! But now Grandpa George has a lot to explain.",
+   "th": "ตำรวจเจอเบนที่บ้านของ Walter ภายในชั่วโมงเดียว เขาปลอดภัยค่ะ! แต่ตอนนี้คุณปู่ George มีเรื่องต้องอธิบายเยอะเลย",
+   "lock": true,
+   "clues": [],
+   "ending": true,
+   "end_title": "ฉากจบที่ 4: แจ้งตำรวจ",
+   "end_text": "เบนปลอดภัย และคุณปู่ต้องอธิบายทุกอย่างให้ตำรวจฟัง ในชีวิตจริงถ้ามีเด็กหาย การแจ้งตำรวจทันทีคือสิ่งที่ถูกต้อง แต่คุณยังไม่รู้ว่าคุณปู่ทำไปเพราะอะไร ลองเล่นอีกครั้งดูนะ"
+  }
+ }
+}

@@ -48,6 +48,27 @@ const LOOK := {
 		"top": Color("2e3440"), "inner": Color("9aa5b1"), "shoulder": 130.0, "head": Vector2(60, 78),
 		"style": "jack", "female": false, "jacket": true, "stubble": true,
 	},
+	# ----- เรื่องที่ 3: สายโทรศัพท์ปริศนา (kid = สัดส่วนเด็ก) -----
+	"helen": {
+		"skin": Color("f2cbb0"), "hair": Color("7a4527"), "eye": Color("4f3420"), "lip": Color("c2605f"),
+		"top": Color("d9bf97"), "inner": Color("2f8f8b"), "shoulder": 128.0, "head": Vector2(58, 72),
+		"style": "bob", "female": true, "outfit": "coat",
+	},
+	"max": {
+		"skin": Color("f5cfae"), "hair": Color("b07a45"), "eye": Color("4b6a3c"), "lip": Color("c47763"),
+		"top": Color("d63a3a"), "inner": Color("ffffff"), "shoulder": 98.0, "head": Vector2(70, 74),
+		"style": "messy", "female": false, "kid": true, "outfit": "football",
+	},
+	"lucy": {
+		"skin": Color("f9d9c2"), "hair": Color("e8c069"), "eye": Color("3f6c94"), "lip": Color("d9707f"),
+		"top": Color("f6cf4a"), "inner": Color("4a78b5"), "shoulder": 92.0, "head": Vector2(68, 73),
+		"style": "pigtails", "female": true, "kid": true, "outfit": "dungarees",
+	},
+	"tom": {
+		"skin": Color("eec39b"), "hair": Color("231f24"), "eye": Color("33241c"), "lip": Color("b96b5c"),
+		"top": Color("8fc3e6"), "inner": Color("6fa8d0"), "shoulder": 94.0, "head": Vector2(69, 74),
+		"style": "bowl", "female": false, "kid": true, "outfit": "hoodie", "glasses": true,
+	},
 }
 
 
@@ -94,9 +115,46 @@ func _arc(c: Vector2, r: Vector2, a0: float, a1: float, col: Color, w: float, n 
 	draw_polyline(pts, col, w, true)
 
 
+# ชุดของตัวละครเรื่องที่ 3
+func _draw_outfit(L: Dictionary, sh: float, top_y: float) -> void:
+	var body: Color = L["top"]
+	var inner: Color = L["inner"]
+	match L["outfit"]:
+		"coat":
+			_poly([Vector2(-44, top_y - 4), Vector2(-4, top_y + 120), Vector2(-70, top_y + 60)], body.darkened(0.1))
+			_poly([Vector2(44, top_y - 4), Vector2(4, top_y + 120), Vector2(70, top_y + 60)], body.darkened(0.1))
+			draw_line(Vector2(0, top_y + 110), Vector2(0, 0), body.darkened(0.3), 3.0)
+			for i in 3:
+				_ell(Vector2(-20, top_y + 140 + i * 40), Vector2(7, 7), Color("6b4a2f"))
+		"football":
+			# เสื้อบอลเบอร์ 7
+			_poly([Vector2(-26, top_y - 14), Vector2(26, top_y - 14), Vector2(0, top_y + 26)], inner)
+			for sx in [-1.0, 1.0]:
+				_poly([Vector2((sh - 4) * sx, top_y + 60), Vector2((sh - 18) * sx, top_y + 60), Vector2((sh - 20) * sx, 0), Vector2((sh - 6) * sx, 0)], inner)
+			_poly([Vector2(-28, top_y + 66), Vector2(30, top_y + 66), Vector2(30, top_y + 82), Vector2(2, top_y + 156), Vector2(-18, top_y + 156), Vector2(8, top_y + 84), Vector2(-28, top_y + 84)], inner)
+		"dungarees":
+			_poly([Vector2(-50, top_y + 70), Vector2(50, top_y + 70), Vector2(68, 0), Vector2(-68, 0)], inner)
+			for sx in [-1.0, 1.0]:
+				draw_line(Vector2(42 * sx, top_y + 74), Vector2(52 * sx, top_y - 16), inner, 15.0)
+				_ell(Vector2(42 * sx, top_y + 80), Vector2(7, 7), Color("f0c95a"))
+			_box_poly(Vector2(0, top_y + 122), Vector2(52, 44), inner.darkened(0.14))
+			draw_line(Vector2(-26, top_y + 112), Vector2(26, top_y + 112), Color("f0c95a"), 2.0)
+			# ดินสอเสียบกระเป๋า
+			draw_line(Vector2(12, top_y + 104), Vector2(16, top_y + 80), Color("e8590c"), 6.0)
+		"hoodie":
+			_ell(Vector2(0, top_y + 4), Vector2(58, 28), inner)
+			_ell(Vector2(0, top_y - 2), Vector2(38, 17), inner.darkened(0.25))
+			for sx in [-1.0, 1.0]:
+				draw_line(Vector2(16 * sx, top_y + 26), Vector2(18 * sx, top_y + 78), Color.WHITE, 4.0)
+			_poly([Vector2(-44, top_y + 160), Vector2(44, top_y + 160), Vector2(60, top_y + 226), Vector2(-60, top_y + 226)], inner)
+		_:
+			pass
+
+
 func _draw() -> void:
 	var L: Dictionary = LOOK[who]
-	var s: float = min(size.y / 560.0, size.x / 400.0)
+	var kid: bool = L.get("kid", false)
+	var s: float = min(size.y / 560.0, size.x / 400.0) * (0.92 if kid else 1.0)
 	var breathe := sin(_t * 1.7) * 2.5
 	draw_set_transform(Vector2(size.x * 0.5, size.y), 0.0, Vector2(s, s))
 
@@ -106,11 +164,22 @@ func _draw() -> void:
 	var hr: Vector2 = L["head"]
 	var sh: float = L["shoulder"]
 	var head := Vector2(sin(_t * 0.9) * 2.0, -392.0 + breathe * 0.6)
+	if kid:
+		head.y += 36.0
 	if mood == "lie":
 		head.x += sin(_t * 2.3) * 3.0
 
 	# ---------- ผมด้านหลัง ----------
-	if L["style"] == "long":
+	if L["style"] == "pigtails":
+		for sx in [-1.0, 1.0]:
+			var sway := sin(_t * 1.4 + sx) * 3.0
+			_ell(head + Vector2((hr.x + 24) * sx + sway, 40), Vector2(24, 56), hair)
+			_ell(head + Vector2((hr.x + 26) * sx + sway * 1.4, 82), Vector2(15, 28), hair)
+			_ell(head + Vector2((hr.x + 10) * sx, -8), Vector2(12, 12), Color("8a4fc0"))
+		_ell(head + Vector2(0, -6), hr + Vector2(9, 11), hair)
+	elif L["style"] == "bowl":
+		_ell(head + Vector2(0, -8), hr + Vector2(9, 10), hair)
+	elif L["style"] == "long":
 		_poly([head + Vector2(-hr.x - 16, -10), head + Vector2(hr.x + 16, -10), head + Vector2(hr.x + 34, 200),
 			head + Vector2(hr.x + 10, 236), head + Vector2(-hr.x - 10, 236), head + Vector2(-hr.x - 34, 200)], hair)
 		_ell(head + Vector2(0, -8), hr + Vector2(18, 16), hair)
@@ -156,7 +225,9 @@ func _draw() -> void:
 	else:
 		_ell(Vector2(0, top_y + 30), Vector2(sh, 56), body)
 		_poly([Vector2(-sh, top_y + 30), Vector2(sh, top_y + 30), Vector2(sh - 6, 0), Vector2(-sh + 6, 0)], body)
-		if who == "lina":
+		if L.has("outfit"):
+			_draw_outfit(L, sh, top_y)
+		elif who == "lina":
 			_poly([Vector2(-40, top_y - 2), Vector2(40, top_y - 2), Vector2(0, top_y + 120)], L["inner"])
 			_poly([Vector2(-40, top_y - 2), Vector2(-6, top_y + 120), Vector2(-56, top_y + 40)], body.lightened(0.12))
 			_poly([Vector2(40, top_y - 2), Vector2(6, top_y + 120), Vector2(56, top_y + 40)], body.lightened(0.12))
@@ -187,7 +258,17 @@ func _draw() -> void:
 	var neck_w := 30.0 if not L["female"] else 22.0
 	if L.get("fat", false) or who == "steve":
 		neck_w = 44.0
+	if kid:
+		neck_w = 19.0
 	_poly([head + Vector2(-neck_w, 40), head + Vector2(neck_w, 40), Vector2(neck_w + 4, top_y + 6), Vector2(-neck_w - 4, top_y + 6)], shade)
+
+	if L.get("outfit", "") == "coat":
+		# ผ้าพันคอ
+		var sc: Color = L["inner"]
+		_ell(Vector2(0, top_y + 2), Vector2(52, 24), sc)
+		_arc(Vector2(0, top_y - 4), Vector2(44, 16), PI * 0.1, PI * 0.9, sc.darkened(0.2), 3.0)
+		_poly([Vector2(12, top_y + 12), Vector2(42, top_y + 8), Vector2(50, top_y + 112), Vector2(20, top_y + 116)], sc.lightened(0.08))
+		draw_line(Vector2(19, top_y + 100), Vector2(49, top_y + 96), sc.darkened(0.25), 4.0)
 
 	# ---------- หู ----------
 	_ell(head + Vector2(-hr.x + 2, 6), Vector2(12, 18), shade)
@@ -200,7 +281,10 @@ func _draw() -> void:
 	if L.get("fat", false) or who == "steve":
 		_ell(head + Vector2(0, 30), Vector2(hr.x - 6, hr.y - 20), shade)  # เหนียง
 	_ell(head, hr, skin)
-	if L["female"]:
+	if who == "max":
+		for p in [Vector2(-34, 18), Vector2(-26, 24), Vector2(-40, 26), Vector2(34, 18), Vector2(26, 24), Vector2(40, 26)]:
+			_ell(head + p, Vector2(2.4, 2.4), Color("c98a5e"), 10)
+	if L["female"] or kid:
 		_ell(head + Vector2(-30, 26), Vector2(13, 8), Color(1, 0.55, 0.6, 0.28))
 		_ell(head + Vector2(30, 26), Vector2(13, 8), Color(1, 0.55, 0.6, 0.28))
 
@@ -231,6 +315,18 @@ func _draw() -> void:
 			_poly([head + Vector2(-hr.x - 4, 4), head + Vector2(-hr.x + 4, -46), head + Vector2(0, -hr.y - 6),
 				head + Vector2(hr.x - 4, -46), head + Vector2(hr.x + 4, 4), head + Vector2(hr.x - 10, -30),
 				head + Vector2(0, -40), head + Vector2(-hr.x + 10, -30)], hair)
+		"messy":
+			_poly([head + Vector2(-hr.x - 4, 4), head + Vector2(-hr.x - 8, -36), head + Vector2(-hr.x + 4, -58), head + Vector2(-50, -hr.y - 12),
+				head + Vector2(-24, -hr.y - 2), head + Vector2(-8, -hr.y - 24), head + Vector2(14, -hr.y - 6), head + Vector2(40, -hr.y - 14),
+				head + Vector2(hr.x - 10, -58), head + Vector2(hr.x + 10, -40), head + Vector2(hr.x + 3, 4), head + Vector2(hr.x - 8, -26),
+				head + Vector2(36, -38), head + Vector2(22, -28), head + Vector2(4, -42), head + Vector2(-18, -28), head + Vector2(-34, -40), head + Vector2(-hr.x + 9, -24)], hair)
+		"pigtails":
+			_poly([head + Vector2(-hr.x - 3, 2), head + Vector2(-hr.x + 4, -46), head + Vector2(0, -hr.y - 6), head + Vector2(hr.x - 4, -46),
+				head + Vector2(hr.x + 3, 2), head + Vector2(hr.x - 12, -28), head + Vector2(6, -50), head + Vector2(-30, -34), head + Vector2(-hr.x + 9, -20)], hair)
+		"bowl":
+			_poly([head + Vector2(-hr.x - 6, 12), head + Vector2(-hr.x - 2, -44), head + Vector2(-34, -hr.y - 6), head + Vector2(34, -hr.y - 6),
+				head + Vector2(hr.x + 2, -44), head + Vector2(hr.x + 6, 12), head + Vector2(hr.x - 7, 8), head + Vector2(hr.x - 10, -28),
+				head + Vector2(-hr.x + 10, -28), head + Vector2(-hr.x + 7, 8)], hair)
 		"steve":
 			_arc(head + Vector2(0, -6), Vector2(hr.x - 2, hr.y - 4), PI * 1.02, PI * 1.25, hair, 18)
 			_arc(head + Vector2(0, -6), Vector2(hr.x - 2, hr.y - 4), PI * 1.75, PI * 1.98, hair, 18)
@@ -245,6 +341,8 @@ func _draw() -> void:
 	var bw := 4.0 if L["female"] else 7.0
 	if L.get("fat", false) or who == "steve":
 		bw = 9.0
+	if kid:
+		bw = 4.5
 	var in_y := 0.0   # ปลายคิ้วด้านใน: + ลง (โกรธ) / - ขึ้น (กังวล เศร้า)
 	match mood:
 		"angry": in_y = 8.0
@@ -267,6 +365,8 @@ func _draw() -> void:
 	var er := Vector2(11, 9) if L["female"] else Vector2(10, 7)
 	if who == "cherry":
 		er = Vector2(12, 10)
+	if kid:
+		er = Vector2(13, 12)
 	for sx in [-1.0, 1.0]:
 		var ec := head + Vector2(25 * sx, -4)
 		if eh < 0.3:
@@ -279,6 +379,13 @@ func _draw() -> void:
 				_arc(ec, Vector2(er.x + 1, er.y * eh + 1), PI * 1.05, PI * 1.95, Color("2a1a14"), 3.0)
 		if L.get("fat", false) or who == "steve":
 			_arc(ec + Vector2(14 * sx, 4), Vector2(6, 5), PI * 0.1, PI * 0.5, shade.darkened(0.15), 1.5, 6)
+
+	if L.get("glasses", false):
+		var gc := Color("2d4a7a")
+		for sx in [-1.0, 1.0]:
+			_arc(head + Vector2(26 * sx, -3), Vector2(20, 19), 0.0, TAU, gc, 4.0, 28)
+			draw_line(head + Vector2(46 * sx, -5), head + Vector2((hr.x - 1) * sx, -7), gc, 4.0, true)
+		draw_line(head + Vector2(-6, -5), head + Vector2(6, -5), gc, 4.0, true)
 
 	# ---------- จมูก ----------
 	draw_polyline(PackedVector2Array([head + Vector2(-2, 2), head + Vector2(-6, 22), head + Vector2(3, 24)]), shade.darkened(0.15), 2.5, true)

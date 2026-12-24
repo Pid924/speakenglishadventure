@@ -6,6 +6,11 @@
 🎮 **เล่นได้ที่:** https://pid924.github.io/speakenglishadventure/
 🎬 **คำสั่งสร้างวิดีโอตัวละคร:** https://pid924.github.io/speakenglishadventure/prompt.html
 
+## เนื้อเรื่อง
+1. **Who Took the Key?** กุญแจตู้เอกสารหายในออฟฟิศ (`godot/story.json`)
+2. **The Night Lily Vanished** คืนที่ลิลลี่หายตัวไป 3 ฉากจบ (`godot/lily.json`)
+3. **The Strange Phone Call** สายโทรศัพท์ปริศนา 4 ฉากจบ (`godot/call.json`) ช้อยบางข้อจะโผล่เมื่อได้เบาะแสครบ (`need`)
+
 ## วิธีเล่น
 1. ตัวละครพูดภาษาอังกฤษ (มีคำแปลไทย กดปิดได้)
 2. ไมค์เปิดเอง อ่านประโยคที่อยากตอบให้ครบทุกคำ พูดครบแล้วไปต่อเอง (คำที่ขาดขึ้นสีแดง)
@@ -33,4 +38,4 @@ godot --headless --import
 godot --headless --export-release "Web" ../index.html
 cp web/sea.js ../sea.js
 ```
-ทดสอบว่าเนื้อเรื่องเล่นจบได้ทุกเส้นทาง: `godot --headless --script test_story.gd`
+ทดสอบว่าเนื้อเรื่องเล่นจบได้ทุกเส้นทาง: `godot --headless --script test_story.gd` (เรื่องอื่นเติม `-- res://call.json` ต่อท้าย)

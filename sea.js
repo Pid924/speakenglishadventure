@@ -131,7 +131,8 @@
     var v = gender === "m" ? voices.m : voices.f;
     u.voice = v || voices.any;
     u.rate = rate || 0.95;
-    u.pitch = !v && gender === "m" ? 0.75 : gender === "f" && !v ? 1.15 : 1;
+    if (gender === "boy" || gender === "girl") u.pitch = gender === "boy" ? 1.3 : 1.5;   // เสียงเด็ก
+    else u.pitch = !v && gender === "m" ? 0.75 : gender === "f" && !v ? 1.15 : 1;
     speaking = true;
     var fin = function () { if (token === speakToken) speaking = false; };
     u.onend = fin; u.onerror = fin;

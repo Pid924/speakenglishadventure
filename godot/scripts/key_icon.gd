@@ -2,7 +2,7 @@ extends Control
 ## กุญแจสีทอง หมุนเบาๆ ใช้ในหน้าแรกและหน้าจบ
 
 var _t := 0.0
-var kind := "key"   # key = กุญแจ, lily = พระจันทร์เหนือทะเลสาบ
+var kind := "key"   # key = กุญแจ, lily = พระจันทร์เหนือทะเลสาบ, phone = โทรศัพท์ปริศนา
 
 
 func _process(delta: float) -> void:
@@ -16,6 +16,9 @@ func _draw() -> void:
 	if kind == "lily":
 		_draw_lake(c, s)
 		return
+	if kind == "phone":
+		_draw_phone(c, s)
+		return
 	draw_set_transform(c, sin(_t * 1.5) * 0.18 - 0.5, Vector2(s, s))
 	var gold := Color("f2c14e")
 	var dark := Color("b8862b")
@@ -28,6 +31,33 @@ func _draw() -> void:
 	draw_rect(Rect2(-12, -12, 120, 6), Color(1, 1, 1, 0.35))
 	var sp := 0.5 + 0.5 * sin(_t * 4.0)
 	draw_circle(Vector2(-72, -22), 6 * sp, Color(1, 1, 1, 0.9))
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+
+func _draw_phone(c: Vector2, s: float) -> void:
+	draw_set_transform(c, 0.0, Vector2(s, s))
+	draw_circle(Vector2.ZERO, 92, Color("1f5f63"))
+	# คลื่นเสียงกริ่ง
+	var ring := fmod(_t, 1.6)
+	for i in 3:
+		var a: float = clamp(1.0 - absf(ring - i * 0.3) * 1.6, 0.15, 1.0)
+		for sx in [0.0, PI]:
+			draw_arc(Vector2(0, -34), 58 + i * 10, sx - 0.42, sx + 0.42, 12, Color(1, 0.88, 0.5, a), 5.0, true)
+	# ตัวเครื่องสีแดงแบบหมุน
+	var red := Color("d8433b")
+	draw_colored_polygon(PackedVector2Array([Vector2(-32, -18), Vector2(32, -18), Vector2(56, 50), Vector2(-56, 50)]), red)
+	draw_rect(Rect2(-58, 46, 116, 12), red.darkened(0.25))
+	draw_circle(Vector2(0, 18), 25, Color("fff6e4"))
+	for i in 9:
+		var g := i * 0.6 - 0.6
+		draw_circle(Vector2(cos(g), sin(g)) * 17 + Vector2(0, 18), 3.4, red.darkened(0.3))
+	draw_circle(Vector2(0, 18), 7, red)
+	# หูฟังสั่นตอนกริ่งดัง
+	var sh := sin(_t * 38.0) * 0.05 if ring < 0.9 else 0.0
+	draw_set_transform(c + Vector2(0, -34) * s, sh, Vector2(s, s))
+	draw_rect(Rect2(-42, -13, 84, 15), red.lightened(0.08))
+	for sx in [-1.0, 1.0]:
+		draw_circle(Vector2(45 * sx, 2), 15, red.lightened(0.08))
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 

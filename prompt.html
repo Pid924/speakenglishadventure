@@ -58,6 +58,13 @@
 <div id="list-lily"></div>
 </details>
 
+<details class="story" id="story-call" open>
+<summary>เรื่องที่ 3 · The Strange Phone Call<span class="sub" id="sum-call"></span></summary>
+<p>สายโทรศัพท์ปริศนา · 31 คลิป · ไม่ต้องแนบรูป คัดลอกคำสั่งไปวางใน Gemini ได้เลย เหมือนเรื่องที่ 2 ตั้งชื่อไฟล์ตามชื่อสีส้ม แล้วอัปโหลดเข้าโฟลเดอร์ clips</p>
+<p class="progress" id="progress-call">กำลังโหลด...</p>
+<div id="list-call"></div>
+</details>
+
 <script>
 const MOOD = {
   normal: "calm and natural",
@@ -153,16 +160,16 @@ document.querySelectorAll("details.story").forEach((d) => {
   d.addEventListener("toggle", () => localStorage.setItem(k, d.open ? "1" : "0"));
 });
 
-// เรื่องที่ 2: คำสั่งเขียนไว้ครบใน lily_prompts.json
-fetch("lily_prompts.json", { cache: "no-cache" }).then((r) => r.json()).then((L) => {
-  const list = document.getElementById("list-lily");
+// เรื่องที่ 2 เป็นต้นไป: คำสั่งเขียนไว้ครบใน <ชื่อเรื่อง>_prompts.json
+["lily", "call"].forEach((story) => fetch(story + "_prompts.json", { cache: "no-cache" }).then((r) => r.json()).then((L) => {
+  const list = document.getElementById("list-" + story);
   let done = 0;
   const prog = () => {
-    document.getElementById("progress-lily").textContent = `มีคลิปแล้ว ${done}/${L.length} คลิป`;
-    document.getElementById("sum-lily").textContent = `คลิป ${done}/${L.length}`;
+    document.getElementById("progress-" + story).textContent = `มีคลิปแล้ว ${done}/${L.length} คลิป`;
+    document.getElementById("sum-" + story).textContent = `คลิป ${done}/${L.length}`;
   };
   L.forEach((x) => {
-    const file = "lily_" + x.n;
+    const file = story + "_" + x.n;
     const c = document.createElement("div");
     c.className = "card";
     c.innerHTML = `<div class="row"><span class="file">${file}.mp4</span><b></b><span class="who"></span><span class="status"></span></div>
@@ -183,7 +190,7 @@ fetch("lily_prompts.json", { cache: "no-cache" }).then((r) => r.json()).then((L)
     }).catch(() => {});
   });
   prog();
-});
+}));
 </script>
 </body>
 </html>
