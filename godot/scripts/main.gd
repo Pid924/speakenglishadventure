@@ -86,6 +86,7 @@ var mob_tr := false
 # ======================= เริ่มต้น =======================
 func _ready() -> void:
 	web = OS.has_feature("web")
+	_set_tab_title.call_deferred()   # อย่าเปลี่ยน config/name แทน เพราะการตั้งค่าของผู้เล่นเก็บตามชื่อนั้น
 	if web:
 		has_sr = bool(_js("SEA.hasSR()"))
 	cur_story = STORIES[0]
@@ -454,7 +455,7 @@ func _load_i18n() -> void:
 		if d is Dictionary:
 			i18n = d
 ## เปลี่ยนเลขนี้ทุกครั้งที่อัปเดตเกม
-const VERSION := "v1.9.2 · 2026-12-25"
+const VERSION := "v1.9.3 · 2026-12-25"
 
 var menu_card: PanelContainer
 var story_card: PanelContainer
@@ -728,6 +729,7 @@ func _story_tile(s: Dictionary) -> Button:
 
 
 func _open_story(s: Dictionary) -> void:
+	_set_tab_title(s["title"])
 	for c in story_card.get_children():
 		story_card.remove_child(c)
 		c.queue_free()
@@ -766,7 +768,13 @@ func _open_story(s: Dictionary) -> void:
 	_queue_layout()
 
 
+# ชื่อบนแท็บเบราว์เซอร์: หน้าเลือกเรื่อง = ชื่อเกม, เลือกเรื่องแล้ว = ชื่อเรื่อง
+func _set_tab_title(story_title := "") -> void:
+	get_window().title = "Speak English Adventure" if story_title == "" else story_title + " · Speak English Adventure"
+
+
 func _show_menu() -> void:
+	_set_tab_title()
 	story_card.visible = false
 	menu_card.visible = true
 	_queue_layout()
