@@ -1419,6 +1419,11 @@
   "de": "Opas Angelfreund, 70",
   "nl": "Opa's visvriend, 70"
  },
+ "หลานชายของป้า Helen อายุ 10": {
+  "en": "Aunt Helen's nephew, 10",
+  "de": "Tante Helens Neffe, 10",
+  "nl": "Neefje van tante Helen, 10"
+ },
  "เพื่อนของเบน ขี้อาย ชอบหมากรุก อายุ 10": {
   "en": "Ben's friend, shy, loves chess, 10",
   "de": "Bens Freund, schüchtern, liebt Schach, 10",
@@ -2044,15 +2049,15 @@
   "de": "Tom, war es schwer, dein Versprechen zu brechen?",
   "nl": "Tom, was het moeilijk om je belofte te breken?"
  },
- "ผมเองครับที่โทรมา ผมขอโทษจริงๆ เอาล่ะ ขอให้ทุกคนนั่งลงก่อนนะครับ เบนมีเรื่องอยากพูด": {
-  "en": "I was the man on the phone, and I'm very sorry. Now please, everybody, sit down. Ben has something to say.",
-  "de": "Ich war der Mann am Telefon, und es tut mir sehr leid. Jetzt setzt euch bitte alle hin. Ben möchte etwas sagen.",
-  "nl": "Ik was de man aan de telefoon, en het spijt me heel erg. Ga nu alsjeblieft allemaal zitten. Ben wil iets zeggen."
+ "พ่อครับ แม่ครับ ผมขอโทษที่ทำให้เป็นห่วง อย่าโกรธ Walter กับคุณปู่เลยนะครับ ผมแค่อยากให้พวกเรากลับมามีความสุขเหมือนเดิม": {
+  "en": "Mom, Dad, I'm sorry I made you worry. Please don't be angry with Walter and Grandpa. I just want us to be happy again.",
+  "de": "Mama, Papa, es tut mir leid, dass ihr euch Sorgen gemacht habt. Bitte seid nicht böse auf Walter und Opa. Ich möchte nur, dass wir wieder glücklich sind.",
+  "nl": "Mama, papa, het spijt me dat jullie je zorgen maakten. Wees alsjeblieft niet boos op Walter en opa. Ik wil gewoon dat we weer gelukkig zijn."
  },
- "พูดเลยเบน พวกเราทุกคนฟังอยู่": {
-  "en": "Go on, Ben. We are all listening.",
-  "de": "Nur zu, Ben. Wir hören alle zu.",
-  "nl": "Toe maar, Ben. We luisteren allemaal."
+ "ขอบคุณนะเบน หนูกล้าหาญมาก": {
+  "en": "Thank you, Ben. That was very brave.",
+  "de": "Danke, Ben. Das war sehr mutig.",
+  "nl": "Dank je, Ben. Dat was heel dapper."
  },
  "ฉากจบที่ 1: คำขอโทษของคุณปู่": {
   "en": "Ending 1: Grandpa's Apology",

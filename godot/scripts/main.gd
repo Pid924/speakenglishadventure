@@ -26,6 +26,7 @@ var font_title: Font
 # ฉาก
 var bg: Control
 var person: Control
+var mates: Array = []
 var fg: Control
 var panel_scroll: ScrollContainer
 var panel: VBoxContainer
@@ -450,7 +451,7 @@ func _load_i18n() -> void:
 		if d is Dictionary:
 			i18n = d
 ## เปลี่ยนเลขนี้ทุกครั้งที่อัปเดตเกม
-const VERSION := "v1.7.1 · 2026-12-25"
+const VERSION := "v1.8.0 · 2026-12-25"
 
 var menu_card: PanelContainer
 var story_card: PanelContainer
@@ -844,6 +845,7 @@ func _layout() -> void:
 		c.queue_redraw()
 	person.position = pr.position
 	person.size = pr.size
+	_layout_mates()
 	fade.position = Vector2.ZERO
 	fade.size = vs
 	for tc in [menu_card, story_card]:
@@ -854,6 +856,31 @@ func _layout() -> void:
 	if clip_on:
 		var n := _clip_rect()
 		_js("SEA.placeClip(%f,%f,%f,%f)" % [n.position.x, n.position.y, n.size.x, n.size.y])
+
+
+# ตัวละครอื่นที่ยืนอยู่ด้วยในฉาก ("with" ในไฟล์เนื้อเรื่อง) เป็นลูกของ person จึงซ่อน/แสดงพร้อมกัน
+func _set_mates(ids: Array, mood: String) -> void:
+	for m in mates:
+		m.queue_free()
+	mates.clear()
+	for w in ids:
+		var m := Control.new()
+		m.set_script(load("res://scripts/person.gd"))
+		m.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		m.show_behind_parent = true
+		person.add_child(m)
+		m.set_who(w)
+		m.mood = mood
+		mates.append(m)
+	_layout_mates()
+
+
+func _layout_mates() -> void:
+	for i in mates.size():
+		var sz := person.size * Vector2(1.0, 0.94)
+		var dx := person.size.x * (-0.27 if i == 0 else 0.27)
+		mates[i].size = sz
+		mates[i].position = Vector2(dx, person.size.y - sz.y)
 
 
 func _clip_rect() -> Rect2:
@@ -909,6 +936,7 @@ func _show_node(id: String) -> void:
 	fg.set_place(place)
 	person.set_who(sp)
 	person.mood = n.get("mood", "normal")
+	_set_mates(n.get("with", []), person.mood)
 	var fresh := story.apply(id)
 	stats["lines"] += 1
 	name_label.text = ch["name"] + "  ·  " + T(ch["role"])
@@ -1561,6 +1589,7 @@ func _restart() -> void:
 	_show_menu()
 	cur_id = ""
 	cur_speaker = ""
+	_set_mates([], "normal")
 	_clear_options()
 	en_label.text = ""
 	th_label.text = ""

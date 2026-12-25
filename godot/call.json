@@ -32,6 +32,12 @@
    "role": "เพื่อนตกปลาของคุณปู่ อายุ 70",
    "place": "call_lake"
   },
+  "ben": {
+   "name": "Ben",
+   "gender": "boy",
+   "role": "หลานชายของป้า Helen อายุ 10",
+   "place": "call_porch"
+  },
   "tom": {
    "name": "Tom",
    "gender": "boy",
@@ -2422,17 +2428,20 @@
    ]
   },
   "call_49": {
-   "speaker": "walter",
+   "speaker": "ben",
    "mood": "sad",
    "place": "call_porch",
-   "en": "I was the man on the phone, and I'm very sorry. Now please, everybody, sit down. Ben has something to say.",
-   "th": "ผมเองครับที่โทรมา ผมขอโทษจริงๆ เอาล่ะ ขอให้ทุกคนนั่งลงก่อนนะครับ เบนมีเรื่องอยากพูด",
+   "en": "Mom, Dad, I'm sorry I made you worry. Please don't be angry with Walter and Grandpa. I just want us to be happy again.",
+   "th": "พ่อครับ แม่ครับ ผมขอโทษที่ทำให้เป็นห่วง อย่าโกรธ Walter กับคุณปู่เลยนะครับ ผมแค่อยากให้พวกเรากลับมามีความสุขเหมือนเดิม",
    "lock": true,
    "clues": [],
+   "with": [
+    "walter"
+   ],
    "options": [
     {
-     "en": "Go on, Ben. We are all listening.",
-     "th": "พูดเลยเบน พวกเราทุกคนฟังอยู่",
+     "en": "Thank you, Ben. That was very brave.",
+     "th": "ขอบคุณนะเบน หนูกล้าหาญมาก",
      "next": "call_29"
     }
    ]
@@ -2488,14 +2497,18 @@
   "call_50": {
    "speaker": "tom",
    "mood": "happy",
-   "place": "call_home",
+   "place": "call_porch",
    "en": "It was very hard. But a true friend tells the truth when someone is hurting. And Grandpa George still plays chess with me!",
    "th": "ลำบากใจมากครับ แต่เพื่อนแท้ต้องพูดความจริงเวลาที่มีคนกำลังเจ็บปวด แล้วคุณปู่ George ก็ยังเล่นหมากรุกกับผมเหมือนเดิม!",
    "lock": true,
    "clues": [],
    "ending": true,
    "end_title": "ฉากจบที่ 5: เพื่อนแท้",
-   "end_text": "Tom ได้เรียนรู้ว่าความลับที่ทำให้คนอื่นเจ็บปวดไม่จำเป็นต้องเก็บไว้ คุณปู่ขอบคุณเขาที่กล้าพูด และเบนก็ได้กลับบ้าน"
+   "end_text": "Tom ได้เรียนรู้ว่าความลับที่ทำให้คนอื่นเจ็บปวดไม่จำเป็นต้องเก็บไว้ คุณปู่ขอบคุณเขาที่กล้าพูด และเบนก็ได้กลับบ้าน",
+   "with": [
+    "george",
+    "ben"
+   ]
   }
  }
 }

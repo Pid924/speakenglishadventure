@@ -69,6 +69,11 @@ const LOOK := {
 		"top": Color("8fc3e6"), "inner": Color("6fa8d0"), "shoulder": 94.0, "head": Vector2(69, 74),
 		"style": "bowl", "female": false, "kid": true, "outfit": "hoodie", "glasses": true,
 	},
+	"ben": {
+		"skin": Color("f3c9a8"), "hair": Color("4a2e1e"), "eye": Color("5a3a22"), "lip": Color("c0705f"),
+		"top": Color("2b3f66"), "inner": Color("ffffff"), "shoulder": 96.0, "head": Vector2(69, 73),
+		"style": "messy", "female": false, "kid": true, "outfit": "stripes",
+	},
 	"george": {
 		"skin": Color("f3c7a8"), "hair": Color("f4f2ec"), "eye": Color("4a6478"), "lip": Color("c4675c"),
 		"top": Color("4f7a5a"), "inner": Color("f6ecd6"), "shoulder": 158.0, "head": Vector2(72, 78),
@@ -164,6 +169,14 @@ func _draw_outfit(L: Dictionary, sh: float, top_y: float) -> void:
 				draw_line(Vector2(54 * sx, top_y + 76), Vector2(110 * sx, top_y + 76), Color("d9c08c"), 3.0)
 			_poly([Vector2(-30, top_y - 10), Vector2(0, top_y + 30), Vector2(-34, top_y + 28)], body.lightened(0.2))
 			_poly([Vector2(30, top_y - 10), Vector2(0, top_y + 30), Vector2(34, top_y + 28)], body.lightened(0.2))
+		"stripes":
+			# เสื้อยืดลายเขียวขาว + แจ็กเก็ตเปิด
+			_poly([Vector2(-34, top_y - 14), Vector2(34, top_y - 14), Vector2(46, 0), Vector2(-46, 0)], inner)
+			for i in 7:
+				var y := top_y + 14 + i * 34.0
+				_box_poly(Vector2(0, y), Vector2(74 + i * 2.5, 15), Color("4fa06a"))
+			for sx in [-1.0, 1.0]:
+				_poly([Vector2(26 * sx, top_y - 18), Vector2(54 * sx, top_y - 12), Vector2(42 * sx, top_y + 70), Vector2(44 * sx, 0), Vector2(36 * sx, 0), Vector2(32 * sx, top_y + 70)], body.lightened(0.18))
 		"hoodie":
 			_ell(Vector2(0, top_y + 4), Vector2(58, 28), inner)
 			_ell(Vector2(0, top_y - 2), Vector2(38, 17), inner.darkened(0.25))
