@@ -258,6 +258,15 @@
      "th": "ผมจะไปคุยกับ Max",
      "next": "call_06",
      "need": [
+      "call_04",
+      "!call_06"
+     ]
+    },
+    {
+     "en": "Thank you, Helen. I'll keep looking.",
+     "th": "ขอบคุณครับ Helen ผมจะสืบต่อ",
+     "next": "call_19",
+     "need": [
       "call_04"
      ]
     }
@@ -305,6 +314,14 @@
      "need": [
       "!call_23"
      ]
+    },
+    {
+     "en": "Thank you, Helen. I'll keep looking.",
+     "th": "ขอบคุณครับ Helen ผมจะสืบต่อ",
+     "next": "call_19",
+     "need": [
+      "call_04"
+     ]
     }
    ]
   },
@@ -324,7 +341,8 @@
      "th": "ผมจะไปคุยกับ Max",
      "next": "call_06",
      "need": [
-      "call_04"
+      "call_04",
+      "!call_06"
      ]
     },
     {
@@ -332,7 +350,8 @@
      "th": "ผมจะไปคุยกับ Lucy",
      "next": "call_07",
      "need": [
-      "call_04"
+      "call_04",
+      "!call_07"
      ]
     },
     {
@@ -340,7 +359,8 @@
      "th": "ผมจะไปคุยกับ Tom",
      "next": "call_08",
      "need": [
-      "call_04"
+      "call_04",
+      "!call_08"
      ]
     },
     {
@@ -349,6 +369,14 @@
      "next": "call_05",
      "need": [
       "!call_05"
+     ]
+    },
+    {
+     "en": "Thank you, Helen. I'll keep looking.",
+     "th": "ขอบคุณครับ Helen ผมจะสืบต่อ",
+     "next": "call_19",
+     "need": [
+      "call_04"
      ]
     }
    ]
@@ -393,6 +421,15 @@
      "th": "ผมจะไปคุยกับ Max",
      "next": "call_06",
      "need": [
+      "call_04",
+      "!call_06"
+     ]
+    },
+    {
+     "en": "Thank you, Helen. I'll keep looking.",
+     "th": "ขอบคุณครับ Helen ผมจะสืบต่อ",
+     "next": "call_19",
+     "need": [
       "call_04"
      ]
     }
@@ -414,7 +451,8 @@
      "th": "Max หนูเห็นเบนครั้งล่าสุดเมื่อไหร่",
      "next": "call_09",
      "need": [
-      "!call_09"
+      "!call_09",
+      "call_06"
      ]
     },
     {
@@ -422,12 +460,13 @@
      "th": "Max ช่วยแวะไปบ้านเบนให้หน่อยได้ไหม",
      "next": "call_10",
      "need": [
-      "!call_10"
+      "!call_10",
+      "call_06"
      ]
     },
     {
-     "en": "Did you see the driver?",
-     "th": "หนูเห็นคนขับไหม",
+     "en": "Max, did you see the driver?",
+     "th": "Max หนูเห็นคนขับไหม",
      "next": "call_15",
      "need": [
       "c_c_truck",
@@ -458,7 +497,8 @@
      "th": "ผมจะไปคุยกับ Lucy",
      "next": "call_07",
      "need": [
-      "call_04"
+      "call_04",
+      "!call_07"
      ]
     },
     {
@@ -466,7 +506,8 @@
      "th": "ผมจะไปคุยกับ Tom",
      "next": "call_08",
      "need": [
-      "call_04"
+      "call_04",
+      "!call_08"
      ]
     },
     {
@@ -492,7 +533,8 @@
      "th": "Lucy รู้ไหมว่าพวกเขาตะโกนใส่กันเรื่องอะไร",
      "next": "call_11",
      "need": [
-      "!call_11"
+      "!call_11",
+      "call_07"
      ]
     },
     {
@@ -500,7 +542,8 @@
      "th": "Lucy ช่วยไปคุยกับพ่อแม่ของเบนให้หน่อยได้ไหม",
      "next": "call_12",
      "need": [
-      "!call_12"
+      "!call_12",
+      "call_07"
      ]
     },
     {
@@ -518,7 +561,17 @@
      "next": "call_21",
      "need": [
       "c_c_driver",
-      "!call_21"
+      "!call_21",
+      "call_07"
+     ]
+    },
+    {
+     "en": "I'll go and talk to Lucy.",
+     "th": "ผมจะไปคุยกับ Lucy",
+     "next": "call_07",
+     "need": [
+      "call_04",
+      "!call_07"
      ]
     },
     {
@@ -526,7 +579,8 @@
      "th": "ผมจะไปคุยกับ Tom",
      "next": "call_08",
      "need": [
-      "call_04"
+      "call_04",
+      "!call_08"
      ]
     },
     {
@@ -534,7 +588,8 @@
      "th": "ผมจะไปคุยกับ Max",
      "next": "call_06",
      "need": [
-      "call_04"
+      "call_04",
+      "!call_06"
      ]
     },
     {
@@ -561,7 +616,8 @@
      "next": "call_24",
      "need": [
       "c_c_walter",
-      "c_c_secret"
+      "c_c_secret",
+      "call_06"
      ]
     },
     {
@@ -569,7 +625,8 @@
      "th": "Tom หนูเป็นห่วงเบนไหม",
      "next": "call_13",
      "need": [
-      "!call_13"
+      "!call_13",
+      "call_08"
      ]
     },
     {
@@ -577,12 +634,22 @@
      "th": "Tom ปกติไปทำอะไรที่บ้านเบน",
      "next": "call_14",
      "need": [
-      "!call_14"
+      "!call_14",
+      "call_08"
      ]
     },
     {
-     "en": "How do you know he has his games?",
-     "th": "หนูรู้ได้ยังไงว่าเขาเอาเกมไปด้วย",
+     "en": "I'll go and talk to Tom.",
+     "th": "ผมจะไปคุยกับ Tom",
+     "next": "call_08",
+     "need": [
+      "call_04",
+      "!call_08"
+     ]
+    },
+    {
+     "en": "Tom, how do you know he has his games?",
+     "th": "Tom หนูรู้ได้ยังไงว่าเขาเอาเกมไปด้วย",
      "next": "call_18",
      "need": [
       "c_c_games",
@@ -603,7 +670,8 @@
      "th": "ผมจะไปคุยกับ Max",
      "next": "call_06",
      "need": [
-      "call_04"
+      "call_04",
+      "!call_06"
      ]
     },
     {
@@ -611,7 +679,8 @@
      "th": "ผมจะไปคุยกับ Lucy",
      "next": "call_07",
      "need": [
-      "call_04"
+      "call_04",
+      "!call_07"
      ]
     },
     {
@@ -633,8 +702,8 @@
    ],
    "options": [
     {
-     "en": "Did you see the driver?",
-     "th": "หนูเห็นคนขับไหม",
+     "en": "Max, did you see the driver?",
+     "th": "Max หนูเห็นคนขับไหม",
      "next": "call_15",
      "need": [
       "c_c_truck",
@@ -646,7 +715,8 @@
      "th": "Max ช่วยแวะไปบ้านเบนให้หน่อยได้ไหม",
      "next": "call_10",
      "need": [
-      "!call_10"
+      "!call_10",
+      "call_06"
      ]
     },
     {
@@ -654,7 +724,8 @@
      "th": "ผมจะไปคุยกับ Lucy",
      "next": "call_07",
      "need": [
-      "call_04"
+      "call_04",
+      "!call_07"
      ]
     },
     {
@@ -699,12 +770,13 @@
      "th": "Max หนูเห็นเบนครั้งล่าสุดเมื่อไหร่",
      "next": "call_09",
      "need": [
-      "!call_09"
+      "!call_09",
+      "call_06"
      ]
     },
     {
-     "en": "Did you see the driver?",
-     "th": "หนูเห็นคนขับไหม",
+     "en": "Max, did you see the driver?",
+     "th": "Max หนูเห็นคนขับไหม",
      "next": "call_15",
      "need": [
       "c_c_truck",
@@ -716,7 +788,17 @@
      "th": "Tom ปกติไปทำอะไรที่บ้านเบน",
      "next": "call_14",
      "need": [
-      "!call_14"
+      "!call_14",
+      "call_08"
+     ]
+    },
+    {
+     "en": "I'll go and talk to Tom.",
+     "th": "ผมจะไปคุยกับ Tom",
+     "next": "call_08",
+     "need": [
+      "call_04",
+      "!call_08"
      ]
     },
     {
@@ -742,7 +824,17 @@
      "th": "Lucy ช่วยไปคุยกับพ่อแม่ของเบนให้หน่อยได้ไหม",
      "next": "call_12",
      "need": [
-      "!call_12"
+      "!call_12",
+      "call_07"
+     ]
+    },
+    {
+     "en": "I'll go and talk to Lucy.",
+     "th": "ผมจะไปคุยกับ Lucy",
+     "next": "call_07",
+     "need": [
+      "call_04",
+      "!call_07"
      ]
     },
     {
@@ -759,7 +851,17 @@
      "th": "Tom ปกติไปทำอะไรที่บ้านเบน",
      "next": "call_14",
      "need": [
-      "!call_14"
+      "!call_14",
+      "call_08"
+     ]
+    },
+    {
+     "en": "I'll go and talk to Tom.",
+     "th": "ผมจะไปคุยกับ Tom",
+     "next": "call_08",
+     "need": [
+      "call_04",
+      "!call_08"
      ]
     },
     {
@@ -794,7 +896,8 @@
      "th": "Lucy รู้ไหมว่าพวกเขาตะโกนใส่กันเรื่องอะไร",
      "next": "call_11",
      "need": [
-      "!call_11"
+      "!call_11",
+      "call_07"
      ]
     },
     {
@@ -803,7 +906,17 @@
      "next": "call_21",
      "need": [
       "c_c_driver",
-      "!call_21"
+      "!call_21",
+      "call_07"
+     ]
+    },
+    {
+     "en": "I'll go and talk to Lucy.",
+     "th": "ผมจะไปคุยกับ Lucy",
+     "next": "call_07",
+     "need": [
+      "call_04",
+      "!call_07"
      ]
     },
     {
@@ -825,8 +938,8 @@
    ],
    "options": [
     {
-     "en": "How do you know he has his games?",
-     "th": "หนูรู้ได้ยังไงว่าเขาเอาเกมไปด้วย",
+     "en": "Tom, how do you know he has his games?",
+     "th": "Tom หนูรู้ได้ยังไงว่าเขาเอาเกมไปด้วย",
      "next": "call_18",
      "need": [
       "c_c_games",
@@ -838,7 +951,17 @@
      "th": "Tom ปกติไปทำอะไรที่บ้านเบน",
      "next": "call_14",
      "need": [
-      "!call_14"
+      "!call_14",
+      "call_08"
+     ]
+    },
+    {
+     "en": "I'll go and talk to Tom.",
+     "th": "ผมจะไปคุยกับ Tom",
+     "next": "call_08",
+     "need": [
+      "call_04",
+      "!call_08"
      ]
     },
     {
@@ -891,12 +1014,13 @@
      "th": "Tom หนูเป็นห่วงเบนไหม",
      "next": "call_13",
      "need": [
-      "!call_13"
+      "!call_13",
+      "call_08"
      ]
     },
     {
-     "en": "How do you know he has his games?",
-     "th": "หนูรู้ได้ยังไงว่าเขาเอาเกมไปด้วย",
+     "en": "Tom, how do you know he has his games?",
+     "th": "Tom หนูรู้ได้ยังไงว่าเขาเอาเกมไปด้วย",
      "next": "call_18",
      "need": [
       "c_c_games",
@@ -927,7 +1051,17 @@
      "next": "call_21",
      "need": [
       "c_c_driver",
-      "!call_21"
+      "!call_21",
+      "call_07"
+     ]
+    },
+    {
+     "en": "I'll go and talk to Lucy.",
+     "th": "ผมจะไปคุยกับ Lucy",
+     "next": "call_07",
+     "need": [
+      "call_04",
+      "!call_07"
      ]
     },
     {
@@ -945,7 +1079,8 @@
      "th": "Max ช่วยแวะไปบ้านเบนให้หน่อยได้ไหม",
      "next": "call_10",
      "need": [
-      "!call_10"
+      "!call_10",
+      "call_06"
      ]
     },
     {
@@ -972,7 +1107,17 @@
      "next": "call_21",
      "need": [
       "c_c_driver",
-      "!call_21"
+      "!call_21",
+      "call_07"
+     ]
+    },
+    {
+     "en": "I'll go and talk to Lucy.",
+     "th": "ผมจะไปคุยกับ Lucy",
+     "next": "call_07",
+     "need": [
+      "call_04",
+      "!call_07"
      ]
     },
     {
@@ -1007,7 +1152,17 @@
      "th": "Tom ปกติไปทำอะไรที่บ้านเบน",
      "next": "call_14",
      "need": [
-      "!call_14"
+      "!call_14",
+      "call_08"
+     ]
+    },
+    {
+     "en": "I'll go and talk to Tom.",
+     "th": "ผมจะไปคุยกับ Tom",
+     "next": "call_08",
+     "need": [
+      "call_04",
+      "!call_08"
      ]
     },
     {
@@ -1015,7 +1170,8 @@
      "th": "Lucy ช่วยไปคุยกับพ่อแม่ของเบนให้หน่อยได้ไหม",
      "next": "call_12",
      "need": [
-      "!call_12"
+      "!call_12",
+      "call_07"
      ]
     },
     {
@@ -1051,7 +1207,8 @@
      "next": "call_24",
      "need": [
       "c_c_walter",
-      "c_c_secret"
+      "c_c_secret",
+      "call_06"
      ]
     },
     {
@@ -1098,7 +1255,17 @@
      "th": "Tom ปกติไปทำอะไรที่บ้านเบน",
      "next": "call_14",
      "need": [
-      "!call_14"
+      "!call_14",
+      "call_08"
+     ]
+    },
+    {
+     "en": "I'll go and talk to Tom.",
+     "th": "ผมจะไปคุยกับ Tom",
+     "next": "call_08",
+     "need": [
+      "call_04",
+      "!call_08"
      ]
     },
     {
@@ -1115,7 +1282,8 @@
      "th": "Lucy รู้ไหมว่าพวกเขาตะโกนใส่กันเรื่องอะไร",
      "next": "call_11",
      "need": [
-      "!call_11"
+      "!call_11",
+      "call_07"
      ]
     },
     {
@@ -1142,7 +1310,8 @@
      "next": "call_24",
      "need": [
       "c_c_walter",
-      "c_c_secret"
+      "c_c_secret",
+      "call_06"
      ]
     },
     {
@@ -1150,7 +1319,17 @@
      "th": "Tom ปกติไปทำอะไรที่บ้านเบน",
      "next": "call_14",
      "need": [
-      "!call_14"
+      "!call_14",
+      "call_08"
+     ]
+    },
+    {
+     "en": "I'll go and talk to Tom.",
+     "th": "ผมจะไปคุยกับ Tom",
+     "next": "call_08",
+     "need": [
+      "call_04",
+      "!call_08"
      ]
     },
     {
@@ -1158,7 +1337,17 @@
      "th": "Lucy ช่วยไปคุยกับพ่อแม่ของเบนให้หน่อยได้ไหม",
      "next": "call_12",
      "need": [
-      "!call_12"
+      "!call_12",
+      "call_07"
+     ]
+    },
+    {
+     "en": "I'll go and talk to Lucy.",
+     "th": "ผมจะไปคุยกับ Lucy",
+     "next": "call_07",
+     "need": [
+      "call_04",
+      "!call_07"
      ]
     },
     {
@@ -1175,7 +1364,8 @@
      "th": "ผมจะไปคุยกับ Max",
      "next": "call_06",
      "need": [
-      "call_04"
+      "call_04",
+      "!call_06"
      ]
     },
     {
@@ -1200,7 +1390,8 @@
      "next": "call_24",
      "need": [
       "c_c_walter",
-      "c_c_secret"
+      "c_c_secret",
+      "call_06"
      ]
     },
     {
@@ -1317,6 +1508,124 @@
      ]
     },
     {
+     "en": "I'll go and talk to Max.",
+     "th": "ผมจะไปคุยกับ Max",
+     "next": "call_06",
+     "need": [
+      "call_04",
+      "!call_06"
+     ]
+    },
+    {
+     "en": "I'll go and talk to Lucy.",
+     "th": "ผมจะไปคุยกับ Lucy",
+     "next": "call_07",
+     "need": [
+      "call_04",
+      "!call_07"
+     ]
+    },
+    {
+     "en": "I'll go and talk to Tom.",
+     "th": "ผมจะไปคุยกับ Tom",
+     "next": "call_08",
+     "need": [
+      "call_04",
+      "!call_08"
+     ]
+    },
+    {
+     "en": "Tom, how do you know he has his games?",
+     "th": "Tom หนูรู้ได้ยังไงว่าเขาเอาเกมไปด้วย",
+     "next": "call_18",
+     "need": [
+      "c_c_games",
+      "!call_18"
+     ]
+    },
+    {
+     "en": "Tom, did Grandpa George tell you a secret?",
+     "th": "Tom คุณปู่ George เล่าความลับอะไรให้ฟังหรือเปล่า",
+     "next": "call_20",
+     "need": [
+      "c_c_chess",
+      "!call_20"
+     ]
+    },
+    {
+     "en": "Lucy, do you know an old man with a fishing hat?",
+     "th": "Lucy รู้จักชายแก่ที่ใส่หมวกตกปลาไหม",
+     "next": "call_21",
+     "need": [
+      "c_c_driver",
+      "!call_21",
+      "call_07"
+     ]
+    },
+    {
+     "en": "Max, did you see the driver?",
+     "th": "Max หนูเห็นคนขับไหม",
+     "next": "call_15",
+     "need": [
+      "c_c_truck",
+      "!call_15"
+     ]
+    },
+    {
+     "en": "Lucy, can you talk to Ben's parents for me?",
+     "th": "Lucy ช่วยไปคุยกับพ่อแม่ของเบนให้หน่อยได้ไหม",
+     "next": "call_12",
+     "need": [
+      "!call_12",
+      "call_07"
+     ]
+    },
+    {
+     "en": "Tom, what do you do at Ben's house?",
+     "th": "Tom ปกติไปทำอะไรที่บ้านเบน",
+     "next": "call_14",
+     "need": [
+      "!call_14",
+      "call_08"
+     ]
+    },
+    {
+     "en": "Max, when did you last see Ben?",
+     "th": "Max หนูเห็นเบนครั้งล่าสุดเมื่อไหร่",
+     "next": "call_09",
+     "need": [
+      "!call_09",
+      "call_06"
+     ]
+    },
+    {
+     "en": "Max, can you visit Ben's house for me?",
+     "th": "Max ช่วยแวะไปบ้านเบนให้หน่อยได้ไหม",
+     "next": "call_10",
+     "need": [
+      "!call_10",
+      "call_06"
+     ]
+    },
+    {
+     "en": "Lucy, do you know why they were shouting?",
+     "th": "Lucy รู้ไหมว่าพวกเขาตะโกนใส่กันเรื่องอะไร",
+     "next": "call_11",
+     "need": [
+      "!call_11",
+      "call_07"
+     ]
+    },
+    {
+     "en": "Tom, are you worried about Ben?",
+     "th": "Tom หนูเป็นห่วงเบนไหม",
+     "next": "call_13",
+     "need": [
+      "!call_13",
+      "call_08"
+     ]
+    },
+    {
      "en": "Who are Ben's friends?",
      "th": "เพื่อนของเบนมีใครบ้าง",
      "next": "call_04",
@@ -1341,35 +1650,19 @@
      ]
     },
     {
-     "en": "I'll go and talk to Max.",
-     "th": "ผมจะไปคุยกับ Max",
-     "next": "call_06",
-     "need": [
-      "call_04"
-     ]
-    },
-    {
-     "en": "I'll go and talk to Lucy.",
-     "th": "ผมจะไปคุยกับ Lucy",
-     "next": "call_07",
-     "need": [
-      "call_04"
-     ]
-    },
-    {
-     "en": "I'll go and talk to Tom.",
-     "th": "ผมจะไปคุยกับ Tom",
-     "next": "call_08",
-     "need": [
-      "call_04"
-     ]
-    },
-    {
      "en": "A child is missing. I think we should call the police.",
      "th": "มีเด็กหายไปทั้งคน ผมว่าเราควรแจ้งตำรวจ",
      "next": "call_23",
      "need": [
       "!call_23"
+     ]
+    },
+    {
+     "en": "Who lives in Ben's house?",
+     "th": "มีใครอยู่ในบ้านของเบนบ้าง",
+     "next": "call_05",
+     "need": [
+      "!call_05"
      ]
     }
    ]
@@ -1391,7 +1684,8 @@
      "next": "call_24",
      "need": [
       "c_c_walter",
-      "c_c_secret"
+      "c_c_secret",
+      "call_06"
      ]
     },
     {
@@ -1408,7 +1702,8 @@
      "th": "Tom หนูเป็นห่วงเบนไหม",
      "next": "call_13",
      "need": [
-      "!call_13"
+      "!call_13",
+      "call_08"
      ]
     },
     {
@@ -1416,7 +1711,17 @@
      "th": "Lucy ช่วยไปคุยกับพ่อแม่ของเบนให้หน่อยได้ไหม",
      "next": "call_12",
      "need": [
-      "!call_12"
+      "!call_12",
+      "call_07"
+     ]
+    },
+    {
+     "en": "I'll go and talk to Lucy.",
+     "th": "ผมจะไปคุยกับ Lucy",
+     "next": "call_07",
+     "need": [
+      "call_04",
+      "!call_07"
      ]
     },
     {
@@ -1433,7 +1738,8 @@
      "th": "ผมจะไปคุยกับ Max",
      "next": "call_06",
      "need": [
-      "call_04"
+      "call_04",
+      "!call_06"
      ]
     },
     {
@@ -1487,7 +1793,17 @@
      "th": "Lucy ช่วยไปคุยกับพ่อแม่ของเบนให้หน่อยได้ไหม",
      "next": "call_12",
      "need": [
-      "!call_12"
+      "!call_12",
+      "call_07"
+     ]
+    },
+    {
+     "en": "I'll go and talk to Lucy.",
+     "th": "ผมจะไปคุยกับ Lucy",
+     "next": "call_07",
+     "need": [
+      "call_04",
+      "!call_07"
      ]
     },
     {
@@ -1495,7 +1811,17 @@
      "th": "Tom ปกติไปทำอะไรที่บ้านเบน",
      "next": "call_14",
      "need": [
-      "!call_14"
+      "!call_14",
+      "call_08"
+     ]
+    },
+    {
+     "en": "I'll go and talk to Tom.",
+     "th": "ผมจะไปคุยกับ Tom",
+     "next": "call_08",
+     "need": [
+      "call_04",
+      "!call_08"
      ]
     },
     {
@@ -1531,7 +1857,8 @@
      "next": "call_24",
      "need": [
       "c_c_walter",
-      "c_c_secret"
+      "c_c_secret",
+      "call_06"
      ]
     },
     {
@@ -1569,7 +1896,8 @@
      "th": "Tom ปกติไปทำอะไรที่บ้านเบน",
      "next": "call_14",
      "need": [
-      "!call_14"
+      "!call_14",
+      "call_08"
      ]
     },
     {
@@ -1586,7 +1914,8 @@
      "th": "ผมจะไปคุยกับ Tom",
      "next": "call_08",
      "need": [
-      "call_04"
+      "call_04",
+      "!call_08"
      ]
     },
     {
@@ -1613,7 +1942,18 @@
     {
      "en": "Not yet. Let me talk to his friends first.",
      "th": "ยังก่อน ขอผมคุยกับเพื่อนๆ ของเขาก่อน",
-     "next": "call_04"
+     "next": "call_04",
+     "need": [
+      "!call_04"
+     ]
+    },
+    {
+     "en": "Not yet. I need a little more time.",
+     "th": "ยังก่อน ขอเวลาผมอีกหน่อย",
+     "next": "call_19",
+     "need": [
+      "call_04"
+     ]
     }
    ]
   },
@@ -1768,7 +2108,17 @@
      "th": "Tom ปกติไปทำอะไรที่บ้านเบน",
      "next": "call_14",
      "need": [
-      "!call_14"
+      "!call_14",
+      "call_08"
+     ]
+    },
+    {
+     "en": "I'll go and talk to Tom.",
+     "th": "ผมจะไปคุยกับ Tom",
+     "next": "call_08",
+     "need": [
+      "call_04",
+      "!call_08"
      ]
     },
     {
@@ -1849,7 +2199,17 @@
      "next": "call_21",
      "need": [
       "c_c_driver",
-      "!call_21"
+      "!call_21",
+      "call_07"
+     ]
+    },
+    {
+     "en": "I'll go and talk to Lucy.",
+     "th": "ผมจะไปคุยกับ Lucy",
+     "next": "call_07",
+     "need": [
+      "call_04",
+      "!call_07"
      ]
     },
     {
@@ -1918,7 +2278,17 @@
      "th": "Tom ปกติไปทำอะไรที่บ้านเบน",
      "next": "call_14",
      "need": [
-      "!call_14"
+      "!call_14",
+      "call_08"
+     ]
+    },
+    {
+     "en": "I'll go and talk to Tom.",
+     "th": "ผมจะไปคุยกับ Tom",
+     "next": "call_08",
+     "need": [
+      "call_04",
+      "!call_08"
      ]
     },
     {
@@ -1994,7 +2364,17 @@
      "next": "call_21",
      "need": [
       "c_c_driver",
-      "!call_21"
+      "!call_21",
+      "call_07"
+     ]
+    },
+    {
+     "en": "I'll go and talk to Lucy.",
+     "th": "ผมจะไปคุยกับ Lucy",
+     "next": "call_07",
+     "need": [
+      "call_04",
+      "!call_07"
      ]
     },
     {
@@ -2021,7 +2401,8 @@
      "next": "call_24",
      "need": [
       "c_c_walter",
-      "c_c_secret"
+      "c_c_secret",
+      "call_06"
      ]
     },
     {
@@ -2103,7 +2484,8 @@
      "next": "call_24",
      "need": [
       "c_c_walter",
-      "c_c_secret"
+      "c_c_secret",
+      "call_06"
      ]
     },
     {
@@ -2130,7 +2512,8 @@
      "next": "call_24",
      "need": [
       "c_c_walter",
-      "c_c_secret"
+      "c_c_secret",
+      "call_06"
      ]
     },
     {
@@ -2183,7 +2566,17 @@
      "th": "Tom ปกติไปทำอะไรที่บ้านเบน",
      "next": "call_14",
      "need": [
-      "!call_14"
+      "!call_14",
+      "call_08"
+     ]
+    },
+    {
+     "en": "I'll go and talk to Tom.",
+     "th": "ผมจะไปคุยกับ Tom",
+     "next": "call_08",
+     "need": [
+      "call_04",
+      "!call_08"
      ]
     },
     {

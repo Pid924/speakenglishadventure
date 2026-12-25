@@ -1619,6 +1619,11 @@
   "de": "Ich gehe zu Max und rede mit ihm.",
   "nl": "Ik ga met Max praten."
  },
+ "ขอบคุณครับ Helen ผมจะสืบต่อ": {
+  "en": "Thank you, Helen. I'll keep looking.",
+  "de": "Danke, Helen. Ich suche weiter.",
+  "nl": "Bedankt, Helen. Ik blijf zoeken."
+ },
  "ฉันไม่รู้ค่ะ! พวกเขาบอกให้ฉันอย่ายุ่ง บอกว่าเบนสบายดี แต่พวกเขาจะรู้ได้ยังไงล่ะคะ": {
   "en": "I don't know! They told me to stay out of it. They say Ben is fine. But how can they know that?",
   "de": "Ich weiß es nicht! Sie sagten, ich soll mich heraushalten. Sie sagen, Ben geht es gut. Aber woher wollen sie das wissen?",
@@ -1664,10 +1669,10 @@
   "de": "Max, kannst du für mich zu Bens Haus gehen?",
   "nl": "Max, kun je voor mij naar Bens huis gaan?"
  },
- "หนูเห็นคนขับไหม": {
-  "en": "Did you see the driver?",
-  "de": "Hast du den Fahrer gesehen?",
-  "nl": "Heb je de chauffeur gezien?"
+ "Max หนูเห็นคนขับไหม": {
+  "en": "Max, did you see the driver?",
+  "de": "Max, hast du den Fahrer gesehen?",
+  "nl": "Max, heb je de chauffeur gezien?"
  },
  "Max ช่วยดูที่บ้านเบนหน่อยว่ามีอะไรเกี่ยวกับคนขับไหม": {
   "en": "Max, please look for the driver at Ben's house.",
@@ -1729,10 +1734,10 @@
   "de": "Tom, was machst du bei Ben zu Hause?",
   "nl": "Tom, wat doe je bij Ben thuis?"
  },
- "หนูรู้ได้ยังไงว่าเขาเอาเกมไปด้วย": {
-  "en": "How do you know he has his games?",
-  "de": "Woher weißt du, dass er seine Spiele hat?",
-  "nl": "Hoe weet je dat hij zijn spelletjes heeft?"
+ "Tom หนูรู้ได้ยังไงว่าเขาเอาเกมไปด้วย": {
+  "en": "Tom, how do you know he has his games?",
+  "de": "Tom, woher weißt du, dass er seine Spiele hat?",
+  "nl": "Tom, hoe weet je dat hij zijn spelletjes heeft?"
  },
  "Tom คุณปู่ George เล่าความลับอะไรให้ฟังหรือเปล่า": {
   "en": "Tom, did Grandpa George tell you a secret?",
@@ -1863,6 +1868,11 @@
   "en": "Not yet. Let me talk to his friends first.",
   "de": "Noch nicht. Lassen Sie mich zuerst mit seinen Freunden reden.",
   "nl": "Nog niet. Laat me eerst met zijn vrienden praten."
+ },
+ "ยังก่อน ขอเวลาผมอีกหน่อย": {
+  "en": "Not yet. I need a little more time.",
+  "de": "Noch nicht. Ich brauche noch etwas Zeit.",
+  "nl": "Nog niet. Ik heb nog wat tijd nodig."
  },
  "ก็ได้ครับ... มันเป็นความคิดของคุณปู่ George เขาขอให้ Walter โทรมา เบนไม่เคยตกอยู่ในอันตรายเลย ทั้งหมดเป็นแค่ละครครับ!": {
   "en": "OK... It was Grandpa George's idea. He asked Walter to make that phone call. Ben was never in danger. It was all pretend!",

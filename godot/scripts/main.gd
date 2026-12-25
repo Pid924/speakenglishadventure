@@ -454,7 +454,7 @@ func _load_i18n() -> void:
 		if d is Dictionary:
 			i18n = d
 ## เปลี่ยนเลขนี้ทุกครั้งที่อัปเดตเกม
-const VERSION := "v1.9.1 · 2026-12-25"
+const VERSION := "v1.9.2 · 2026-12-25"
 
 var menu_card: PanelContainer
 var story_card: PanelContainer
