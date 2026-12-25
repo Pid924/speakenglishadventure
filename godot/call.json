@@ -1,6 +1,7 @@
 {
  "title": "The Strange Phone Call",
  "start": "call_01",
+ "finale": "call_finale",
  "characters": {
   "helen": {
    "name": "Aunt Helen",

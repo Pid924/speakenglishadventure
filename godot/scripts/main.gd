@@ -27,6 +27,7 @@ var font_title: Font
 var bg: Control
 var person: Control
 var mates: Array = []
+var finale_dim: ColorRect
 var fg: Control
 var panel_scroll: ScrollContainer
 var panel: VBoxContainer
@@ -119,6 +120,8 @@ func _probe_clips() -> void:
 		if d is Dictionary:
 			for id in d["nodes"]:
 				ids.append(id)
+			if d.has("finale"):
+				ids.append(d["finale"])
 	_js("SEA.probe(%s)" % JSON.stringify(JSON.stringify(ids)))
 
 
@@ -451,7 +454,7 @@ func _load_i18n() -> void:
 		if d is Dictionary:
 			i18n = d
 ## เปลี่ยนเลขนี้ทุกครั้งที่อัปเดตเกม
-const VERSION := "v1.8.0 · 2026-12-25"
+const VERSION := "v1.9.0 · 2026-12-25"
 
 var menu_card: PanelContainer
 var story_card: PanelContainer
@@ -854,7 +857,7 @@ func _layout() -> void:
 	if was_portrait != portrait:
 		_update_thai()
 	if clip_on:
-		var n := _clip_rect()
+		var n := _finale_rect() if phase == "finale" else _clip_rect()
 		_js("SEA.placeClip(%f,%f,%f,%f)" % [n.position.x, n.position.y, n.size.x, n.size.y])
 
 
@@ -1026,7 +1029,7 @@ func _line_done() -> void:
 	var n: Dictionary = story.node(cur_id)
 	if n.get("ending", false):
 		phase = "busy"
-		get_tree().create_timer(1.0).timeout.connect(_show_ending)
+		get_tree().create_timer(1.0).timeout.connect(_play_finale)
 		return
 	if story.solved() and not story.solved_shown:
 		story.solved_shown = true
@@ -1385,6 +1388,9 @@ func _process(delta: float) -> void:
 			person.talking = busy if web else speak_wait > 0.0
 			if speak_wait <= 0.0 and not busy:
 				_line_done()
+		"finale":
+			if str(_js("SEA.clipState()")) != "playing":
+				_finale_done()
 		"listening":
 			_poll_mic()
 
@@ -1530,6 +1536,53 @@ func _open_notebook() -> void:
 			var txt: String = ("★ " if c.get("key", false) else "• ") + (T(c["th"]) if got else "? ? ?")
 			v.add_child(_label(txt, 22, C_INK if got else Color("b5a99c"), font_bold if c.get("key", false) and got else null))
 		v.add_child(_button(T("ปิด"), func(): dim.queue_free(), C_NAVY, 24)))
+
+
+# คลิปปิดท้ายของเรื่อง ("finale" ในไฟล์เนื้อเรื่อง) เล่นหลังฉากจบทุกแบบ ถ้าไม่มีไฟล์ก็ข้ามไปหน้าสรุปเลย
+func _play_finale() -> void:
+	var id: String = story.data.get("finale", "")
+	if not web or id == "" or not bool(_js("SEA.hasClip(%s)" % _q(id))):
+		_show_ending()
+		return
+	finale_dim = ColorRect.new()
+	finale_dim.color = Color("0d1220")
+	finale_dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	overlay_layer.add_child(finale_dim)
+	var skip := _button(T("ข้าม"), _finale_done, C_NAVY, 24)
+	skip.custom_minimum_size = Vector2(150, 52)
+	skip.anchor_left = 0.5
+	skip.anchor_right = 0.5
+	skip.anchor_top = 1.0
+	skip.anchor_bottom = 1.0
+	skip.offset_left = -75
+	skip.offset_right = 75
+	skip.offset_top = -74
+	skip.offset_bottom = -20
+	finale_dim.add_child(skip)
+	var r := _finale_rect()
+	clip_on = bool(_js("SEA.playClip(%s,%f,%f,%f,%f,'','',1,true)" % [_q(id), r.position.x, r.position.y, r.size.x, r.size.y]))
+	phase = "finale"
+
+
+# เกือบเต็มจอ เว้นที่ด้านล่างให้ปุ่มข้าม (สัดส่วน 0-1 ของจอ)
+func _finale_rect() -> Rect2:
+	var vs := get_viewport_rect().size
+	var box := Vector2(vs.x - 24.0, vs.y - 100.0)
+	var w: float = min(box.x, box.y * 16.0 / 9.0)
+	var sz := Vector2(w, w * 9.0 / 16.0)
+	return Rect2(Vector2((vs.x - sz.x) * 0.5, 12.0 + (box.y - sz.y) * 0.5) / vs, sz / vs)
+
+
+func _finale_done() -> void:
+	if phase != "finale":
+		return
+	phase = "busy"
+	_js("SEA.stopClip()")
+	clip_on = false
+	person.visible = true
+	finale_dim.queue_free()
+	finale_dim = null
+	_show_ending()
 
 
 func _show_conclusion() -> void:

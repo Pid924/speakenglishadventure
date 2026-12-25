@@ -326,10 +326,11 @@
       }
     });
   }
-  function playClip(id, nx, ny, nw, nh, text, gender, rate) {
+  function playClip(id, nx, ny, nw, nh, text, gender, rate, whole) {
     stopClip();
     if (!clips[id]) return false;
     ensureVideo();
+    vid.style.objectFit = whole ? "contain" : "cover";   // คลิปปิดท้าย: โชว์เต็มภาพ ไม่ตัดขอบ
     fallbackText = text ? { text: text, gender: gender, rate: rate } : null;
     queue = parts[id] && parts[id].length ? parts[id].slice() : [id];
     qi = 0;
