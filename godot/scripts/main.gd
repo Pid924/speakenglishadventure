@@ -120,8 +120,8 @@ func _probe_clips() -> void:
 		if d is Dictionary:
 			for id in d["nodes"]:
 				ids.append(id)
-			if d.has("finale"):
-				ids.append(d["finale"])
+				if d["nodes"][id].has("finale"):
+					ids.append(d["nodes"][id]["finale"])
 	_js("SEA.probe(%s)" % JSON.stringify(JSON.stringify(ids)))
 
 
@@ -454,7 +454,7 @@ func _load_i18n() -> void:
 		if d is Dictionary:
 			i18n = d
 ## เปลี่ยนเลขนี้ทุกครั้งที่อัปเดตเกม
-const VERSION := "v1.9.0 · 2026-12-25"
+const VERSION := "v1.9.1 · 2026-12-25"
 
 var menu_card: PanelContainer
 var story_card: PanelContainer
@@ -1538,9 +1538,9 @@ func _open_notebook() -> void:
 		v.add_child(_button(T("ปิด"), func(): dim.queue_free(), C_NAVY, 24)))
 
 
-# คลิปปิดท้ายของเรื่อง ("finale" ในไฟล์เนื้อเรื่อง) เล่นหลังฉากจบทุกแบบ ถ้าไม่มีไฟล์ก็ข้ามไปหน้าสรุปเลย
+# คลิปปิดท้าย เล่นเฉพาะฉากจบที่มี "finale" ในไฟล์เนื้อเรื่อง ถ้าไม่มีไฟล์ก็ข้ามไปหน้าสรุปเลย
 func _play_finale() -> void:
-	var id: String = story.data.get("finale", "")
+	var id: String = story.node(cur_id).get("finale", "")
 	if not web or id == "" or not bool(_js("SEA.hasClip(%s)" % _q(id))):
 		_show_ending()
 		return
