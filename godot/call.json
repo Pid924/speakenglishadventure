@@ -2379,6 +2379,9 @@
    "th": "ตอนภรรยาผมเสีย George มาหาผมทุกวันแล้วทำให้ผมหัวเราะได้ พอเขาขอให้ช่วย ผมเลยปฏิเสธไม่ลง",
    "lock": true,
    "clues": [],
+   "with": [
+    "george"
+   ],
    "options": [
     {
      "en": "Where is Ben? Can we see him?",
