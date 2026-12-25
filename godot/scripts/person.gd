@@ -76,8 +76,8 @@ const LOOK := {
 	},
 	"walter": {
 		"skin": Color("d9a27c"), "hair": Color("a5a3a0"), "eye": Color("3d5a4a"), "lip": Color("a86550"),
-		"top": Color("5f86b8"), "inner": Color("7d5f3c"), "shoulder": 122.0, "head": Vector2(57, 78),
-		"style": "fishhat", "female": false, "outfit": "vest",
+		"top": Color("5f86b8"), "inner": Color("7d5f3c"), "shoulder": 154.0, "head": Vector2(71, 78),
+		"style": "fishhat", "female": false, "fat": true, "outfit": "vest",
 	},
 }
 
@@ -153,15 +153,15 @@ func _draw_outfit(L: Dictionary, sh: float, top_y: float) -> void:
 			draw_line(Vector2(12, top_y + 104), Vector2(16, top_y + 80), Color("e8590c"), 6.0)
 		"vest":
 			# เชิ้ตลายตาราง + เสื้อกั๊กตกปลา
-			for i in 9:
-				draw_line(Vector2(-sh + 14 + i * 27, top_y + 8), Vector2(-sh + 14 + i * 27, 0), body.lightened(0.35), 3.0)
+			for i in 11:
+				draw_line(Vector2(-sh + 14 + i * 28, top_y + 24), Vector2(-sh + 14 + i * 28, 0), body.lightened(0.35), 3.0)
 			for i in 8:
 				draw_line(Vector2(-sh + 6, top_y + 24 + i * 29), Vector2(sh - 6, top_y + 24 + i * 29), body.darkened(0.2), 3.0)
 			for sx in [-1.0, 1.0]:
-				_poly([Vector2(38 * sx, top_y - 12), Vector2(88 * sx, top_y - 4), Vector2(94 * sx, 0), Vector2(16 * sx, 0), Vector2(16 * sx, top_y + 84)], inner)
-				_box_poly(Vector2(56 * sx, top_y + 84), Vector2(48, 40), inner.darkened(0.16))
-				_box_poly(Vector2(54 * sx, top_y + 168), Vector2(58, 54), inner.darkened(0.16))
-				draw_line(Vector2(32 * sx, top_y + 76), Vector2(80 * sx, top_y + 76), Color("d9c08c"), 3.0)
+				_poly([Vector2(46 * sx, top_y - 18), Vector2(112 * sx, top_y - 4), Vector2(138 * sx, top_y + 90), Vector2(146 * sx, 0), Vector2(34 * sx, 0), Vector2(26 * sx, top_y + 84)], inner)
+				_box_poly(Vector2(82 * sx, top_y + 84), Vector2(56, 42), inner.darkened(0.16))
+				_box_poly(Vector2(88 * sx, top_y + 172), Vector2(70, 56), inner.darkened(0.16))
+				draw_line(Vector2(54 * sx, top_y + 76), Vector2(110 * sx, top_y + 76), Color("d9c08c"), 3.0)
 			_poly([Vector2(-30, top_y - 10), Vector2(0, top_y + 30), Vector2(-34, top_y + 28)], body.lightened(0.2))
 			_poly([Vector2(30, top_y - 10), Vector2(0, top_y + 30), Vector2(34, top_y + 28)], body.lightened(0.2))
 		"hoodie":
@@ -222,7 +222,7 @@ func _draw() -> void:
 		_poly([Vector2(-sh, top_y + 40), Vector2(sh, top_y + 40), Vector2(sh + 26, 0), Vector2(-sh - 26, 0)], body)
 		_ell(Vector2(0, top_y + 175), Vector2(sh + 22, 120), body.lightened(0.04))   # พุง
 		# แขนเสื้อเชิ้ต
-		var sleeve: Color = body.darkened(0.08) if L.get("cardigan", false) else L["inner"]
+		var sleeve: Color = body.darkened(0.08) if L.get("cardigan", false) or L.has("outfit") else L["inner"]
 		_ell(Vector2(-sh + 4, top_y + 60), Vector2(42, 64), sleeve)
 		_ell(Vector2(sh - 4, top_y + 60), Vector2(42, 64), sleeve)
 		if L.get("cardigan", false):
@@ -238,6 +238,8 @@ func _draw() -> void:
 				_ell(Vector2(-22, top_y + 90 + i * 34), Vector2(5, 5), Color("d8c09a"))
 			# กระเป๋าเสื้อ (ตุงๆ มีกุญแจ)
 			_box_poly(Vector2(sh - 70, top_y + 170), Vector2(52, 44), body.darkened(0.18))
+		elif L.has("outfit"):
+			_draw_outfit(L, sh, top_y)
 		else:
 			# คอปกเชิ้ต + เนคไท
 			_poly([Vector2(-46, top_y - 4), Vector2(46, top_y - 4), Vector2(0, top_y + 70)], L["inner"])
@@ -360,13 +362,18 @@ func _draw() -> void:
 			_poly([head + Vector2(-hr.x + 4, -46), head + Vector2(-hr.x + 14, -98), head + Vector2(0, -106), head + Vector2(hr.x - 14, -98), head + Vector2(hr.x - 4, -46)], hat)
 			_poly([head + Vector2(-hr.x + 3, -60), head + Vector2(hr.x - 3, -60), head + Vector2(hr.x, -46), head + Vector2(-hr.x, -46)], hat.darkened(0.3))
 			_ell(head + Vector2(0, -42), Vector2(hr.x + 36, 14), hat.darkened(0.08))
+			# แก้มแดง + หนวดหนาสีเทา คางเกลี้ยง
+			for sx in [-1.0, 1.0]:
+				_ell(head + Vector2(42 * sx, 20), Vector2(14, 10), Color(0.85, 0.36, 0.28, 0.35))
+				_poly([head + Vector2(0, 20), head + Vector2(20 * sx, 19), head + Vector2(38 * sx, 30), head + Vector2(44 * sx, 42), head + Vector2(24 * sx, 40), head + Vector2(0, 34)], Color("8f8c88"))
+				for k in 3:
+					draw_line(head + Vector2((8 + k * 10) * sx, 23 + k * 2), head + Vector2((12 + k * 11) * sx, 35 + k), Color("76736f"), 2.0)
 			# เหยื่อปลอมติดหมวก
 			_ell(head + Vector2(30, -56), Vector2(9, 5), Color("e0523f"))
 			draw_line(head + Vector2(38, -56), head + Vector2(48, -64), Color("f2c14e"), 3.0)
 			for sx in [-1.0, 1.0]:
 				draw_line(head + Vector2(40 * sx, 6), head + Vector2(48 * sx, 12), shade.darkened(0.12), 2.0)
 				draw_line(head + Vector2(40 * sx, 0), head + Vector2(49 * sx, 1), shade.darkened(0.12), 2.0)
-				draw_line(head + Vector2(24 * sx, 24), head + Vector2(28 * sx, 40), shade.darkened(0.08), 2.5)
 		"messy":
 			_poly([head + Vector2(-hr.x - 4, 4), head + Vector2(-hr.x - 8, -36), head + Vector2(-hr.x + 4, -58), head + Vector2(-50, -hr.y - 12),
 				head + Vector2(-24, -hr.y - 2), head + Vector2(-8, -hr.y - 24), head + Vector2(14, -hr.y - 6), head + Vector2(40, -hr.y - 14),

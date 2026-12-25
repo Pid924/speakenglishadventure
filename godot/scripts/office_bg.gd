@@ -399,7 +399,7 @@ func _draw_call(w: float, full_h: float, u: float, fy: float) -> void:
 			_grad(pin, Color("aee0f2"), Color("5f9fc4"))
 			for k in 2:
 				var pc := pin.position + Vector2(pin.size.x * (0.30 + k * 0.42), pin.size.y)
-				var rr := (24.0 if k == 0 else 16.0) * u
+				var rr := (24.0 if k == 0 else 22.0) * u
 				draw_circle(pc + Vector2(0, -8 * u), rr, Color("4f7a5a") if k == 0 else Color("7d5f3c"))
 				draw_circle(pc + Vector2(0, -42 * u), 13 * u, Color("f3c7a8") if k == 0 else Color("d9a27c"))
 				if k == 0:
@@ -407,6 +407,7 @@ func _draw_call(w: float, full_h: float, u: float, fy: float) -> void:
 				else:
 					_box(Rect2(pc.x - 19 * u, pc.y - 54 * u, 38 * u, 6 * u), Color("b9a676"), 3 * u)
 					_box(Rect2(pc.x - 11 * u, pc.y - 64 * u, 22 * u, 12 * u), Color("b9a676"), 3 * u)
+					_box(Rect2(pc.x - 9 * u, pc.y - 40 * u, 18 * u, 5 * u), Color("8f8c88"), 2 * u)
 			# หน้าต่าง + ชั้นหนังสือ
 			var lw := Rect2(w * 0.60, fy * 0.20, w * 0.30, fy * 0.36)
 			_box(lw.grow(9 * u), Color("fbf5e6"), 4 * u)
